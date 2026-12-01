@@ -17,7 +17,7 @@
       "question": "Which technologies does it use?",
       // Supervisor fills languages, frameworks, interfaces, and deployment platforms for confirmation.
       // Record versions and existing tool configuration in setup.detected_facts.
-      "answer": ["WordPress standalone plugin","PHP >=8.2","HTML","CSS","JavaScript"]
+      "answer": ["WordPress standalone plugin","PHP >=8.0","HTML","CSS","JavaScript"]
     },
     "conventions": {
       "question": "Which coding style should new code follow?",
@@ -550,7 +550,7 @@
     // Optional UI skill bindings: record component scope and selected skill names for each scope.
     "ui_design_skill_bindings": [],
     "skill_verification": [],
-    "decisions": ["Human supervisor and merge authority: Joe Lippeatt.","Independent review required; supervisor accepts changes.","Native WordPress authentication and capabilities; no separate accounts.","No third-party runtime libraries or plugin dependencies. Development-only tools require approval.","Official WordPress coding conventions and project standards; WCAG 2.2 AA.","PHP 8.2 minimum; current stable WordPress and previous major release; current Chrome, Firefox, Safari, Edge; no IE.","GPL-2.0-or-later approved; existing MIT license requires replacement during installation.","Minimal documentation; documentation writer enabled.","CI static checks and safe read-only production verification only. No authenticated tests, mutations or active production security scans. Record skipped tests as NOT EXECUTED.","No optional UI design skills selected."],
+    "decisions": ["Human supervisor and merge authority: Joe Lippeatt.","Independent review required; supervisor accepts changes.","Native WordPress authentication and capabilities; no separate accounts.","No third-party runtime libraries or plugin dependencies. Development-only tools require approval.","Official WordPress coding conventions and project standards; WCAG 2.2 AA.","PHP 8.0 minimum (supervisor decision 2026-12-01, per approved spec); current stable WordPress and previous major release; current Chrome, Firefox, Safari, Edge; no IE.","GPL-2.0-or-later approved; existing MIT license requires replacement during installation.","Minimal documentation; documentation writer enabled.","CI static checks and safe read-only production verification only. No authenticated tests, mutations or active production security scans. Record skipped tests as NOT EXECUTED.","No optional UI design skills selected."],
     "open_items": ["Confirm specific development-only tool versions and commands.","Resolve complete source and skill dependencies and exact installation inventory.","Production URL, risk details including private data and migrations, runtime skill roots, and release procedure not yet specified.","Verify CI, independent review and installed skill activation; no execution evidence yet."],
     "plan_approval": {"date":"2026-12-01","authority":"human supervisor","scope":"complete remaining tasks and merge","exact_inventory_review":"not independently verified"},
     "steps": {
