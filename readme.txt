@@ -4,7 +4,7 @@ Tags: directory, tenant directory, office building, business directory, listings
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,10 @@ LobbyBoard keeps all data when you deactivate or delete it. To delete all data w
 5. The Settings screen.
 
 == Changelog ==
+
+= 0.1.3 =
+* Companies screen: a clear list of companies with an Edit button. Edit opens one company as a labeled form with Save changes and Cancel.
+* Phones show formatted on the Companies screen. Saved phones are stored as digits.
 
 = 0.1.2 =
 * The website belongs to the company. The company name links to it. Existing contact websites move to their company.

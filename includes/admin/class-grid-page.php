@@ -104,23 +104,9 @@ final class Grid_Page {
 
 			<div id="lobbyboard-grid-notice" class="lobbyboard-grid-notice" role="alert" hidden></div>
 
-			<div class="lobbyboard-grid-scroll">
-			<table class="widefat lobbyboard-grid" aria-describedby="lobbyboard-grid-help">
-				<caption class="screen-reader-text"><?php esc_html_e( 'Companies. Each change saves when you leave the field or press Enter.', 'lobbyboard' ); ?></caption>
-				<thead>
-					<tr>
-						<th scope="col" class="lobbyboard-col-name"><?php esc_html_e( 'Company name', 'lobbyboard' ); ?></th>
-						<th scope="col" class="lobbyboard-col-suite"><?php esc_html_e( 'Suite', 'lobbyboard' ); ?></th>
-						<th scope="col" class="lobbyboard-col-sections"><?php esc_html_e( 'Sections', 'lobbyboard' ); ?></th>
-						<th scope="col" class="lobbyboard-col-actions"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'lobbyboard' ); ?></span></th>
-					</tr>
-				</thead>
-				<tbody id="lobbyboard-grid-body">
-					<tr class="lobbyboard-grid-loading"><td colspan="4"><?php esc_html_e( 'Loading companies…', 'lobbyboard' ); ?></td></tr>
-				</tbody>
-			</table>
-			</div>
-			<p class="description" id="lobbyboard-grid-help"><?php esc_html_e( 'Changes save when you leave a field or press Enter. Press Escape to undo the current field. A company shows in the directory only when it has at least one section.', 'lobbyboard' ); ?></p>
+			<ul id="lobbyboard-grid-body" class="lobbyboard-cards" aria-label="<?php esc_attr_e( 'Companies', 'lobbyboard' ); ?>">
+				<li class="lobbyboard-cards-loading"><?php esc_html_e( 'Loading companies…', 'lobbyboard' ); ?></li>
+			</ul>
 			<noscript><p><?php esc_html_e( 'The Companies screen needs JavaScript.', 'lobbyboard' ); ?></p></noscript>
 
 			<?php self::render_section_dialog(); ?>

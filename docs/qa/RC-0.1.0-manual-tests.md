@@ -26,23 +26,20 @@ Record for each run: the tested commit, WordPress version, PHP version, theme, b
 
 | ID | Steps | Expected result |
 | --- | --- | --- |
-| 3.1 | Select "Add company". Type a name. Press Tab. | A blank row shows at the top with the cursor in it. The row shows "Saving…", then "Saved". |
-| 3.2 | Type a suite. Press Enter. | "Saved". |
-| 3.3 | Under Sections, select "Add new". Type "Test Section". Select Submit. | A popup opens. After Submit, a pill shows in the box. The section exists on the Sections screen. Cancel closes the popup with no change. |
-| 3.4 | Select "Select". Check a second section. Type in the filter box. Select Done. | A list of all sections opens with the current ones checked. The filter narrows the list. Two pills show. "Saved". Escape or a click outside also closes the list. |
-| 3.5 | Select the × on a pill. | The pill goes away. "Saved". |
-| 3.6 | Under a company, select "+ Add contact". Fill in name, phone, extension, and email. Press Tab between the fields. | Contacts always show under the company. Each field saves. |
-| 3.6a | Type `example.com` in the Website field under a company name. Press Tab. Reload. | The field shows `https://example.com`. On the front end, the company name is a link to the website. |
-| 3.6b | Add contacts "Kim Stanfield, M.A., LPC" and "Samantha Perez, M.A., LPC". Reload. | Contacts sort by last name (Perez, then Stanfield) on this screen and on the front end. Contacts with no name show last. |
-| 3.7 | Type `not-an-email` in an email field. Press Tab. | The field shows a red border. The row shows an error. Nothing saves. |
-| 3.8 | Select × on a contact. | The contact is removed and the change saves. |
-| 3.9 | Change a company name. Press Escape before you leave the field. | The old name comes back. Nothing saves. |
-| 3.10 | Clear a saved company name. Press Tab. | Error "Enter a company name." The old name comes back. |
-| 3.11 | Use the search box and the section list above the grid. | Rows filter immediately. The "x of y companies" count updates. |
-| 3.12 | Select the trash icon on a company. Confirm. | The row goes away. It does not come back after a reload. |
-| 3.13 | Select "Copy" next to the shortcode. | "Copied." Paste shows `[lobbyboard]`. |
-| 3.14 | Reload the page. | All saved data shows. Rows sort alphabetically. |
-| 3.15 | Use only the keyboard: Tab and Shift+Tab through a row. | Focus moves through each field and button in order. Focus is visible. |
+| 3.1 | Open LobbyBoard > Companies. | Each company shows as a card with its name, suite, website, section pills, and contacts in plain text. Phones are formatted, such as (361) 237-0342. A company with no section shows a warning. |
+| 3.2 | Select "Add company". | A "New company" form opens at the top with labeled fields. The cursor is in Company name. |
+| 3.3 | Fill in the name, suite, and website `example.com`. Add a section with "Add new section" (Submit). Add one with "Select sections". Add two contacts. Select "Save changes". | The form closes. The card shows the data and "Saved". The website shows as example.com. Contacts sort by last name. |
+| 3.4 | Select Edit on a company. Change the phone to `361.555.1234 x7`. Save. Edit again. | The phone shows as (361) 555-1234 with extension 7. |
+| 3.5 | Select Edit. Clear the company name. Type `bad-email` in an email field. Save. | The form stays open. An error list names both problems. The fields have a red border. Nothing saves. |
+| 3.6 | Select Edit. Change a field. Select Cancel, then Escape on a second try. | Each time, a prompt asks to discard the changes. OK closes the form with no change. |
+| 3.7 | Select Edit on one company, then Edit on another. | Only one form is open at a time. Unsaved changes prompt first. |
+| 3.8 | In the form, select Remove on a contact. Save. | The contact is gone. |
+| 3.9 | In "Select sections", type in the filter, check and clear sections, press Escape. | The list filters. Pills update. Escape closes only the list. |
+| 3.10 | Select "Delete company". Confirm. | The card is removed. It does not come back after a reload. |
+| 3.11 | Use the search box and the section list above the cards. | Cards filter immediately. The count updates. |
+| 3.12 | Select "Copy" next to the shortcode. | "Copied." Paste shows `[lobbyboard]`. |
+| 3.13 | Use only the keyboard to edit and save a company. | Every control is reachable. Focus is visible. After Save or Cancel, focus returns to the Edit button. |
+| 3.14 | Make the window narrow (phone width). Edit a company. | The fields stack. Each contact field shows its label. |
 
 ## 4. Sections screen
 

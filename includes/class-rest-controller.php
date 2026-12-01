@@ -439,7 +439,7 @@ final class REST_Controller {
 		}
 
 		if ( isset( $request['contacts'] ) ) {
-			update_post_meta( $post_id, Post_Types::META_CONTACTS, wp_slash( $request['contacts'] ) );
+			update_post_meta( $post_id, Post_Types::META_CONTACTS, wp_slash( self::normalize_phones( $request['contacts'] ) ) );
 		}
 
 		if ( isset( $request['sections'] ) ) {
@@ -451,6 +451,22 @@ final class REST_Controller {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Returns contacts with each phone stored as digits and the extension separate.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param array[] $contacts Sanitized contacts.
+	 * @return array[]
+	 */
+	private static function normalize_phones( array $contacts ): array {
+		foreach ( $contacts as $index => $contact ) {
+			list( $contacts[ $index ]['phone'], $contacts[ $index ]['phone_ext'] ) = Phone::normalize_for_storage( $contact['phone'], $contact['phone_ext'] );
+		}
+
+		return $contacts;
 	}
 
 	/**
@@ -488,7 +504,14 @@ final class REST_Controller {
 		$data  = Directory::get_company_data( $post );
 		$terms = get_the_terms( $post, Post_Types::SECTION );
 
-		$data['status']   = $post->post_status;
+		// Add display text for the Companies screen. The screen does not send these keys back.
+		foreach ( $data['contacts'] as $index => $contact ) {
+			$data['contacts'][ $index ]['phone_text']  = Phone::get_display( $contact['phone'], $contact['phone_ext'] );
+			$data['contacts'][ $index ]['phone_input'] = Phone::get_display( $contact['phone'], '' );
+		}
+
+		$data['website_label'] = Post_Types::get_website_label( $data['website'] );
+		$data['status']        = $post->post_status;
 		$data['sections'] = is_array( $terms ) ? array_map( array( self::class, 'prepare_section' ), $terms ) : array();
 
 		return $data;

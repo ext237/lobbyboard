@@ -1,5 +1,7 @@
 /**
- * LobbyBoard Companies grid styles.
+ * LobbyBoard Companies screen styles.
+ *
+ * Colors come from the WordPress admin palette. Text colors meet WCAG AA contrast on white.
  */
 
 .lobbyboard-usage,
@@ -27,49 +29,159 @@
 	background: #fff;
 }
 
-.lobbyboard-grid-scroll {
-	overflow-x: auto;
+/* Company cards */
+
+.lobbyboard-cards {
+	max-width: 1100px;
+	margin: 16px 0;
+	padding: 0;
+	list-style: none;
 }
 
-.lobbyboard-grid {
-	table-layout: fixed;
+.lobbyboard-cards-loading {
+	padding: 16px;
+	color: #50575e;
 }
 
-.lobbyboard-grid td {
-	vertical-align: top;
+.lobbyboard-card {
+	margin: 0 0 8px;
+	padding: 12px 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
 }
 
-.lobbyboard-grid .lobbyboard-col-name {
-	width: 32%;
+.lobbyboard-card.is-editing {
+	padding: 16px 20px;
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
 }
 
-.lobbyboard-grid .lobbyboard-col-suite {
-	width: 12%;
+.lobbyboard-card-head {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	justify-content: space-between;
 }
 
-.lobbyboard-grid .lobbyboard-col-sections {
-	position: relative;
-	width: auto;
+.lobbyboard-card-title {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	align-items: baseline;
 }
 
-.lobbyboard-grid .lobbyboard-col-actions {
-	width: 88px;
+.lobbyboard-card .lobbyboard-card-name {
+	margin: 0;
+	padding: 0;
+	font-size: 15px;
+	line-height: 1.4;
 }
 
-/* Each company and its contacts share one background. */
-.lobbyboard-grid tbody > tr.lobbyboard-company-row:nth-of-type(4n+1) > td,
-.lobbyboard-grid tbody > tr.lobbyboard-contacts-row:nth-of-type(4n+2) > td {
-	background: #f6f7f7;
+.lobbyboard-card-suite,
+.lobbyboard-card-website {
+	font-size: 13px;
 }
 
-.lobbyboard-grid tbody > tr.lobbyboard-company-row > td {
-	padding-top: 12px;
-	border-top: 1px solid #dcdcde;
+.lobbyboard-card-suite {
+	color: #50575e;
 }
 
-.lobbyboard-grid tbody > tr.lobbyboard-contacts-row > td {
-	padding-top: 0;
-	padding-bottom: 12px;
+.lobbyboard-card-saved {
+	color: #1d6b2f;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.lobbyboard-pills,
+.lobbyboard-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lobbyboard-pill {
+	margin: 0;
+	padding: 1px 10px;
+	border-radius: 12px;
+	background: #f0f6fc;
+	color: #0a4b78;
+	font-size: 12px;
+}
+
+.lobbyboard-card-warning {
+	margin: 6px 0 0;
+	color: #8a2424;
+	font-size: 13px;
+}
+
+.lobbyboard-card-warning::before {
+	content: "\26A0\FE0E  ";
+}
+
+.lobbyboard-card-muted {
+	margin: 6px 0 0;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.lobbyboard-card-contacts {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lobbyboard-card-contacts li {
+	display: grid;
+	grid-template-columns: minmax(10rem, 1.2fr) minmax(9rem, 1fr) minmax(12rem, 1.6fr);
+	gap: 2px 16px;
+	margin: 0;
+	padding: 2px 0;
+	font-size: 13px;
+}
+
+.lobbyboard-card-contact-email {
+	color: #50575e;
+	overflow-wrap: anywhere;
+}
+
+/* Editor */
+
+.lobbyboard-card .lobbyboard-editor-title {
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #50575e;
+}
+
+.lobbyboard-field-row {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+	gap: 16px;
+}
+
+.lobbyboard-field {
+	margin: 0 0 16px;
+	padding: 0;
+	border: 0;
+}
+
+.lobbyboard-field > label,
+.lobbyboard-field > legend {
+	display: block;
+	margin-bottom: 4px;
+	padding: 0;
+	font-weight: 600;
+}
+
+.lobbyboard-field .description {
+	display: block;
+	margin-top: 4px;
 }
 
 .lobbyboard-input {
@@ -77,37 +189,36 @@
 	width: 100%;
 }
 
-.lobbyboard-name-input {
-	font-weight: 600;
-}
-
-.lobbyboard-website-input {
-	margin-top: 4px;
-	font-size: 12px;
-}
-
 .lobbyboard-input[aria-invalid="true"] {
 	border-color: #d63638;
 	box-shadow: 0 0 0 1px #d63638;
 }
 
-/* Sections */
+.lobbyboard-editor-errors {
+	margin: 0 0 16px;
+}
+
+.lobbyboard-editor-errors ul {
+	margin: 0 0 8px 20px;
+	list-style: disc;
+}
+
+/* Sections in the editor */
+
+.lobbyboard-sections-field {
+	position: relative;
+}
 
 .lobbyboard-chips-box {
-	min-height: 30px;
-	padding: 3px;
+	min-height: 32px;
+	padding: 4px;
 	border: 1px solid #8c8f94;
 	border-radius: 4px;
 	background: #fff;
 }
 
-.lobbyboard-chips {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px;
+.lobbyboard-chips-box .lobbyboard-chips {
 	margin: 0;
-	padding: 0;
-	list-style: none;
 }
 
 .lobbyboard-chip {
@@ -115,7 +226,7 @@
 	gap: 2px;
 	align-items: center;
 	margin: 0;
-	padding: 1px 2px 1px 8px;
+	padding: 1px 2px 1px 10px;
 	border: 1px solid #c3c4c7;
 	border-radius: 12px;
 	background: #f0f0f1;
@@ -124,8 +235,7 @@
 .lobbyboard-chips-empty {
 	margin: 0;
 	padding: 3px 4px;
-	color: #8a2424;
-	font-style: italic;
+	color: #50575e;
 }
 
 .lobbyboard-chip-remove {
@@ -149,15 +259,15 @@
 
 .lobbyboard-section-actions {
 	display: flex;
-	gap: 4px;
-	margin-top: 4px;
+	gap: 6px;
+	margin-top: 6px;
 }
 
 .lobbyboard-picker {
 	position: absolute;
 	z-index: 20;
-	left: 8px;
 	width: min(320px, 90vw);
+	margin-top: 4px;
 	padding: 8px;
 	border: 1px solid #8c8f94;
 	border-radius: 4px;
@@ -185,6 +295,60 @@
 .lobbyboard-picker-list label {
 	display: block;
 	padding: 3px 2px;
+}
+
+/* Contacts in the editor */
+
+.lobbyboard-contacts {
+	width: 100%;
+	margin-bottom: 8px;
+	border-collapse: collapse;
+}
+
+.lobbyboard-contacts th {
+	padding: 0 6px 4px 0;
+	font-weight: 400;
+	color: #50575e;
+	text-align: left;
+}
+
+.lobbyboard-contacts td {
+	padding: 2px 6px 2px 0;
+}
+
+.lobbyboard-contact-cell-name {
+	width: 30%;
+}
+
+.lobbyboard-contact-cell-phone {
+	width: 20%;
+}
+
+.lobbyboard-contact-cell-phone_ext {
+	width: 9%;
+}
+
+.lobbyboard-contact-cell-email {
+	width: 33%;
+}
+
+.lobbyboard-contact-actions {
+	white-space: nowrap;
+}
+
+/* Editor buttons */
+
+.lobbyboard-editor-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	padding-top: 12px;
+	border-top: 1px solid #dcdcde;
+}
+
+.lobbyboard-editor-delete {
+	margin-left: auto !important;
 }
 
 /* Add section dialog */
@@ -224,81 +388,36 @@
 	margin-top: 16px;
 }
 
-/* Actions */
-
-.lobbyboard-delete {
-	color: #b32d2e;
-	text-decoration: none;
-}
-
-.lobbyboard-delete:hover,
-.lobbyboard-delete:focus {
-	color: #8a2424;
-}
-
-.lobbyboard-status {
-	display: block;
-	font-size: 12px;
-	color: #50575e;
-}
-
-.lobbyboard-status.is-saved {
-	color: #1d6b2f;
-}
-
-.lobbyboard-status.is-error {
-	color: #b32d2e;
-	font-weight: 600;
-}
-
-/* Contacts */
-
-.lobbyboard-contacts-row > td {
-	padding-left: 28px;
-}
-
-.lobbyboard-contacts {
-	width: 100%;
-	border-collapse: collapse;
-}
-
-.lobbyboard-contacts td {
-	padding: 2px 4px 2px 0;
-}
-
-.lobbyboard-contact-cell-name {
-	width: 30%;
-}
-
-.lobbyboard-contact-cell-phone {
-	width: 20%;
-}
-
-.lobbyboard-contact-cell-phone_ext {
-	width: 8%;
-}
-
-.lobbyboard-contact-cell-email {
-	width: 36%;
-}
-
-.lobbyboard-contact-actions {
-	white-space: nowrap;
-}
-
-.lobbyboard-contact-actions .button-small {
-	min-width: 28px;
-	padding: 0 6px;
-}
-
-.lobbyboard-add-contact {
-	margin-top: 4px;
-}
-
 @media screen and (max-width: 782px) {
 
-	.lobbyboard-grid {
-		table-layout: auto;
-		min-width: 720px;
+	.lobbyboard-field-row,
+	.lobbyboard-card-contacts li {
+		grid-template-columns: 1fr;
+	}
+
+	.lobbyboard-contacts,
+	.lobbyboard-contacts tbody,
+	.lobbyboard-contacts tr,
+	.lobbyboard-contacts td {
+		display: block;
+		width: auto;
+	}
+
+	.lobbyboard-contacts thead {
+		display: none;
+	}
+
+	/* The column headings are hidden at this width, so each field shows its own label. */
+	.lobbyboard-contacts td[data-label]::before {
+		content: attr(data-label);
+		display: block;
+		margin-top: 4px;
+		color: #50575e;
+	}
+
+	.lobbyboard-contacts tr {
+		margin-bottom: 12px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #dcdcde;
 	}
 }
