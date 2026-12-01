@@ -83,6 +83,39 @@ final class Phone {
 	}
 
 	/**
+	 * Returns a phone number without punctuation or spaces, and the extension separately.
+	 *
+	 * The import uses this function. A leading "+" stays. An extension at the end,
+	 * such as "x12" or "ext. 12", moves to the extension when the extension is empty.
+	 * A value with no digits, such as "Call the front desk", stays as it is.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param string $phone Phone number.
+	 * @param string $ext   Extension.
+	 * @return string[] Two values: the phone number and the extension.
+	 */
+	public static function normalize_for_storage( string $phone, string $ext = '' ): array {
+		$phone = trim( $phone );
+		$ext   = trim( $ext );
+
+		if ( preg_match( '/^(.*?)\s*(?:x|ext\.?|extension)\s*[:#.]?\s*(\d+)\s*$/i', $phone, $matches ) && '' !== self::digits( $matches[1] ) ) {
+			$phone = $matches[1];
+			$ext   = '' === $ext ? $matches[2] : $ext;
+		}
+
+		$digits = self::digits( $phone );
+
+		if ( '' === $digits ) {
+			return array( $phone, $ext );
+		}
+
+		$prefix = str_starts_with( $phone, '+' ) ? '+' : '';
+
+		return array( $prefix . $digits, '' !== self::digits( $ext ) ? self::digits( $ext ) : $ext );
+	}
+
+	/**
 	 * Returns the number in "+{country}{digits}" form, or digits only when no country code applies.
 	 *
 	 * @since 0.1.0

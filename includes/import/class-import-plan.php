@@ -95,12 +95,79 @@ final class Import_Plan {
 	}
 
 	/**
+	 * Returns the default mapping by column position.
+	 *
+	 * TablePress directory tables use the order company, contact, suite, phone, email.
+	 * CSV files use the order of the sample file.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param int  $column_count    Number of columns.
+	 * @param bool $include_section True for a CSV file.
+	 * @return string[] Field for each column.
+	 */
+	public static function default_mapping( int $column_count, bool $include_section ): array {
+		$order = $include_section
+			? array( 'section', 'company', 'suite', 'contact', 'phone', 'phone_ext', 'email' )
+			: array( 'company', 'contact', 'suite', 'phone', 'email' );
+
+		$mapping = array();
+
+		for ( $column = 0; $column < $column_count; $column++ ) {
+			$mapping[ $column ] = $order[ $column ] ?? '';
+		}
+
+		return $mapping;
+	}
+
+	/**
+	 * Returns true when the row looks like a header row.
+	 *
+	 * The row is a header when two or more cells are known column names, such as
+	 * "Company" and "Phone". One match is not enough, because a company name can contain "Phone".
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param string[] $row             First row.
+	 * @param bool     $include_section True when the section field is available.
+	 * @return bool
+	 */
+	public static function is_header_row( array $row, bool $include_section ): bool {
+		return count( array_filter( self::guess_mapping( $row, $include_section ) ) ) >= 2;
+	}
+
+	/**
+	 * Returns the mapping to show first: guessed from the header row, or the default order.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param string[] $first_row       First row of the first table.
+	 * @param int      $column_count    Number of columns.
+	 * @param bool     $has_header      True when the first row is a header row.
+	 * @param bool     $include_section True for a CSV file.
+	 * @return string[]
+	 */
+	public static function initial_mapping( array $first_row, int $column_count, bool $has_header, bool $include_section ): array {
+		$default = self::default_mapping( $column_count, $include_section );
+
+		if ( ! $has_header ) {
+			return $default;
+		}
+
+		$guess = self::guess_mapping( $first_row, $include_section ) + $default;
+		ksort( $guess );
+
+		return in_array( 'company', $guess, true ) ? $guess : $default;
+	}
+
+	/**
 	 * Builds the plan for tables and their column mappings.
 	 *
 	 * @since 0.1.0
 	 *
-	 * @param array[] $tables   Tables from Import_Source. Each table can have its own mapping.
-	 * @param array[] $mappings Column mapping for each table, in the same order.
+	 * @param array[]  $tables     Tables from Import_Source.
+	 * @param string[] $mapping    Field for each column. The same mapping applies to every table.
+	 * @param bool     $has_header True when the first row of each table is a header row.
 	 * @return array {
 	 *     Plan.
 	 *
@@ -109,15 +176,15 @@ final class Import_Plan {
 	 *     @type string[] $warnings  Warnings for the preview.
 	 * }
 	 */
-	public static function build( array $tables, array $mappings ): array {
+	public static function build( array $tables, array $mapping, bool $has_header ): array {
 		$plan = array(
 			'sections'  => array(),
 			'companies' => array(),
 			'warnings'  => array(),
 		);
 
-		foreach ( $tables as $index => $table ) {
-			$plan = self::add_table( $plan, $table, $mappings[ $index ] ?? array() );
+		foreach ( $tables as $table ) {
+			$plan = self::add_table( $plan, $table, $mapping, $has_header );
 		}
 
 		return self::match_existing( $plan );
@@ -128,12 +195,13 @@ final class Import_Plan {
 	 *
 	 * @since 0.1.0
 	 *
-	 * @param array $plan    Plan so far.
-	 * @param array $table   Table.
-	 * @param array $mapping Field for each column.
+	 * @param array $plan       Plan so far.
+	 * @param array $table      Table.
+	 * @param array $mapping    Field for each column.
+	 * @param bool  $has_header True to skip the first row.
 	 * @return array Plan.
 	 */
-	private static function add_table( array $plan, array $table, array $mapping ): array {
+	private static function add_table( array $plan, array $table, array $mapping, bool $has_header ): array {
 		$table_section = self::clean_cell( (string) $table['name'] );
 		$last_company  = '';
 		$row_count     = 0;
@@ -142,9 +210,11 @@ final class Import_Plan {
 			$plan = self::add_section( $plan, $table_section, self::clean_cell( (string) $table['description'] ) );
 		}
 
-		foreach ( array_slice( $table['rows'], 1 ) as $offset => $row ) {
+		$first_row = $has_header ? 1 : 0;
+
+		foreach ( array_slice( $table['rows'], $first_row ) as $offset => $row ) {
 			$record      = self::map_row( $row, $mapping );
-			$line_number = $offset + 2;
+			$line_number = $offset + $first_row + 1;
 			$section     = '' !== $table_section ? $table_section : $record['section'];
 
 			if ( self::is_empty_record( $record ) ) {
@@ -266,12 +336,14 @@ final class Import_Plan {
 	 * @return array Plan.
 	 */
 	private static function add_contact( array $plan, string $key, array $record, string $source, int $line_number ): array {
+		list( $phone, $phone_ext ) = Phone::normalize_for_storage( $record['phone'], $record['phone_ext'] );
+
 		$contact = Contacts::sanitize(
 			array(
 				array(
 					'name'      => $record['contact'],
-					'phone'     => $record['phone'],
-					'phone_ext' => $record['phone_ext'],
+					'phone'     => $phone,
+					'phone_ext' => $phone_ext,
 					'email'     => $record['email'],
 				),
 			)

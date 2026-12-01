@@ -47,9 +47,13 @@ final class Import_Views {
 				<input type="hidden" name="source" value="tablepress">
 				<fieldset>
 					<legend><?php esc_html_e( 'Select the tables to import. Each table becomes one section.', 'lobbyboard' ); ?></legend>
+					<label class="lobbyboard-import-choice lobbyboard-select-all" hidden>
+						<input type="checkbox" id="lobbyboard-select-all-tables">
+						<strong><?php esc_html_e( 'Select all tables', 'lobbyboard' ); ?></strong>
+					</label>
 					<?php foreach ( $tables as $table ) : ?>
 						<label class="lobbyboard-import-choice">
-							<input type="checkbox" name="tables[]" value="<?php echo esc_attr( (string) $table['post_id'] ); ?>">
+							<input type="checkbox" class="lobbyboard-table-choice" name="tables[]" value="<?php echo esc_attr( (string) $table['post_id'] ); ?>">
 							<?php
 							$label = '' !== $table['table_id']
 								/* translators: 1: Table name. 2: TablePress table ID. 3: Number of rows. */
@@ -82,7 +86,9 @@ final class Import_Views {
 	}
 
 	/**
-	 * Renders the mapping step: one field selector for each column of each table.
+	 * Renders the mapping step: one field selector for each column.
+	 *
+	 * One mapping applies to all selected tables, because the tables use the same column order.
 	 *
 	 * @since 0.1.0
 	 *
@@ -91,45 +97,99 @@ final class Import_Views {
 	 */
 	public static function render_mapping( array $state ) {
 		$fields = Import_Plan::get_fields( $state['include_section'] );
+		$count  = count( $state['tables'] );
 		?>
-		<p><?php esc_html_e( 'Check the column for each field. The first row of each table is the header row. The import skips it.', 'lobbyboard' ); ?></p>
+		<p>
+			<?php
+			echo esc_html(
+				sprintf(
+					/* translators: %d: Number of tables or files. */
+					_n( 'Check the field for each column. The mapping applies to %d table.', 'Check the field for each column. The mapping applies to all %d tables.', $count, 'lobbyboard' ),
+					$count
+				)
+			);
+			?>
+		</p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<?php wp_nonce_field( 'lobbyboard_import_map' ); ?>
 			<input type="hidden" name="action" value="lobbyboard_import_map">
-			<?php foreach ( $state['tables'] as $table_index => $table ) : ?>
-				<h2><?php echo esc_html( '' !== $table['name'] ? Import_Plan::clean_cell( $table['name'] ) : __( 'CSV file', 'lobbyboard' ) ); ?></h2>
-				<table class="widefat striped lobbyboard-import-table">
-					<thead>
-						<tr>
-							<th scope="col"><?php esc_html_e( 'Column header', 'lobbyboard' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'First data row', 'lobbyboard' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Import as', 'lobbyboard' ); ?></th>
-						</tr>
-					</thead>
-					<tbody>
-						<?php foreach ( $table['rows'][0] as $column => $header ) : ?>
-							<?php $select_id = 'lobbyboard-map-' . $table_index . '-' . $column; ?>
-							<tr>
-								<th scope="row"><label for="<?php echo esc_attr( $select_id ); ?>"><?php echo esc_html( Import_Plan::clean_cell( $header ) ); ?></label></th>
-								<td><?php echo esc_html( Import_Plan::clean_cell( $table['rows'][1][ $column ] ?? '' ) ); ?></td>
-								<td>
-									<select id="<?php echo esc_attr( $select_id ); ?>" name="<?php echo esc_attr( 'mapping[' . $table_index . '][' . $column . ']' ); ?>">
-										<?php foreach ( $fields as $value => $label ) : ?>
-											<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $state['mappings'][ $table_index ][ $column ] ?? '', $value ); ?>><?php echo esc_html( $label ); ?></option>
-										<?php endforeach; ?>
-									</select>
-								</td>
-							</tr>
-						<?php endforeach; ?>
-					</tbody>
-				</table>
-			<?php endforeach; ?>
+			<p>
+				<label>
+					<input type="checkbox" name="has_header" value="1" <?php checked( $state['has_header'] ); ?>>
+					<?php esc_html_e( 'The first row of each table is a header row. Do not import it.', 'lobbyboard' ); ?>
+				</label>
+			</p>
+			<table class="widefat striped lobbyboard-import-table">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'Column', 'lobbyboard' ); ?></th>
+						<th scope="col"><?php /* translators: %s: Table name. */ echo esc_html( sprintf( __( 'Example from %s', 'lobbyboard' ), self::table_label( $state['tables'][0] ) ) ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Import as', 'lobbyboard' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php
+					for ( $column = 0; $column < $state['column_count']; $column++ ) {
+						self::render_mapping_row( $state, $column, $fields );
+					}
+					?>
+				</tbody>
+			</table>
 			<p class="submit">
 				<?php submit_button( __( 'Next: preview', 'lobbyboard' ), 'primary', 'submit', false ); ?>
 				<a class="button" href="<?php echo esc_url( Import_Page::step_url( 'source' ) ); ?>"><?php esc_html_e( 'Start over', 'lobbyboard' ); ?></a>
 			</p>
 		</form>
 		<?php
+	}
+
+	/**
+	 * Renders the mapping row of one column, with an example value from the first table.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param array                 $state  Import state.
+	 * @param int                   $column Column index.
+	 * @param array<string, string> $fields Field values and labels.
+	 * @return void
+	 */
+	private static function render_mapping_row( array $state, int $column, array $fields ) {
+		$first_row = $state['tables'][0]['rows'][0] ?? array();
+		$next_row  = $state['tables'][0]['rows'][1] ?? array();
+		$select_id = 'lobbyboard-map-' . $column;
+		$example   = Import_Plan::clean_cell( $first_row[ $column ] ?? '' );
+
+		if ( $state['has_header'] && '' !== Import_Plan::clean_cell( $next_row[ $column ] ?? '' ) ) {
+			/* translators: 1: Header text. 2: Value from the first data row. */
+			$example = sprintf( __( '%1$s (for example: %2$s)', 'lobbyboard' ), $example, Import_Plan::clean_cell( $next_row[ $column ] ) );
+		}
+		?>
+		<tr>
+			<th scope="row">
+				<label for="<?php echo esc_attr( $select_id ); ?>"><?php /* translators: %d: Column number, starting at 1. */ echo esc_html( sprintf( __( 'Column %d', 'lobbyboard' ), $column + 1 ) ); ?></label>
+			</th>
+			<td><?php echo esc_html( $example ); ?></td>
+			<td>
+				<select id="<?php echo esc_attr( $select_id ); ?>" name="<?php echo esc_attr( 'mapping[' . $column . ']' ); ?>">
+					<?php foreach ( $fields as $value => $label ) : ?>
+						<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $state['mapping'][ $column ] ?? '', $value ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * Returns a label for a table.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param array $table Table.
+	 * @return string
+	 */
+	private static function table_label( array $table ): string {
+		return '' !== $table['name'] ? Import_Plan::clean_cell( $table['name'] ) : __( 'the CSV file', 'lobbyboard' );
 	}
 
 	/**

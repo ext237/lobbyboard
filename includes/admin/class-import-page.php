@@ -62,6 +62,7 @@ final class Import_Page {
 	public static function enqueue_assets( $hook_suffix ) {
 		if ( '' !== self::$hook_suffix && self::$hook_suffix === $hook_suffix ) {
 			wp_enqueue_style( 'lobbyboard-admin-import', LOBBYBOARD_URL . 'assets/css/admin-import.css', array(), LOBBYBOARD_VERSION );
+			wp_enqueue_script( 'lobbyboard-admin-import', LOBBYBOARD_URL . 'assets/js/admin-import.js', array(), LOBBYBOARD_VERSION, array( 'strategy' => 'defer' ) );
 		}
 	}
 
@@ -83,18 +84,18 @@ final class Import_Page {
 		}
 
 		$include_section = 'csv' === $source;
-		$mappings        = array();
-
-		foreach ( $tables as $table ) {
-			$mappings[] = Import_Plan::guess_mapping( $table['rows'][0] ?? array(), $include_section );
-		}
+		$first_row       = $tables[0]['rows'][0] ?? array();
+		$column_count    = max( array_map( array( self::class, 'column_count' ), $tables ) );
+		$has_header      = Import_Plan::is_header_row( $first_row, $include_section );
 
 		self::save_state(
 			array(
 				'source'          => $source,
 				'include_section' => $include_section,
 				'tables'          => $tables,
-				'mappings'        => $mappings,
+				'column_count'    => $column_count,
+				'has_header'      => $has_header,
+				'mapping'         => Import_Plan::initial_mapping( $first_row, $column_count, $has_header, $include_section ),
 			)
 		);
 		self::redirect( 'map' );
@@ -117,26 +118,18 @@ final class Import_Page {
 
 		$fields    = array_keys( Import_Plan::get_fields( $state['include_section'] ) );
 		$submitted = isset( $_POST['mapping'] ) && is_array( $_POST['mapping'] ) ? wp_unslash( $_POST['mapping'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verify_request() checks the nonce. Each value is checked against an allowlist below.
+		$mapping   = array();
 
-		foreach ( $state['tables'] as $table_index => $table ) {
-			$mapping = array();
-
-			foreach ( array_keys( $table['rows'][0] ?? array() ) as $column ) {
-				$value              = isset( $submitted[ $table_index ][ $column ] ) ? sanitize_key( (string) $submitted[ $table_index ][ $column ] ) : '';
-				$mapping[ $column ] = in_array( $value, $fields, true ) ? $value : '';
-			}
-
-			if ( ! in_array( 'company', $mapping, true ) ) {
-				$state['mappings'][ $table_index ] = $mapping;
-				self::save_state( $state );
-				self::redirect( 'map', 'no_company' );
-			}
-
-			$state['mappings'][ $table_index ] = $mapping;
+		for ( $column = 0; $column < $state['column_count']; $column++ ) {
+			$value              = isset( $submitted[ $column ] ) && is_string( $submitted[ $column ] ) ? sanitize_key( $submitted[ $column ] ) : '';
+			$mapping[ $column ] = in_array( $value, $fields, true ) ? $value : '';
 		}
 
+		$state['mapping']    = $mapping;
+		$state['has_header'] = ! empty( $_POST['has_header'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify_request() checks the nonce.
 		self::save_state( $state );
-		self::redirect( 'preview' );
+
+		self::redirect( in_array( 'company', $mapping, true ) ? 'preview' : 'map', in_array( 'company', $mapping, true ) ? '' : 'no_company' );
 	}
 
 	/**
@@ -154,7 +147,7 @@ final class Import_Page {
 			self::redirect( 'source', 'expired' );
 		}
 
-		$report = Import_Runner::run( Import_Plan::build( $state['tables'], $state['mappings'] ) );
+		$report = Import_Runner::run( Import_Plan::build( $state['tables'], $state['mapping'], $state['has_header'] ) );
 
 		self::save_state( array( 'report' => $report ) );
 		self::redirect( 'done' );
@@ -215,7 +208,7 @@ final class Import_Page {
 		if ( 'map' === $step && null !== $state && ! empty( $state['tables'] ) ) {
 			Import_Views::render_mapping( $state );
 		} elseif ( 'preview' === $step && null !== $state && ! empty( $state['tables'] ) ) {
-			Import_Views::render_preview( Import_Plan::build( $state['tables'], $state['mappings'] ) );
+			Import_Views::render_preview( Import_Plan::build( $state['tables'], $state['mapping'], $state['has_header'] ) );
 		} elseif ( 'done' === $step && null !== $state && isset( $state['report'] ) ) {
 			Import_Views::render_report( $state['report'] );
 		} else {
@@ -300,6 +293,18 @@ final class Import_Page {
 	}
 
 	/**
+	 * Returns the number of columns in the widest row of a table.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param array $table Table.
+	 * @return int
+	 */
+	private static function column_count( array $table ): int {
+		return (int) max( array_merge( array( 0 ), array_map( 'count', $table['rows'] ) ) );
+	}
+
+	/**
 	 * Stops the request when the nonce or the capability check fails.
 	 *
 	 * @since 0.1.0
@@ -351,7 +356,7 @@ final class Import_Page {
 			'too_large'  => __( 'The CSV file is larger than 2 MB.', 'lobbyboard' ),
 			'not_csv'    => __( 'The file must have a .csv or .txt extension.', 'lobbyboard' ),
 			'unreadable' => __( 'The CSV file could not be read, or it has no data rows.', 'lobbyboard' ),
-			'no_company' => __( 'Map one column to Company in each table.', 'lobbyboard' ),
+			'no_company' => __( 'Map one column to Company.', 'lobbyboard' ),
 		);
 
 		if ( isset( $messages[ $error_code ] ) ) {
@@ -369,7 +374,12 @@ final class Import_Page {
 	private static function get_state() {
 		$state = get_transient( self::state_key() );
 
-		return is_array( $state ) ? $state : null;
+		// A state from an older plugin version has no shared mapping. Start the import again.
+		if ( ! is_array( $state ) || ( isset( $state['tables'] ) && ! isset( $state['mapping'], $state['column_count'] ) ) ) {
+			return null;
+		}
+
+		return $state;
 	}
 
 	/**

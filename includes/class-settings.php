@@ -46,7 +46,7 @@ final class Settings {
 	 */
 	public static function get_defaults(): array {
 		return array(
-			'phone_display'            => 'as_entered',
+			'phone_display'            => 'north_american',
 			'country_code'             => '1',
 			'show_search'              => true,
 			'delete_data_on_uninstall' => false,
@@ -98,7 +98,7 @@ final class Settings {
 		$country_code  = isset( $value['country_code'] ) && is_scalar( $value['country_code'] ) ? (string) $value['country_code'] : '';
 
 		return array(
-			'phone_display'            => in_array( $phone_display, array( 'as_entered', 'north_american' ), true ) ? $phone_display : 'as_entered',
+			'phone_display'            => in_array( $phone_display, array( 'as_entered', 'north_american' ), true ) ? $phone_display : 'north_american',
 			'country_code'             => substr( (string) preg_replace( '/\D+/', '', $country_code ), 0, 4 ),
 			'show_search'              => ! empty( $value['show_search'] ),
 			'delete_data_on_uninstall' => ! empty( $value['delete_data_on_uninstall'] ),

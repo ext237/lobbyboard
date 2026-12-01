@@ -18,7 +18,7 @@ Record for each run: the tested commit, WordPress version, PHP version, theme, b
 
 | ID | Steps | Expected result |
 | --- | --- | --- |
-| 2.1 | Open LobbyBoard > Settings. | Administrator is checked and locked. Editor is checked. Phone display is "As entered". Country code is 1. Search box is on. Delete data is off. |
+| 2.1 | Open LobbyBoard > Settings. | Administrator is checked and locked. Editor is checked. Phone display is "North American format". Country code is 1. Search box is on. Delete data is off. |
 | 2.2 | Check Contributor. Save. | The setting saves. Contributor stays checked after the page reloads. |
 | 2.3 | Clear Editor. Save. Log in as an Editor. | The LobbyBoard menu does not show. Check Editor again after the test. |
 
@@ -58,7 +58,7 @@ Create a page with `[lobbyboard]`. Add at least three sections, one company in t
 | 5.1 | View the page. | Sections and companies sort alphabetically. The empty section does not show. The shared company shows under both sections. |
 | 5.2 | Check columns. | Suite and contact columns line up across all sections. Each company block (company and its contacts) has one stripe color. |
 | 5.3 | Select a phone link and an email link. | The phone link opens a call with the number in `+1…` form, with `,ext` when there is an extension. The email link opens a mail program. |
-| 5.4 | In Settings, select "North American format". Reload. | 10-digit numbers show as (361) 555-1234. Other numbers show as entered. |
+| 5.4 | In Settings, select "As entered". Reload. Then select "North American format" again. | "As entered" shows the stored value. North American shows 10-digit numbers as (361) 555-1234. |
 | 5.5 | Search for a section name. | That section shows with all its companies. Other sections are hidden. |
 | 5.6 | Search for a company name. | That company shows with all its contacts, in each of its sections. |
 | 5.7 | Search for a contact name only. | Only that company shows, with only the matching contact. The section heading shows. |
@@ -88,12 +88,13 @@ Create a page with `[lobbyboard]`. Add at least three sections, one company in t
 | ID | Steps | Expected result |
 | --- | --- | --- |
 | 7.1 | On LobbyBoard > Import, select "Download a sample CSV file". | The browser saves `lobbyboard-sample.csv`. |
-| 7.2 | Upload the sample CSV. | The mapping screen guesses each column. |
+| 7.2 | Upload the sample CSV. | The header row box is checked. Each column has the matching field. |
 | 7.3 | Select "Next: preview". | The preview lists 2 sections and 2 companies. "Example Accounting LLC" shows "merged from 3 rows" in Accounting and Legal. Nothing has changed yet. |
 | 7.4 | Select "Run import". | The report shows the counts. The data shows on the Companies screen. |
 | 7.5 | Import the same file again. | The preview shows the companies as "Exists". The report shows 0 created and 0 contacts added. No duplicates. |
 | 7.6 | On a copy of the Heritage Mark site, open Import with TablePress active. Then repeat with TablePress deactivated. | The TablePress tables list both times. |
-| 7.7 | Select the directory tables. Check the column guesses. Preview. Run. | Each table becomes a section. Emails in `mailto:` links import as plain addresses. Rows with no company name add contacts to the company above. Check each warning. |
+| 7.7 | Select "Select all tables", then clear any tables that are not part of the directory. Select Next. | One mapping shows for all tables. The header row box is clear. The columns are Company, Contact name, Suite, Phone, Email. The example shows the first company of the first table. |
+| 7.7a | Preview. Run. | Each table becomes a section, including its first row. Phones import as digits only, such as 9795436485, and show as (979) 543-6485. An "x12" at the end of a phone moves to the extension. Emails in `mailto:` links import as plain addresses. Each row with no company name has a notice. |
 | 7.8 | Compare the new directory with the old TablePress page. | All companies and contacts are present. TablePress tables are unchanged. |
 | 7.9 | Upload a file that is not a CSV, and a CSV larger than 2 MB. | Clear error messages. Nothing imports. |
 

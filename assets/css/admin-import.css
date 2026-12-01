@@ -26,3 +26,12 @@
 	list-style: disc;
 	margin-left: 20px;
 }
+
+.lobbyboard-import-choice[hidden] {
+	display: none;
+}
+
+.lobbyboard-select-all {
+	padding-bottom: 6px;
+	border-bottom: 1px solid #dcdcde;
+}
