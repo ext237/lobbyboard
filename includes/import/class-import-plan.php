@@ -160,6 +160,8 @@ final class Import_Plan {
 
 				// A row with contact data and no company name continues the company above it.
 				$record['company'] = $last_company;
+				/* translators: 1: Table or file name. 2: Row number. 3: Company name. */
+				$plan['warnings'][] = sprintf( __( '%1$s, row %2$d: no company name. The contact was added to %3$s, from the row above.', 'lobbyboard' ), self::source_label( $table ), $line_number, $last_company );
 			}
 
 			if ( '' === $section ) {
