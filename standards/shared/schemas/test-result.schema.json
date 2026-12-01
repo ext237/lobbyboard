@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Test execution result",
+  "description": "The real test runner fills this record. A case definition is separate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "qa_case_id",
+    "case_revision",
+    "environment",
+    "runner",
+    "started_at",
+    "outcome",
+    "actual_result",
+    "evidence"
+  ],
+  "properties": {
+    "qa_case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "outcome": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_VERIFIED",
+        "NOT_APPLICABLE",
+        "BLOCKED",
+        "NOT_RUN"
+      ]
+    },
+    "actual_result": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "defect_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_review": {
+      "type": "string"
+    },
+    "snapshot_manifest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "description": "New records use 2. Missing version identifies a legacy record."
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "commit_sha"
+      ]
+    },
+    {
+      "required": [
+        "snapshot_manifest",
+        "snapshot_sha256"
+      ]
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 2
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "NOT_RUN"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "PASS"
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            },
+            "then": {
+              "properties": {
+                "actual_result": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

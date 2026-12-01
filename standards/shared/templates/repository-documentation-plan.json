@@ -1,0 +1,109 @@
+{
+  "documents": {
+    "readme": {
+      "applicable": true,
+      "path": "README.md",
+      "sections": [
+        "Overview",
+        "Requirements",
+        "Quick start",
+        "Documentation",
+        "License and support"
+      ]
+    },
+    "install": {
+      "applicable": true,
+      "path": "INSTALL.md",
+      "sections": [
+        "Requirements",
+        "Installation",
+        "Configuration",
+        "Verification",
+        "Troubleshooting"
+      ]
+    },
+    "changelog": {
+      "applicable": true,
+      "path": "CHANGELOG.md",
+      "sections": [
+        "Unreleased"
+      ]
+    },
+    "license": {
+      "applicable": true,
+      "path": "LICENSE",
+      "sections": []
+    },
+    "notices": {
+      "applicable": true,
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sections": [
+        "Notices",
+        "Generation and review"
+      ]
+    },
+    "dependencies": {
+      "applicable": true,
+      "path": "DEPENDENCY_REGISTER.md",
+      "sections": [
+        "Inventory",
+        "External prerequisites"
+      ]
+    },
+    "project_map": {
+      "applicable": true,
+      "path": "PROJECT_MAP.md",
+      "sections": [
+        "Architecture",
+        "Paths and owners",
+        "Verification"
+      ]
+    },
+    "contributing": {
+      "applicable": true,
+      "path": "CONTRIBUTING.md",
+      "sections": [
+        "Development setup",
+        "Workflow",
+        "Standards"
+      ]
+    },
+    "security": {
+      "applicable": true,
+      "path": "SECURITY.md",
+      "sections": [
+        "Reporting",
+        "Supported versions"
+      ]
+    },
+    "user_guide": {
+      "applicable": true,
+      "path": "docs/user-guide/README.md",
+      "sections": [
+        "Getting started",
+        "Workflows"
+      ]
+    },
+    "administration": {
+      "applicable": true,
+      "path": "docs/administration/README.md",
+      "sections": [
+        "Configuration",
+        "Operations",
+        "Recovery"
+      ]
+    },
+    "api_guide": {
+      "applicable": true,
+      "path": "docs/api/README.md",
+      "sections": [
+        "Versions and compatibility",
+        "Setup and authentication",
+        "Operations and integration",
+        "Migration and support"
+      ]
+    }
+  },
+  "dependency_sources": [],
+  "inventory": null
+}
