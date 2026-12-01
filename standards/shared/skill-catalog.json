@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "name": "asd-ste100",
+      "source": ".agents/skills/asd-ste100/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "environment-preflight",
+      "source": ".agents/skills/environment-preflight/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "requirements-writer",
+      "source": ".agents/skills/requirements-writer/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "task-decomposition",
+      "source": ".agents/skills/task-decomposition/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "code-review",
+      "source": ".agents/skills/code-review/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "security-review",
+      "source": ".agents/skills/security-review/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "qa-verification",
+      "source": ".agents/skills/qa-verification/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "documentation-review",
+      "source": ".agents/skills/documentation-review/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "dependency-review",
+      "source": ".agents/skills/dependency-review/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "delivery-verification",
+      "source": ".agents/skills/delivery-verification/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "repository-documentation",
+      "source": ".agents/skills/repository-documentation/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "defect-diagnosis",
+      "source": ".agents/skills/defect-diagnosis/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "settings-design",
+      "source": ".agents/skills/settings-design/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "incident-intake",
+      "source": ".agents/skills/incident-intake/SKILL.md",
+      "source_only": false
+    }
+  ],
+  "required_by_assignment": {
+    "environment-preflight": [
+      "environment-preflight"
+    ],
+    "implementation": [
+      "environment-preflight"
+    ],
+    "requirements-authoring": [
+      "asd-ste100",
+      "requirements-writer"
+    ],
+    "task-decomposition": [
+      "asd-ste100",
+      "task-decomposition"
+    ],
+    "agent-instructions": [
+      "asd-ste100"
+    ],
+    "acceptance-criteria": [
+      "asd-ste100"
+    ],
+    "qa-authoring": [
+      "asd-ste100",
+      "qa-verification"
+    ],
+    "qa-execution": [
+      "environment-preflight",
+      "qa-verification"
+    ],
+    "security-test-authoring": [
+      "asd-ste100",
+      "security-review"
+    ],
+    "security-review": [
+      "security-review"
+    ],
+    "security-execution": [
+      "environment-preflight",
+      "security-review"
+    ],
+    "code-review": [
+      "code-review"
+    ],
+    "controlled-document-review": [
+      "asd-ste100",
+      "documentation-review"
+    ],
+    "general-document-review": [
+      "documentation-review"
+    ],
+    "dependency-review": [
+      "dependency-review"
+    ],
+    "delivery-verification": [
+      "delivery-verification"
+    ],
+    "repository-documentation": [
+      "repository-documentation"
+    ],
+    "defect-correction": [
+      "environment-preflight",
+      "defect-diagnosis"
+    ],
+    "defect-review": [
+      "code-review",
+      "defect-diagnosis"
+    ],
+    "settings-design": [
+      "settings-design"
+    ],
+    "incident-intake": [
+      "incident-intake"
+    ]
+  }
+}
