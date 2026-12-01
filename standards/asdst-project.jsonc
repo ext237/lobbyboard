@@ -1,0 +1,118 @@
+// Project setup. Uncomment choices inside answer arrays.
+// Empty answers mean unanswered. Use one choice unless the comment permits several.
+// The supervisor may fill observed facts and ask you to confirm them.
+// JSONC requires a parser that supports comments and trailing commas.
+{
+  "answers": {
+    "target": {
+      "question": "Where is the project?",
+      // Repository URL or accessible directory path.
+      "answer": "https://github.com/ext237/lobbyboard"
+    },
+    "workflow": {
+      "question": "How are changes accepted?",
+      "answer": ["git-ci"]
+    },
+    "technologies": {
+      "question": "Which technologies does it use?",
+      // Supervisor fills languages, frameworks, interfaces, and deployment platforms for confirmation.
+      // Record versions and existing tool configuration in setup.detected_facts.
+      "answer": ["WordPress standalone plugin","PHP >=8.2","HTML","CSS","JavaScript"]
+    },
+    "conventions": {
+      "question": "Which coding style should new code follow?",
+      "answer": ["recommended"]
+    },
+    "roles": {
+      "question": "Which worker roles will agents perform?",
+      // Select worker roles or human-only. Unselected duties need a human owner.
+      "answer": ["doc-writer","dev","qa","security"]
+    },
+    "test_environment": {
+      "question": "Where can checks run?",
+      // Select one or more available execution locations.
+      "answer": ["ci"]
+    },
+    "risk_areas": {
+      "question": "Which areas apply?",
+      // Select all that apply. Choose none only by itself. Supervisor verifies this against the project.
+      "answer": ["accounts-permissions","public-network","user-interface"]
+    },
+    "approval_roles": {
+      "question": "Who may approve changes independently?",
+      // Select one or more. Review agent means a separate agent from the author.
+      "answer": ["human","review-agent"]
+    },
+    "approval_mode": {
+      "question": "Whose approval is required?",
+      // Selecting any-selected allows any listed approver. All-selected requires each listed role.
+      "answer": ["all-selected"]
+    },
+    "integration": {
+      "question": "Who may merge or accept the final files?",
+      // Supervisor agent means the coordinating agent. Authors cannot approve or merge their own changes.
+      "answer": ["human"]
+    },
+    "dependencies": {
+      "question": "How should new dependencies be approved?",
+      // An approved list must be available to the supervisor.
+      "answer": ["ask-human"]
+    },
+    "document_paths": {
+      "question": "Where should project documents go?",
+      // Defaults are docs/requirements, docs/tasks, docs/qa, docs/security, and docs/defects.
+      "answer": ["use-docs-defaults"]
+    },
+  },
+  // Supervisor-maintained progress. Preserve answers during updates.
+  "setup": {
+    "source_revision": "0e89cdbcc7cf7c1b0bb3e4cf8b67544f2e2c89a5",
+    "project_revision": "4981d9c5712a95fd724f84e5151214ba752f017f",
+    "integration_branch": "main",
+    "detected_facts": {"repository_visibility":"public","existing_files":["README.md","LICENSE"],"existing_license":"MIT","repository_access":"read/write/admin reported","shell_access":"no target checkout or production access verified","ci":"GitHub Actions selected; not configured","branch_protection":false,"production":"read-only checks only; no dedicated test environment"},
+    "document_paths": {},
+    // Record defect directory, allocation owner, and restricted evidence location.
+    "defect_management": {},
+    // Record approved native test locations and independent test owners.
+    "test_paths": {},
+    "test_owners": {},
+    // Web defaults: Playwright Test, axe-core, and applicable ZAP scans.
+    // Record approved alternatives, versions, commands, and coverage evidence.
+    "web_test_tools": {},
+    // Record approved repository documentation plan, exclusions, owners, and inventory generator.
+    "repository_documentation": {},
+    "human_owners": {},
+    // Record selected checks, commands, environments, owners, evidence, and refresh schedules.
+    // Include applicable accessibility targets, performance budgets, and logging destinations.
+    "verification_plan": [],
+    // Record selected stable rule IDs, catalog revision, installed path, and remaining coverage gaps.
+    "verification_rules": {},
+    // Record applicable architecture, settings, operations, release, and test integrity plans.
+    "architecture_boundaries": {},
+    "configuration_settings": {},
+    "observability": {},
+    "incident_management": {},
+    "release_lifecycle": {},
+    "test_integrity": {},
+    "installation_plan": [],
+    // Native skill roots, selected skill names, and source revisions.
+    "skill_roots": [],
+    "selected_skills": [],
+    // Optional UI skill bindings: record component scope and selected skill names for each scope.
+    "ui_design_skill_bindings": [],
+    "skill_verification": [],
+    "decisions": ["Human supervisor and merge authority: Joe Lippeatt.","Independent review required; supervisor accepts changes.","Native WordPress authentication and capabilities; no separate accounts.","No third-party runtime libraries or plugin dependencies. Development-only tools require approval.","Official WordPress coding conventions and project standards; WCAG 2.2 AA.","PHP 8.2 minimum; current stable WordPress and previous major release; current Chrome, Firefox, Safari, Edge; no IE.","GPL-2.0-or-later approved; existing MIT license requires replacement during installation.","Minimal documentation; documentation writer enabled.","CI static checks and safe read-only production verification only. No authenticated tests, mutations or active production security scans. Record skipped tests as NOT EXECUTED.","No optional UI design skills selected."],
+    "open_items": ["Confirm specific development-only tool versions and commands.","Resolve complete source and skill dependencies and exact installation inventory.","Production URL, risk details including private data and migrations, runtime skill roots, and release procedure not yet specified.","Verify CI, independent review and installed skill activation; no execution evidence yet."],
+    "plan_approval": null,
+    "steps": {
+      "inspect": "complete",
+      "confirm_answers": "pending",
+      "approve_plan": "pending",
+      "install": "pending",
+      "verify": "pending",
+      "handoff": "pending"
+    },
+    "next_action": "Resolve installation inventory and remaining settings; obtain human approval of exact plan before installing.",
+    "status": "incomplete"
+  }
+}
