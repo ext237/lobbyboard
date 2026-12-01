@@ -98,6 +98,7 @@
 		return {
 			name: company.name,
 			suite: company.suite,
+			website: company.website,
 			sections: company.sections.slice(),
 			contacts: company.contacts.map( function ( contact ) {
 				return Object.assign( {}, contact );
@@ -128,6 +129,8 @@
 			setStatus( company, 'saving', '' );
 			return apiFetch( request ).then( function ( data ) {
 				company.id = data.id;
+				company.website = data.website;
+				company.savedWebsite = data.website;
 				setStatus( company, 'saved', '' );
 			} );
 		} ).catch( function ( error ) {
@@ -370,20 +373,12 @@
 		save( company, { contacts: companyData( company ).contacts } );
 	}
 
-	function moveContact( company, from, to ) {
-		var moved = company.contacts.splice( from, 1 )[ 0 ];
-		company.contacts.splice( to, 0, moved );
-		renderContacts( company );
-		saveContacts( company );
-	}
-
 	function contactRow( company, contact, index ) {
 		var fields = {
 			name: __( 'Contact name', 'lobbyboard' ),
 			phone: __( 'Phone', 'lobbyboard' ),
 			phone_ext: __( 'Ext.', 'lobbyboard' ),
 			email: __( 'Email', 'lobbyboard' ),
-			website: __( 'Website', 'lobbyboard' ),
 		};
 		var cells = Object.keys( fields ).map( function ( field ) {
 			/* translators: 1: Field name. 2: Contact number. */
@@ -405,12 +400,6 @@
 			} );
 			return h( 'td', { className: 'lobbyboard-contact-cell-' + field }, [ input ] );
 		} );
-		var up = smallButton( '↑', __( 'Move contact up', 'lobbyboard' ), '', function () {
-			moveContact( company, index, index - 1 );
-		} );
-		var down = smallButton( '↓', __( 'Move contact down', 'lobbyboard' ), '', function () {
-			moveContact( company, index, index + 1 );
-		} );
 		/* translators: %d: Contact number. */
 		var remove = smallButton( '×', sprintf( __( 'Remove contact %d', 'lobbyboard' ), index + 1 ), 'lobbyboard-contact-remove', function () {
 			company.contacts.splice( index, 1 );
@@ -418,9 +407,7 @@
 			saveContacts( company );
 			company.addContactButton.focus();
 		} );
-		up.disabled = 0 === index;
-		down.disabled = company.contacts.length - 1 === index;
-		cells.push( h( 'td', { className: 'lobbyboard-contact-actions' }, [ up, down, remove ] ) );
+		cells.push( h( 'td', { className: 'lobbyboard-contact-actions' }, [ remove ] ) );
 		return h( 'tr', {}, cells );
 	}
 
@@ -434,7 +421,7 @@
 	function contactsRow( company ) {
 		company.contactsBody = h( 'tbody' );
 		company.addContactButton = smallButton( __( '+ Add contact', 'lobbyboard' ), '', 'lobbyboard-add-contact', function () {
-			company.contacts.push( { name: '', phone: '', phone_ext: '', email: '', website: '' } );
+			company.contacts.push( { name: '', phone: '', phone_ext: '', email: '' } );
 			renderContacts( company );
 			company.contactsBody.lastChild.querySelector( 'input' ).focus();
 		} );
@@ -480,6 +467,7 @@
 	function companyRow( company ) {
 		var nameInput = textInput( company.name, __( 'Company name', 'lobbyboard' ), 'lobbyboard-name-input', __( 'Company name', 'lobbyboard' ) );
 		var suiteInput = textInput( company.suite, __( 'Suite', 'lobbyboard' ), 'lobbyboard-suite-input', __( 'Suite', 'lobbyboard' ) );
+		var websiteInput = textInput( company.website, __( 'Company website', 'lobbyboard' ), 'lobbyboard-website-input', __( 'Website, such as example.com', 'lobbyboard' ) );
 		var deleteButton = h( 'button', {
 			type: 'button',
 			className: 'button-link lobbyboard-delete',
@@ -507,6 +495,17 @@
 			company.suite = value;
 			save( company, { suite: value } );
 		} );
+		bindField( websiteInput, function () {
+			return company.website;
+		}, function ( value ) {
+			company.website = value;
+			save( company, { website: value } ).then( function () {
+				// Show the stored form, such as "https://example.com", unless the user is typing in the field.
+				if ( company.savedWebsite !== undefined && document.activeElement !== websiteInput ) {
+					websiteInput.value = company.savedWebsite;
+				}
+			} );
+		} );
 		deleteButton.addEventListener( 'click', function () {
 			deleteCompany( company );
 		} );
@@ -516,7 +515,7 @@
 		contactsRow( company );
 
 		company.row = h( 'tr', { className: 'lobbyboard-company-row' }, [
-			h( 'td', { className: 'lobbyboard-col-name' }, [ nameInput ] ),
+			h( 'td', { className: 'lobbyboard-col-name' }, [ nameInput, websiteInput ] ),
 			h( 'td', { className: 'lobbyboard-col-suite' }, [ suiteInput ] ),
 			sectionsCell( company ),
 			h( 'td', { className: 'lobbyboard-col-actions' }, [ deleteButton, company.statusEl ] ),
@@ -535,6 +534,7 @@
 			rowId: nextRowId++,
 			name: data.name || '',
 			suite: data.suite || '',
+			website: data.website || '',
 			sections: ( data.sections || [] ).map( function ( section ) {
 				return section.id;
 			} ),

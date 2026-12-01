@@ -48,7 +48,13 @@ $lobbyboard_prefix = $view['id_prefix'];
 					?>
 					<li class="lobbyboard-company" data-lobbyboard-name="<?php echo esc_attr( $lobbyboard_company['name'] ); ?>">
 						<div class="lobbyboard-company-row">
-							<span class="lobbyboard-company-name"><?php echo esc_html( $lobbyboard_company['name'] ); ?></span>
+							<span class="lobbyboard-company-name">
+								<?php if ( '' !== $lobbyboard_company['website'] ) : ?>
+									<a class="lobbyboard-company-link" href="<?php echo esc_url( $lobbyboard_company['website'], array( 'http', 'https' ) ); ?>"><?php echo esc_html( $lobbyboard_company['name'] ); ?></a>
+								<?php else : ?>
+									<?php echo esc_html( $lobbyboard_company['name'] ); ?>
+								<?php endif; ?>
+							</span>
 							<?php if ( '' !== $lobbyboard_company['suite'] ) : ?>
 								<span class="lobbyboard-suite">
 									<?php
@@ -89,9 +95,6 @@ $lobbyboard_prefix = $view['id_prefix'];
 										<span class="lobbyboard-contact-email">
 											<?php if ( '' !== $lobbyboard_contact['email'] && is_email( $lobbyboard_contact['email'] ) ) : ?>
 												<a class="lobbyboard-email" href="<?php echo esc_url( 'mailto:' . $lobbyboard_contact['email'], array( 'mailto' ) ); ?>"><?php echo esc_html( $lobbyboard_contact['email'] ); ?></a>
-											<?php endif; ?>
-											<?php if ( '' !== $lobbyboard_contact['website'] ) : ?>
-												<a class="lobbyboard-website" href="<?php echo esc_url( $lobbyboard_contact['website'], array( 'http', 'https' ) ); ?>"><?php echo esc_html( \LobbyBoard\Contacts::get_website_label( $lobbyboard_contact['website'] ) ); ?></a>
 											<?php endif; ?>
 										</span>
 									</li>

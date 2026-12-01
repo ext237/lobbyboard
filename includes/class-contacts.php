@@ -45,7 +45,7 @@ final class Contacts {
 	 * @return string[]
 	 */
 	public static function get_fields(): array {
-		return array( 'name', 'phone', 'phone_ext', 'email', 'website' );
+		return array( 'name', 'phone', 'phone_ext', 'email' );
 	}
 
 	/**
@@ -107,39 +107,80 @@ final class Contacts {
 	}
 
 	/**
-	 * Returns a website URL with an http or https scheme, or an empty string.
-	 *
-	 * A value without a scheme, such as "example.com", gets "https://".
+	 * Returns the contacts sorted by last name. Contacts with no name go last, in their stored order.
 	 *
 	 * @since 0.1.0
 	 *
-	 * @param string $value Website value.
-	 * @return string
+	 * @param array[] $contacts Sanitized contacts.
+	 * @return array[]
 	 */
-	public static function sanitize_website( string $value ): string {
-		$value = trim( $value );
+	public static function sort_by_last_name( array $contacts ): array {
+		$named   = array();
+		$unnamed = array();
 
-		if ( '' === $value ) {
-			return '';
+		foreach ( $contacts as $contact ) {
+			if ( '' === trim( $contact['name'] ) ) {
+				$unnamed[] = $contact;
+			} else {
+				$named[] = $contact;
+			}
 		}
 
-		if ( ! preg_match( '#^https?://#i', $value ) ) {
-			$value = 'https://' . $value;
-		}
+		$named = Sorter::sort_by_name(
+			$named,
+			static function ( $contact ) {
+				return self::get_last_name_key( $contact['name'] );
+			},
+			'contact'
+		);
 
-		return esc_url_raw( $value, array( 'http', 'https' ) );
+		return array_merge( $named, $unnamed );
 	}
 
 	/**
-	 * Returns the website text to display: the URL without the scheme or the last slash.
+	 * Returns a sort key that starts with the last name, such as "stanfield kim stanfield, m.a., lpc".
+	 *
+	 * The function ignores text after the first comma, and credentials and suffixes at the end,
+	 * such as "LPC", "PhD", or "Jr.". It keeps the full name at the end of the key to sort equal last names.
 	 *
 	 * @since 0.1.0
 	 *
-	 * @param string $url Website URL.
+	 * @param string $name Contact name.
 	 * @return string
 	 */
-	public static function get_website_label( string $url ): string {
-		return rtrim( (string) preg_replace( '#^https?://#i', '', $url ), '/' );
+	public static function get_last_name_key( string $name ): string {
+		$main        = trim( explode( ',', $name )[0] );
+		$tokens      = preg_split( '/\s+/', $main );
+		$tokens      = is_array( $tokens ) ? array_values( array_filter( $tokens ) ) : array();
+		$is_all_caps = strtoupper( $main ) === $main;
+
+		while ( count( $tokens ) > 1 && self::is_name_suffix( (string) end( $tokens ), $is_all_caps ) ) {
+			array_pop( $tokens );
+		}
+
+		$last = empty( $tokens ) ? $name : (string) end( $tokens );
+
+		return $last . ' ' . $name;
+	}
+
+	/**
+	 * Returns true when a word at the end of a name is a credential or suffix.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param string $word        Last word of the name.
+	 * @param bool   $is_all_caps True when the whole name is in capital letters.
+	 * @return bool
+	 */
+	private static function is_name_suffix( string $word, bool $is_all_caps ): bool {
+		$plain = strtolower( trim( $word, '.' ) );
+
+		if ( in_array( $plain, array( 'jr', 'sr', 'ii', 'iii', 'iv', 'phd', 'md', 'dds', 'dc', 'esq', 'cpa' ), true ) ) {
+			return true;
+		}
+
+		// A word in capital letters, such as "LPC" or "M.A.", is a credential, unless the whole name is in capitals.
+		return ! $is_all_caps && (bool) preg_match( '/^[A-Z][A-Z.\-]+$/', $word );
 	}
 
 	/**
@@ -158,13 +199,7 @@ final class Contacts {
 				? (string) $raw_contact[ $field ]
 				: '';
 
-			if ( 'email' === $field ) {
-				$clean_value = sanitize_email( $raw_value );
-			} elseif ( 'website' === $field ) {
-				$clean_value = self::sanitize_website( $raw_value );
-			} else {
-				$clean_value = sanitize_text_field( $raw_value );
-			}
+			$clean_value = 'email' === $field ? sanitize_email( $raw_value ) : sanitize_text_field( $raw_value );
 
 			$contact[ $field ] = mb_substr( $clean_value, 0, self::MAX_FIELD_LENGTH );
 		}

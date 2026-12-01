@@ -132,6 +132,7 @@ final class Import_Runner {
 		}
 
 		update_post_meta( $post_id, Post_Types::META_SUITE, wp_slash( $company['suite'] ) );
+		update_post_meta( $post_id, Post_Types::META_WEBSITE, wp_slash( $company['website'] ) );
 		update_post_meta( $post_id, Post_Types::META_CONTACTS, wp_slash( $company['contacts'] ) );
 		wp_set_object_terms( $post_id, $term_ids, Post_Types::SECTION );
 
@@ -140,7 +141,7 @@ final class Import_Runner {
 	}
 
 	/**
-	 * Adds new sections and contacts to an existing company, and sets an empty suite.
+	 * Adds new sections and contacts to an existing company, and sets an empty suite or website.
 	 *
 	 * @since 0.1.0
 	 *
@@ -160,6 +161,11 @@ final class Import_Runner {
 
 		if ( '' === $suite && '' !== $company['suite'] ) {
 			update_post_meta( $post_id, Post_Types::META_SUITE, wp_slash( $company['suite'] ) );
+			$changed = true;
+		}
+
+		if ( '' !== $company['website'] && '' === Post_Types::sanitize_website( get_post_meta( $post_id, Post_Types::META_WEBSITE, true ) ) ) {
+			update_post_meta( $post_id, Post_Types::META_WEBSITE, wp_slash( $company['website'] ) );
 			$changed = true;
 		}
 

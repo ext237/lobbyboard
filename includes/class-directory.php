@@ -85,7 +85,8 @@ final class Directory {
 	 *     @type int     $id       Post ID.
 	 *     @type string  $name     Company name.
 	 *     @type string  $suite    Suite.
-	 *     @type array[] $contacts Contacts. See Contacts::sanitize().
+	 *     @type string  $website  Website URL, or an empty string.
+	 *     @type array[] $contacts Contacts sorted by last name. See Contacts::sanitize().
 	 * }
 	 */
 	public static function get_company_data( \WP_Post $post ): array {
@@ -93,7 +94,8 @@ final class Directory {
 			'id'       => $post->ID,
 			'name'     => Names::decode( $post->post_title ),
 			'suite'    => Post_Types::sanitize_suite( get_post_meta( $post->ID, Post_Types::META_SUITE, true ) ),
-			'contacts' => Contacts::sanitize( get_post_meta( $post->ID, Post_Types::META_CONTACTS, true ) ),
+			'website'  => Post_Types::sanitize_website( get_post_meta( $post->ID, Post_Types::META_WEBSITE, true ) ),
+			'contacts' => Contacts::sort_by_last_name( Contacts::sanitize( get_post_meta( $post->ID, Post_Types::META_CONTACTS, true ) ) ),
 		);
 	}
 

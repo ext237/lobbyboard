@@ -403,6 +403,10 @@ final class REST_Controller {
 				'type'              => 'string',
 				'sanitize_callback' => array( Post_Types::class, 'sanitize_suite' ),
 			),
+			'website'  => array(
+				'type'              => 'string',
+				'sanitize_callback' => array( Post_Types::class, 'sanitize_website' ),
+			),
 			'sections' => array(
 				'type'              => 'array',
 				'items'             => array( 'type' => 'integer' ),
@@ -428,6 +432,10 @@ final class REST_Controller {
 	private static function save_company_fields( int $post_id, $request ) {
 		if ( isset( $request['suite'] ) ) {
 			update_post_meta( $post_id, Post_Types::META_SUITE, wp_slash( $request['suite'] ) );
+		}
+
+		if ( isset( $request['website'] ) ) {
+			update_post_meta( $post_id, Post_Types::META_WEBSITE, wp_slash( $request['website'] ) );
 		}
 
 		if ( isset( $request['contacts'] ) ) {

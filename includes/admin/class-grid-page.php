@@ -123,19 +123,32 @@ final class Grid_Page {
 			<p class="description" id="lobbyboard-grid-help"><?php esc_html_e( 'Changes save when you leave a field or press Enter. Press Escape to undo the current field. A company shows in the directory only when it has at least one section.', 'lobbyboard' ); ?></p>
 			<noscript><p><?php esc_html_e( 'The Companies screen needs JavaScript.', 'lobbyboard' ); ?></p></noscript>
 
-			<dialog id="lobbyboard-section-dialog" class="lobbyboard-dialog" aria-labelledby="lobbyboard-section-dialog-title">
-				<form method="dialog" id="lobbyboard-section-form">
-					<h2 id="lobbyboard-section-dialog-title"><?php esc_html_e( 'Add new section', 'lobbyboard' ); ?></h2>
-					<label for="lobbyboard-new-section-name"><?php esc_html_e( 'Section name', 'lobbyboard' ); ?></label>
-					<input type="text" id="lobbyboard-new-section-name" class="regular-text" autocomplete="off" required>
-					<p class="lobbyboard-dialog-error" id="lobbyboard-section-dialog-error" role="alert" hidden></p>
-					<div class="lobbyboard-dialog-actions">
-						<button type="submit" class="button button-primary"><?php esc_html_e( 'Submit', 'lobbyboard' ); ?></button>
-						<button type="button" class="button" id="lobbyboard-section-dialog-cancel"><?php esc_html_e( 'Cancel', 'lobbyboard' ); ?></button>
-					</div>
-				</form>
-			</dialog>
+			<?php self::render_section_dialog(); ?>
 		</div>
+		<?php
+	}
+
+	/**
+	 * Renders the "Add new section" dialog.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @return void
+	 */
+	private static function render_section_dialog() {
+		?>
+		<dialog id="lobbyboard-section-dialog" class="lobbyboard-dialog" aria-labelledby="lobbyboard-section-dialog-title">
+			<form method="dialog" id="lobbyboard-section-form">
+				<h2 id="lobbyboard-section-dialog-title"><?php esc_html_e( 'Add new section', 'lobbyboard' ); ?></h2>
+				<label for="lobbyboard-new-section-name"><?php esc_html_e( 'Section name', 'lobbyboard' ); ?></label>
+				<input type="text" id="lobbyboard-new-section-name" class="regular-text" autocomplete="off" required>
+				<p class="lobbyboard-dialog-error" id="lobbyboard-section-dialog-error" role="alert" hidden></p>
+				<div class="lobbyboard-dialog-actions">
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Submit', 'lobbyboard' ); ?></button>
+					<button type="button" class="button" id="lobbyboard-section-dialog-cancel"><?php esc_html_e( 'Cancel', 'lobbyboard' ); ?></button>
+				</div>
+			</form>
+		</dialog>
 		<?php
 	}
 }

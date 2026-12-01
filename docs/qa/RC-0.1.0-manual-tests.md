@@ -31,9 +31,11 @@ Record for each run: the tested commit, WordPress version, PHP version, theme, b
 | 3.3 | Under Sections, select "Add new". Type "Test Section". Select Submit. | A popup opens. After Submit, a pill shows in the box. The section exists on the Sections screen. Cancel closes the popup with no change. |
 | 3.4 | Select "Select". Check a second section. Type in the filter box. Select Done. | A list of all sections opens with the current ones checked. The filter narrows the list. Two pills show. "Saved". Escape or a click outside also closes the list. |
 | 3.5 | Select the × on a pill. | The pill goes away. "Saved". |
-| 3.6 | Under a company, select "+ Add contact". Fill in name, phone, extension, email, and website. Press Tab between the fields. | Contacts always show under the company. Each field saves. |
+| 3.6 | Under a company, select "+ Add contact". Fill in name, phone, extension, and email. Press Tab between the fields. | Contacts always show under the company. Each field saves. |
+| 3.6a | Type `example.com` in the Website field under a company name. Press Tab. Reload. | The field shows `https://example.com`. On the front end, the company name is a link to the website. |
+| 3.6b | Add contacts "Kim Stanfield, M.A., LPC" and "Samantha Perez, M.A., LPC". Reload. | Contacts sort by last name (Perez, then Stanfield) on this screen and on the front end. Contacts with no name show last. |
 | 3.7 | Type `not-an-email` in an email field. Press Tab. | The field shows a red border. The row shows an error. Nothing saves. |
-| 3.8 | Add a second contact. Use ↑ and ↓. Select Remove. | The order changes and saves. Remove deletes the contact. |
+| 3.8 | Select × on a contact. | The contact is removed and the change saves. |
 | 3.9 | Change a company name. Press Escape before you leave the field. | The old name comes back. Nothing saves. |
 | 3.10 | Clear a saved company name. Press Tab. | Error "Enter a company name." The old name comes back. |
 | 3.11 | Use the search box and the section list above the grid. | Rows filter immediately. The "x of y companies" count updates. |

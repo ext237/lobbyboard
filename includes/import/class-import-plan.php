@@ -302,6 +302,7 @@ final class Import_Plan {
 				'name'       => $record['company'],
 				'suite'      => '',
 				'suites'     => array(),
+				'website'    => '',
 				'sections'   => array(),
 				'contacts'   => array(),
 				'rows'       => 0,
@@ -335,7 +336,7 @@ final class Import_Plan {
 	/**
 	 * Adds one contact to its company when the company does not have it.
 	 *
-	 * The phone is stored as digits. A domain in the email cell becomes the contact website.
+	 * The phone is stored as digits. A domain in the email cell becomes the company website.
 	 *
 	 * @since 0.1.0
 	 *
@@ -350,6 +351,10 @@ final class Import_Plan {
 		$email                     = Import_Row::classify_email( $raw_contact['email'] );
 		$company_name              = $plan['companies'][ $key ]['name'];
 
+		if ( '' !== $email['website'] && '' === $plan['companies'][ $key ]['website'] ) {
+			$plan['companies'][ $key ]['website'] = Post_Types::sanitize_website( $email['website'] );
+		}
+
 		if ( $email['invalid'] ) {
 			/* translators: 1: Table or file name. 2: Row number. 3: Company name. 4: Email address. */
 			$plan['warnings'][] = sprintf( __( '%1$s, row %2$d (%3$s): "%4$s" is not a valid email address or website. The contact is imported without it.', 'lobbyboard' ), $where[0], $where[1], $company_name, $raw_contact['email'] );
@@ -362,7 +367,6 @@ final class Import_Plan {
 					'phone'     => $phone,
 					'phone_ext' => $phone_ext,
 					'email'     => $email['email'],
-					'website'   => $email['website'],
 				),
 			)
 		)[0];
@@ -399,7 +403,7 @@ final class Import_Plan {
 		$email = strtolower( trim( (string) ( $contact['email'] ?? '' ) ) );
 
 		if ( '' === $name && '' === $email ) {
-			return 'phone:' . preg_replace( '/\D+/', '', (string) ( $contact['phone'] ?? '' ) ) . ',' . ( $contact['phone_ext'] ?? '' ) . '|' . ( $contact['website'] ?? '' );
+			return 'phone:' . preg_replace( '/\D+/', '', (string) ( $contact['phone'] ?? '' ) ) . ',' . ( $contact['phone_ext'] ?? '' );
 		}
 
 		return $name . '|' . $email;

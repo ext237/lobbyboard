@@ -52,6 +52,14 @@ final class Post_Types {
 	const META_CONTACTS = '_lobbyboard_contacts';
 
 	/**
+	 * Meta key for the company website.
+	 *
+	 * @since 0.1.0
+	 * @var string
+	 */
+	const META_WEBSITE = '_lobbyboard_website';
+
+	/**
 	 * Maximum length of the suite value, in characters.
 	 *
 	 * @since 0.1.0
@@ -173,6 +181,25 @@ final class Post_Types {
 
 		register_post_meta(
 			self::COMPANY,
+			self::META_WEBSITE,
+			array(
+				'type'              => 'string',
+				'description'       => __( 'Company website URL.', 'lobbyboard' ),
+				'single'            => true,
+				'default'           => '',
+				'sanitize_callback' => array( self::class, 'sanitize_website' ),
+				'auth_callback'     => array( self::class, 'can_edit_company_meta' ),
+				'show_in_rest'      => array(
+					'schema' => array(
+						'type'      => 'string',
+						'maxLength' => 200,
+					),
+				),
+			)
+		);
+
+		register_post_meta(
+			self::COMPANY,
 			self::META_CONTACTS,
 			array(
 				'type'              => 'array',
@@ -202,6 +229,42 @@ final class Post_Types {
 		}
 
 		return mb_substr( sanitize_text_field( (string) $value ), 0, self::MAX_SUITE_LENGTH );
+	}
+
+	/**
+	 * Returns a website URL with an http or https scheme, or an empty string.
+	 *
+	 * A value without a scheme, such as "example.com", gets "https://".
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param mixed $value Website value.
+	 * @return string
+	 */
+	public static function sanitize_website( $value ): string {
+		$value = is_scalar( $value ) ? trim( (string) $value ) : '';
+
+		if ( '' === $value ) {
+			return '';
+		}
+
+		if ( ! preg_match( '#^https?://#i', $value ) ) {
+			$value = 'https://' . $value;
+		}
+
+		return mb_substr( esc_url_raw( $value, array( 'http', 'https' ) ), 0, 200 );
+	}
+
+	/**
+	 * Returns the website text to display: the URL without the scheme or the last slash.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param string $url Website URL.
+	 * @return string
+	 */
+	public static function get_website_label( string $url ): string {
+		return rtrim( (string) preg_replace( '#^https?://#i', '', $url ), '/' );
 	}
 
 	/**

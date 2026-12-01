@@ -81,6 +81,11 @@
 	font-weight: 600;
 }
 
+.lobbyboard-website-input {
+	margin-top: 4px;
+	font-size: 12px;
+}
+
 .lobbyboard-input[aria-invalid="true"] {
 	border-color: #d63638;
 	box-shadow: 0 0 0 1px #d63638;
@@ -262,23 +267,19 @@
 }
 
 .lobbyboard-contact-cell-name {
-	width: 24%;
+	width: 30%;
 }
 
 .lobbyboard-contact-cell-phone {
-	width: 16%;
+	width: 20%;
 }
 
 .lobbyboard-contact-cell-phone_ext {
-	width: 7%;
+	width: 8%;
 }
 
 .lobbyboard-contact-cell-email {
-	width: 25%;
-}
-
-.lobbyboard-contact-cell-website {
-	width: 18%;
+	width: 36%;
 }
 
 .lobbyboard-contact-actions {

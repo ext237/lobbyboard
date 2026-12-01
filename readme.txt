@@ -4,7 +4,7 @@ Tags: directory, tenant directory, office building, business directory, listings
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ Filters:
 * `lobbyboard_sort_key( $key, $name, $context )` changes the sort key of a section or company name. `$context` is `section` or `company`.
 * `lobbyboard_default_roles( $roles )` changes the roles that get access on a new install. Default: administrator and editor.
 
-The directory markup uses stable class names: `lobbyboard`, `lobbyboard-filter`, `lobbyboard-filter-label`, `lobbyboard-filter-input`, `lobbyboard-filter-status`, `lobbyboard-section`, `lobbyboard-section-title`, `lobbyboard-section-desc`, `lobbyboard-company-list`, `lobbyboard-company`, `lobbyboard-company-row`, `lobbyboard-company-name`, `lobbyboard-suite`, `lobbyboard-toggle`, `lobbyboard-contact-list`, `lobbyboard-contact-row`, `lobbyboard-contact-name`, `lobbyboard-contact-phone`, `lobbyboard-phone`, `lobbyboard-contact-email`, `lobbyboard-email`, and `lobbyboard-no-results`.
+The directory markup uses stable class names: `lobbyboard`, `lobbyboard-filter`, `lobbyboard-filter-label`, `lobbyboard-filter-input`, `lobbyboard-filter-status`, `lobbyboard-section`, `lobbyboard-section-title`, `lobbyboard-section-desc`, `lobbyboard-company-list`, `lobbyboard-company`, `lobbyboard-company-row`, `lobbyboard-company-name`, `lobbyboard-company-link`, `lobbyboard-suite`, `lobbyboard-toggle`, `lobbyboard-contact-list`, `lobbyboard-contact-row`, `lobbyboard-contact-name`, `lobbyboard-contact-phone`, `lobbyboard-phone`, `lobbyboard-contact-email`, `lobbyboard-email`, and `lobbyboard-no-results`.
 
 Change colors, spacing, and column widths with CSS custom properties on `.lobbyboard`, such as `--lobbyboard-stripe`, `--lobbyboard-muted-opacity`, `--lobbyboard-company-columns`, and `--lobbyboard-contact-columns`.
 
@@ -87,6 +87,10 @@ LobbyBoard keeps all data when you deactivate or delete it. To delete all data w
 5. The Settings screen.
 
 == Changelog ==
+
+= 0.1.2 =
+* The website belongs to the company. The company name links to it. Existing contact websites move to their company.
+* Contacts sort by last name. The move up and move down buttons are removed.
 
 = 0.1.1 =
 * Companies screen: contacts always show, section Select and Add new buttons, trash icon for delete.
