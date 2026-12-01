@@ -17,6 +17,7 @@ require_once __DIR__ . '/class-capabilities.php';
 require_once __DIR__ . '/class-contacts.php';
 require_once __DIR__ . '/class-post-types.php';
 require_once __DIR__ . '/class-installer.php';
+require_once __DIR__ . '/class-rest-access.php';
 
 /**
  * Registers the plugin hooks and runs the lifecycle routines.
@@ -35,6 +36,7 @@ final class Plugin {
 	public static function init() {
 		add_action( 'init', array( Post_Types::class, 'register' ) );
 		add_action( 'init', array( Installer::class, 'maybe_upgrade' ) );
+		add_filter( 'rest_request_before_callbacks', array( Rest_Access::class, 'restrict' ), 10, 3 );
 	}
 
 	/**
