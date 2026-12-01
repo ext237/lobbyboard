@@ -72,6 +72,40 @@ final class Settings {
 	}
 
 	/**
+	 * Returns sanitized settings for storage, and applies the submitted role access.
+	 *
+	 * The settings form sends the role checkboxes as "manager_roles" with a
+	 * "manager_roles_submitted" marker. The function applies them to the roles and
+	 * does not store them. The marker prevents a role change when WordPress calls
+	 * this function a second time on the already sanitized value.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param mixed $value Submitted settings.
+	 * @return array Sanitized settings. See get_defaults().
+	 */
+	public static function sanitize( $value ) {
+		if ( ! is_array( $value ) ) {
+			return self::get_all();
+		}
+
+		if ( isset( $value['manager_roles_submitted'] ) && current_user_can( 'manage_options' ) ) {
+			$roles = isset( $value['manager_roles'] ) && is_array( $value['manager_roles'] ) ? $value['manager_roles'] : array();
+			Capabilities::set_manager_roles( array_map( 'sanitize_key', array_filter( $roles, 'is_string' ) ) );
+		}
+
+		$phone_display = isset( $value['phone_display'] ) ? sanitize_key( $value['phone_display'] ) : '';
+		$country_code  = isset( $value['country_code'] ) && is_scalar( $value['country_code'] ) ? (string) $value['country_code'] : '';
+
+		return array(
+			'phone_display'            => in_array( $phone_display, array( 'as_entered', 'north_american' ), true ) ? $phone_display : 'as_entered',
+			'country_code'             => substr( (string) preg_replace( '/\D+/', '', $country_code ), 0, 4 ),
+			'show_search'              => ! empty( $value['show_search'] ),
+			'delete_data_on_uninstall' => ! empty( $value['delete_data_on_uninstall'] ),
+		);
+	}
+
+	/**
 	 * Returns true when the site owner chose to delete all data on uninstall.
 	 *
 	 * @since 0.1.0

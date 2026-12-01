@@ -83,6 +83,42 @@ final class Capabilities {
 	}
 
 	/**
+	 * Gives the capability to the listed roles and removes it from all other roles.
+	 *
+	 * The administrator role always keeps the capability. Unknown role names are ignored.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param string[] $role_names Roles that can manage the directory.
+	 * @return void
+	 */
+	public static function set_manager_roles( array $role_names ) {
+		$role_names[] = self::LOCKED_ROLE;
+
+		foreach ( wp_roles()->role_objects as $role_name => $role ) {
+			if ( in_array( $role_name, $role_names, true ) ) {
+				$role->add_cap( self::MANAGE );
+			} else {
+				$role->remove_cap( self::MANAGE );
+			}
+		}
+	}
+
+	/**
+	 * Returns true when the role has the capability.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param string $role_name Role name.
+	 * @return bool
+	 */
+	public static function role_can_manage( string $role_name ): bool {
+		$role = get_role( $role_name );
+
+		return null !== $role && $role->has_cap( self::MANAGE );
+	}
+
+	/**
 	 * Removes the capability from every role on the current site.
 	 *
 	 * Only the uninstall routine calls this, when the site owner chose to delete all data.

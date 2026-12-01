@@ -7,7 +7,12 @@ Lobbyboard is a standalone WordPress plugin for multi-tenant office building dir
 | AGENTS.md | Human supervisor; project policy |
 | lobbyboard.php | Developer; main plugin file: header, constants, bootstrap |
 | uninstall.php | Developer; data removal when the delete setting is on |
-| includes/ | Developer; PHP classes, one class in each `class-*.php` file |
+| readme.txt | Developer; WordPress.org readme |
+| includes/ | Developer; core PHP classes, one class in each `class-*.php` file |
+| includes/admin/ | Developer; admin menu, Companies grid, Sections, Import, and Settings screens |
+| includes/import/ | Developer; TablePress and CSV import: source, plan, runner |
+| templates/ | Developer; front-end directory template |
+| assets/css/, assets/js/ | Developer; front-end and admin styles and scripts, no build step |
 | .distignore, .editorconfig | Developer; release exclusions and editor formatting |
 | standards/ | Supervisor; standards and setup record |
 | .agents/skills/, .claude/skills/ | Supervisor; selected skills |

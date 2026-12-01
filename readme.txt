@@ -1,0 +1,92 @@
+=== LobbyBoard ===
+Contributors: ext237
+Tags: directory, tenant directory, office building, business directory, listings
+Requires at least: 6.5
+Tested up to: 7.0
+Requires PHP: 8.0
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A searchable, mobile-friendly tenant directory for office buildings, medical plazas, co-working spaces, and other multi-tenant properties.
+
+== Description ==
+
+LobbyBoard shows a categorized tenant directory on any page. Editors manage every company on one spreadsheet-style screen. Visitors get a clean list that they can search, and that works on phones.
+
+* **One screen for all companies.** Edit names, suites, sections, and contacts in place. Each change saves when you leave the field.
+* **Sections are automatic.** Put the `[lobbyboard]` shortcode on a page once. New sections show without page edits. Empty sections are hidden.
+* **One company, many sections.** Enter a company once and show it in each section where it belongs.
+* **Alphabetical order.** Sections and companies sort by name.
+* **Live search.** Visitors can search by company, contact name, or section. The search does not reload the page.
+* **Phone and email links.** Phone numbers become tel: links, with international numbers supported. Email addresses become mailto: links.
+* **Mobile layout.** Contacts fold behind a "More" button on small screens.
+* **Access for any role.** Let Contributors or other roles manage the directory without giving them other publishing rights.
+* **Import.** Move existing data from TablePress tables or a CSV file. A preview shows the result before anything changes.
+
+LobbyBoard makes no external requests and loads no files from other servers.
+
+= Shortcode =
+
+`[lobbyboard]` shows all sections.
+
+Optional attributes:
+
+* `filter="yes"` or `filter="no"` shows or hides the search box. The default comes from Settings.
+* `sections="slug-a,slug-b"` shows only these sections. Find each slug on the LobbyBoard > Sections screen.
+
+= For developers =
+
+Filters:
+
+* `lobbyboard_format_phone( $display, $phone, $ext, $mode )` changes the displayed phone text.
+* `lobbyboard_sort_key( $key, $name, $context )` changes the sort key of a section or company name. `$context` is `section` or `company`.
+* `lobbyboard_default_roles( $roles )` changes the roles that get access on a new install. Default: administrator and editor.
+
+The directory markup uses stable class names: `lobbyboard`, `lobbyboard-filter`, `lobbyboard-filter-label`, `lobbyboard-filter-input`, `lobbyboard-filter-status`, `lobbyboard-section`, `lobbyboard-section-title`, `lobbyboard-section-desc`, `lobbyboard-company-list`, `lobbyboard-company`, `lobbyboard-company-row`, `lobbyboard-company-name`, `lobbyboard-suite`, `lobbyboard-toggle`, `lobbyboard-contact-list`, `lobbyboard-contact-row`, `lobbyboard-contact-name`, `lobbyboard-contact-phone`, `lobbyboard-phone`, `lobbyboard-contact-email`, `lobbyboard-email`, and `lobbyboard-no-results`.
+
+Change colors, spacing, and column widths with CSS custom properties on `.lobbyboard`, such as `--lobbyboard-stripe`, `--lobbyboard-muted-opacity`, `--lobbyboard-company-columns`, and `--lobbyboard-contact-columns`.
+
+The Companies screen uses the REST routes `lobbyboard/v1/companies` and `lobbyboard/v1/sections`. Only users with the `lobbyboard_manage` capability can use them. The core `wp/v2` routes for companies and sections are also limited to those users.
+
+== Installation ==
+
+1. Upload the `lobbyboard` folder to `/wp-content/plugins/`, or install the plugin from the Plugins screen.
+2. Activate the plugin.
+3. Go to LobbyBoard > Companies and add companies, or use LobbyBoard > Import.
+4. Add the `[lobbyboard]` shortcode to a page.
+
+== Frequently Asked Questions ==
+
+= How do I let Contributors edit the directory? =
+
+Go to LobbyBoard > Settings. Under "Who can manage the directory", select Contributor and save. Contributors can then add, edit, and delete companies and sections. They get no other new permissions. Only administrators can open the Settings screen.
+
+= How do I migrate from TablePress? =
+
+Go to LobbyBoard > Import. The screen lists your TablePress tables, even when TablePress is inactive. Select the tables to import. Each table becomes one section. Check the column for each field, then check the preview. Select "Run import". Your TablePress tables do not change. Replace the TablePress shortcodes on your directory page with `[lobbyboard]`.
+
+= Why does a company not show in the directory? =
+
+A company shows only when it has at least one section. Check the Sections column on the Companies screen.
+
+= Can I hide a section without deleting it? =
+
+A section with no companies is hidden automatically. To hide a section that has companies, use the `sections` shortcode attribute to list only the sections that you want to show.
+
+= What happens to my data if I deactivate or delete the plugin? =
+
+LobbyBoard keeps all data when you deactivate or delete it. To delete all data when you delete the plugin, first select "Delete all LobbyBoard data when the plugin is deleted" in Settings.
+
+== Screenshots ==
+
+1. The directory on a page, with the search box.
+2. The directory on a phone, with contacts folded.
+3. The Companies screen.
+4. The Import preview.
+5. The Settings screen.
+
+== Changelog ==
+
+= 0.1.0 =
+* First release candidate.

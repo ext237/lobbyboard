@@ -72,6 +72,7 @@ final class Installer {
 		// The front end reads the settings on directory pages, so keep the default autoload behavior.
 		add_option( Settings::OPTION, Settings::get_defaults() );
 
-		update_option( self::VERSION_OPTION, self::DB_VERSION, false );
+		// maybe_upgrade() reads this option on each request, so it autoloads.
+		update_option( self::VERSION_OPTION, self::DB_VERSION );
 	}
 }

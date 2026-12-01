@@ -85,6 +85,30 @@ final class Uninstaller {
 
 		delete_option( Settings::OPTION );
 		delete_option( Installer::VERSION_OPTION );
+		self::delete_import_transients();
+	}
+
+	/**
+	 * Deletes the import state transients of all users.
+	 *
+	 * Each user has a transient named lobbyboard_import_{user ID}. With a persistent
+	 * object cache, the transients are not in the options table and expire after one hour.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @return void
+	 */
+	private static function delete_import_transients() {
+		global $wpdb;
+
+		// No core API deletes transients by name pattern.
+		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time cleanup during uninstall.
+			$wpdb->prepare(
+				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+				$wpdb->esc_like( '_transient_lobbyboard_import_' ) . '%',
+				$wpdb->esc_like( '_transient_timeout_lobbyboard_import_' ) . '%'
+			)
+		);
 	}
 
 	/**
