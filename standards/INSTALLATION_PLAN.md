@@ -39,3 +39,7 @@ Do not report source review as proof of runtime security or accessibility confor
 ## Acceptance
 
 Human supervisor approves exact installation plan and merges after independent review and required checks. GitHub branch protection is currently absent; do not change it without explicit approval. Setup remains incomplete until installation and verification are performed. No production access or agent skill activation has been verified.
+
+## Implementation progress
+
+Installed selected guides, worker roles, 14 skills in both native roots, selected checkers and filtered catalogs, project records, GPL license, and source-only CI. Pending: full link and dependency reconciliation, WPCS/PHPStan configuration, execution evidence, independent review and runtime skill activation. Setup remains incomplete. No production tests executed.

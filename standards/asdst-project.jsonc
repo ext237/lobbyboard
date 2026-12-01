@@ -94,25 +94,474 @@
     "incident_management": {},
     "release_lifecycle": {},
     "test_integrity": {},
-    "installation_plan": [],
+    "installation_plan": [
+  {
+    "destination": ".agents/skills/asd-ste100/SKILL.md",
+    "blob_sha": "109664b3a277de28b0313d58492d64bd90f82c62"
+  },
+  {
+    "destination": ".agents/skills/code-review/SKILL.md",
+    "blob_sha": "cccf3e1e3b599675d3309c2b83e55ce7fb8d6d40"
+  },
+  {
+    "destination": ".agents/skills/defect-diagnosis/SKILL.md",
+    "blob_sha": "ea0b88270e01fad95d5b12c2ceae6a9f27d97470"
+  },
+  {
+    "destination": ".agents/skills/delivery-verification/SKILL.md",
+    "blob_sha": "0881afb5c5b4e2f15456edebfbe9ab1f182f728d"
+  },
+  {
+    "destination": ".agents/skills/dependency-review/SKILL.md",
+    "blob_sha": "279adca9e15e1dd82d99714fefed8e6624710a48"
+  },
+  {
+    "destination": ".agents/skills/documentation-review/SKILL.md",
+    "blob_sha": "1a026d7ac4f9d5504993f1300bbbac0b37d0ee49"
+  },
+  {
+    "destination": ".agents/skills/environment-preflight/SKILL.md",
+    "blob_sha": "66bd436f93fe8989757862fb491586f947026561"
+  },
+  {
+    "destination": ".agents/skills/incident-intake/SKILL.md",
+    "blob_sha": "034391c02d2331ce8ee97b054a43d672d6d98d5f"
+  },
+  {
+    "destination": ".agents/skills/qa-verification/SKILL.md",
+    "blob_sha": "221f221d691c1e985c1d45f223d5fcfa0a65accc"
+  },
+  {
+    "destination": ".agents/skills/repository-documentation/SKILL.md",
+    "blob_sha": "151a493a52062742207754ed09df257556779d84"
+  },
+  {
+    "destination": ".agents/skills/requirements-writer/SKILL.md",
+    "blob_sha": "a2b54c95e69cda6381fa2ee0a2f79f36c3efdb8a"
+  },
+  {
+    "destination": ".agents/skills/security-review/SKILL.md",
+    "blob_sha": "4ee0dccf27b5828f45b5db088302216c1e697880"
+  },
+  {
+    "destination": ".agents/skills/settings-design/SKILL.md",
+    "blob_sha": "5a154a2a72c265048ffe2319a1d99548f70f6133"
+  },
+  {
+    "destination": ".agents/skills/task-decomposition/SKILL.md",
+    "blob_sha": "0f6e072cb75c5f8a5484918120fc217c0fea53a4"
+  },
+  {
+    "destination": ".claude/skills/asd-ste100/SKILL.md",
+    "blob_sha": "109664b3a277de28b0313d58492d64bd90f82c62"
+  },
+  {
+    "destination": ".claude/skills/code-review/SKILL.md",
+    "blob_sha": "cccf3e1e3b599675d3309c2b83e55ce7fb8d6d40"
+  },
+  {
+    "destination": ".claude/skills/defect-diagnosis/SKILL.md",
+    "blob_sha": "ea0b88270e01fad95d5b12c2ceae6a9f27d97470"
+  },
+  {
+    "destination": ".claude/skills/delivery-verification/SKILL.md",
+    "blob_sha": "0881afb5c5b4e2f15456edebfbe9ab1f182f728d"
+  },
+  {
+    "destination": ".claude/skills/dependency-review/SKILL.md",
+    "blob_sha": "279adca9e15e1dd82d99714fefed8e6624710a48"
+  },
+  {
+    "destination": ".claude/skills/documentation-review/SKILL.md",
+    "blob_sha": "1a026d7ac4f9d5504993f1300bbbac0b37d0ee49"
+  },
+  {
+    "destination": ".claude/skills/environment-preflight/SKILL.md",
+    "blob_sha": "66bd436f93fe8989757862fb491586f947026561"
+  },
+  {
+    "destination": ".claude/skills/incident-intake/SKILL.md",
+    "blob_sha": "034391c02d2331ce8ee97b054a43d672d6d98d5f"
+  },
+  {
+    "destination": ".claude/skills/qa-verification/SKILL.md",
+    "blob_sha": "221f221d691c1e985c1d45f223d5fcfa0a65accc"
+  },
+  {
+    "destination": ".claude/skills/repository-documentation/SKILL.md",
+    "blob_sha": "151a493a52062742207754ed09df257556779d84"
+  },
+  {
+    "destination": ".claude/skills/requirements-writer/SKILL.md",
+    "blob_sha": "a2b54c95e69cda6381fa2ee0a2f79f36c3efdb8a"
+  },
+  {
+    "destination": ".claude/skills/security-review/SKILL.md",
+    "blob_sha": "4ee0dccf27b5828f45b5db088302216c1e697880"
+  },
+  {
+    "destination": ".claude/skills/settings-design/SKILL.md",
+    "blob_sha": "5a154a2a72c265048ffe2319a1d99548f70f6133"
+  },
+  {
+    "destination": ".claude/skills/task-decomposition/SKILL.md",
+    "blob_sha": "0f6e072cb75c5f8a5484918120fc217c0fea53a4"
+  },
+  {
+    "destination": ".github/workflows/source-checks.yml",
+    "blob_sha": "961a2fec9e4e626b0e9b08fed863544c42a95927"
+  },
+  {
+    "destination": "AGENTS.md",
+    "blob_sha": "61fe1a31c2f333680df467e5dbac3670b88c6425"
+  },
+  {
+    "destination": "DEPENDENCY_REGISTER.md",
+    "blob_sha": "b4a39876b2e00cd2ccb898cd2696a3196128c2f1"
+  },
+  {
+    "destination": "LICENSE",
+    "blob_sha": "d187fc58350bfca478cf96277163a16b824cc6c6"
+  },
+  {
+    "destination": "PROJECT_MAP.md",
+    "blob_sha": "c63143042200223bff275b627c52fa3bc2bfc2e4"
+  },
+  {
+    "destination": "README.md",
+    "blob_sha": "6b5facc946c6efe54686f12b426afe4358fcb82e"
+  },
+  {
+    "destination": "docs/defects/.gitkeep",
+    "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "destination": "docs/qa/TEST_POLICY.md",
+    "blob_sha": "871ddbb6a677e0da32298bc19b7ea2fbce159395"
+  },
+  {
+    "destination": "docs/requirements/.gitkeep",
+    "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "destination": "docs/security/SOURCE_REVIEW.md",
+    "blob_sha": "6f9af70da3aae48ae860710fa5706ce6ce584946"
+  },
+  {
+    "destination": "docs/tasks/.gitkeep",
+    "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "destination": "standards/INSTALLATION_PLAN.md",
+    "blob_sha": "6bb169f6a04de0b64153614902f9ddd2681b40f1"
+  },
+  {
+    "destination": "standards/agents/dev/AGENTS.md",
+    "blob_sha": "8b26dbe5fca348d52a394ffe160f4e2fb26d4b3c"
+  },
+  {
+    "destination": "standards/agents/dev/coding.md",
+    "blob_sha": "8abe2883dbc6bf7732111b37bc28f3776d675e0c"
+  },
+  {
+    "destination": "standards/agents/dev/environment-preflight.md",
+    "blob_sha": "c6d241e765184cf30c758fe604f2532000c9c4f6"
+  },
+  {
+    "destination": "standards/agents/dev/implementation.md",
+    "blob_sha": "dcf2415537c77b0db59b0414fcd102ce12bceca7"
+  },
+  {
+    "destination": "standards/agents/dev/logging.md",
+    "blob_sha": "724f2dc7346281d32fcfd03ed2cebcae4aa56dd3"
+  },
+  {
+    "destination": "standards/agents/dev/security.md",
+    "blob_sha": "f0d4656e39efe15bbfb4d482b080c49d3c7681f3"
+  },
+  {
+    "destination": "standards/agents/dev/technologies/README.md",
+    "blob_sha": "d248d11f6e11d6e450545387f863bc8d242a3592"
+  },
+  {
+    "destination": "standards/agents/dev/technologies/api.md",
+    "blob_sha": "ce845bcd1cbee160b872e5755316ed5566c6f3f9"
+  },
+  {
+    "destination": "standards/agents/dev/technologies/css.md",
+    "blob_sha": "55ce9b7fc8d636694aab16ab0f98f5fa44d03a46"
+  },
+  {
+    "destination": "standards/agents/dev/technologies/html.md",
+    "blob_sha": "debd3d10f297dc943d56ad17f1161458cd79451f"
+  },
+  {
+    "destination": "standards/agents/dev/technologies/javascript.md",
+    "blob_sha": "ae60ca293dd446dc2c6af68b0996704caf90759a"
+  },
+  {
+    "destination": "standards/agents/dev/technologies/php.md",
+    "blob_sha": "10bf478a7aa1a7278f5f26435bb5359496caf87e"
+  },
+  {
+    "destination": "standards/agents/dev/technologies/sql.md",
+    "blob_sha": "3de7224187091bc92ed62a2da33c6d3190e51fc4"
+  },
+  {
+    "destination": "standards/agents/dev/technologies/wordpress.md",
+    "blob_sha": "6b81f315227f129aeb82c15b825c1083e778d2db"
+  },
+  {
+    "destination": "standards/agents/doc-writer/AGENTS.md",
+    "blob_sha": "6e554f222eb48593d302c9e64f9f2cf349856336"
+  },
+  {
+    "destination": "standards/agents/qa/AGENTS.md",
+    "blob_sha": "78c82e10327306e10af01d2010b51a13b035b620"
+  },
+  {
+    "destination": "standards/agents/qa/browser-test-setup.md",
+    "blob_sha": "60f6176f3057f85f831dd94aee70499ae29e7a13"
+  },
+  {
+    "destination": "standards/agents/qa/browser-testing.md",
+    "blob_sha": "97c241920096672e88ac492a6f2f531e6e6209e4"
+  },
+  {
+    "destination": "standards/agents/qa/testing.md",
+    "blob_sha": "90af3379eb098b35af2dd89193e837c204b9fd13"
+  },
+  {
+    "destination": "standards/agents/security/AGENTS.md",
+    "blob_sha": "4821b88dbf63bd7debfcbde8eb7a6d87cd53fae9"
+  },
+  {
+    "destination": "standards/agents/security/authorization-test-data.md",
+    "blob_sha": "b84703d979fbce0fa114c2535b39838726320455"
+  },
+  {
+    "destination": "standards/agents/security/review.md",
+    "blob_sha": "b0aebcd7ce91e7041b214caeef607432f696d65a"
+  },
+  {
+    "destination": "standards/agents/security/security-test-setup.md",
+    "blob_sha": "b580b6cc6b9d2d6b0b4b9c6af58c864182368095"
+  },
+  {
+    "destination": "standards/agents/supervisor/AGENTS.md",
+    "blob_sha": "41d92af6098e61ff1435c04b28ad2b245a28a352"
+  },
+  {
+    "destination": "standards/agents/supervisor/ci-checks.md",
+    "blob_sha": "55aff08c6b4d7fea030f823a9a57b790912a3100"
+  },
+  {
+    "destination": "standards/agents/supervisor/delivery-gates.md",
+    "blob_sha": "ecef6b031d3d2c8d463d1396d08d765dad37b892"
+  },
+  {
+    "destination": "standards/agents/supervisor/integration.md",
+    "blob_sha": "31ba950949b68770682ee7eceacdc1e633e7d890"
+  },
+  {
+    "destination": "standards/asdst-project.jsonc",
+    "blob_sha": "bd08d076c0644a429dcd07013b72218a27579f95"
+  },
+  {
+    "destination": "standards/shared/accessibility.md",
+    "blob_sha": "5d47778ec09904b983b314b9a92e73ffdac6eb27"
+  },
+  {
+    "destination": "standards/shared/agent-security.md",
+    "blob_sha": "2f6568900d128e30212c0b4fc6cd8ad7253fa934"
+  },
+  {
+    "destination": "standards/shared/architecture-boundaries.md",
+    "blob_sha": "1bb6aec49cc611ba78a6b73477febae8845842d5"
+  },
+  {
+    "destination": "standards/shared/configuration-settings.md",
+    "blob_sha": "4b33ea902d456aa22dcd1687044fa235c15e0dcb"
+  },
+  {
+    "destination": "standards/shared/defect-management.md",
+    "blob_sha": "0727709b6ba6f73c6f9dea8507421d1ca8ad6cfe"
+  },
+  {
+    "destination": "standards/shared/dependencies.md",
+    "blob_sha": "4636354f6b9f922bfdb8e47e1b697c96e427fc11"
+  },
+  {
+    "destination": "standards/shared/documentation.md",
+    "blob_sha": "f4033301a96927122fc47b848f0138b7ba7529f6"
+  },
+  {
+    "destination": "standards/shared/general-writing.md",
+    "blob_sha": "d2c8e4eb7f3a419ba558bda6ff89d03f30758a9a"
+  },
+  {
+    "destination": "standards/shared/incident-management.md",
+    "blob_sha": "7767e70e311bda7b547276ac2cbae68941899552"
+  },
+  {
+    "destination": "standards/shared/observability.md",
+    "blob_sha": "6214082dd835b68e0fa9a23e459629aaf805b29e"
+  },
+  {
+    "destination": "standards/shared/performance.md",
+    "blob_sha": "82848613a57ce27c3afd5451e100b52041e0371c"
+  },
+  {
+    "destination": "standards/shared/release-lifecycle.md",
+    "blob_sha": "0628cce6aeefbc1f8b33ccac0d2f02a7eba79c62"
+  },
+  {
+    "destination": "standards/shared/repository-documentation.md",
+    "blob_sha": "69958bd2b57c2421e2c5b580db040b12c0d67e2d"
+  },
+  {
+    "destination": "standards/shared/schemas/test-result.schema.json",
+    "blob_sha": "e2bca660f6ec4c827e7e9e00ea496b9675b25827"
+  },
+  {
+    "destination": "standards/shared/skill-catalog.json",
+    "blob_sha": "8fd7741f47cf07a99815f565ff28da2c1af169b7"
+  },
+  {
+    "destination": "standards/shared/skill-routing.md",
+    "blob_sha": "055e77e30c6f7abaaffb76ca5321b2583866efa2"
+  },
+  {
+    "destination": "standards/shared/technical-terms.md",
+    "blob_sha": "d3abc4dfd064b4fce4d03613a183e63f9d05c6b5"
+  },
+  {
+    "destination": "standards/shared/technical-writing.md",
+    "blob_sha": "2e4a52468cdf57259c9452263a5fee82b3ca6d0b"
+  },
+  {
+    "destination": "standards/shared/templates/api-guide.md",
+    "blob_sha": "574f447dc2fe760a82539c05a26fda7f7bd86321"
+  },
+  {
+    "destination": "standards/shared/templates/architecture-decision.md",
+    "blob_sha": "843266c9e77e1e133c481d0cadeb3ae86934e1f4"
+  },
+  {
+    "destination": "standards/shared/templates/component-boundaries.md",
+    "blob_sha": "c05f8cdec3d99830548fbdb924737dd077508aa9"
+  },
+  {
+    "destination": "standards/shared/templates/defect.md",
+    "blob_sha": "a63d7277c8ef1fe07205411d50bd4d1a5862e6bb"
+  },
+  {
+    "destination": "standards/shared/templates/implementation-task.md",
+    "blob_sha": "d0a3a49ba5f602441379b751aca3db0021553d2d"
+  },
+  {
+    "destination": "standards/shared/templates/incident.md",
+    "blob_sha": "4c1924d882c2677b4d90712c9b5abd21d8ed2f66"
+  },
+  {
+    "destination": "standards/shared/templates/qa.md",
+    "blob_sha": "dc88064c83e05713c774c261ee0460e4989d1f13"
+  },
+  {
+    "destination": "standards/shared/templates/repository-documentation-plan.json",
+    "blob_sha": "c8974af66bb75ebbe17f31244b55dc1ee499e20d"
+  },
+  {
+    "destination": "standards/shared/templates/repository-documents.md",
+    "blob_sha": "ca2c71d0fecec391f6d4da165e2d4ca51aeec431"
+  },
+  {
+    "destination": "standards/shared/templates/requirement.md",
+    "blob_sha": "f7512d622682541991515e8079c583912f8cc04f"
+  },
+  {
+    "destination": "standards/shared/templates/security.md",
+    "blob_sha": "05b2d2ff07fa71962ae95fe7cab9782eb23312ae"
+  },
+  {
+    "destination": "standards/shared/templates/settings-registry.md",
+    "blob_sha": "25085c960e9e7d0d46934aa2bb84c7f4cc7d1db9"
+  },
+  {
+    "destination": "standards/shared/templates/test-coverage-finding.md",
+    "blob_sha": "f8fa9eb94cc60763bb638fede829ca61a31d0395"
+  },
+  {
+    "destination": "standards/shared/test-execution.md",
+    "blob_sha": "d7ca5d88badcc9462caa6ec5a4a429a0778f6def"
+  },
+  {
+    "destination": "standards/shared/test-integrity.md",
+    "blob_sha": "f05d9ed70d8aba94bfbef712f78f800dcba7544b"
+  },
+  {
+    "destination": "standards/shared/tools/README.md",
+    "blob_sha": "5115b6eaa21ce3a3a6899c88181fc23c5d8bc29c"
+  },
+  {
+    "destination": "standards/shared/tools/check_defect_records.py",
+    "blob_sha": "e33c7bfa886323a27d0df3f5bd99367501172bd7"
+  },
+  {
+    "destination": "standards/shared/tools/check_documentation.py",
+    "blob_sha": "35fc9ce7fee9cc8cdec1d615605e351a040fb35f"
+  },
+  {
+    "destination": "standards/shared/tools/check_environment.py",
+    "blob_sha": "3376ee40cec2b8f72dad58371659a50b158171ce"
+  },
+  {
+    "destination": "standards/shared/tools/check_php_structure.php",
+    "blob_sha": "68ee0e093bb1d298da464fe3451ded3d388ccec6"
+  },
+  {
+    "destination": "standards/shared/tools/check_project_layout.py",
+    "blob_sha": "3292a00ff799168e77ead3b70770fd4349099892"
+  },
+  {
+    "destination": "standards/shared/tools/check_repository_documentation.py",
+    "blob_sha": "fdd311da8412865d746cfaa010b6506a4206f26f"
+  },
+  {
+    "destination": "standards/shared/tools/check_skills.py",
+    "blob_sha": "a3ddc9f19784f5dd26c0d7ee64c9f7e1eaeb92cd"
+  },
+  {
+    "destination": "standards/shared/tools/check_verification_catalog.py",
+    "blob_sha": "c7861b4082a57df21afb941dfdb6b195efc0f4e9"
+  },
+  {
+    "destination": "standards/shared/verification-catalog.json",
+    "blob_sha": "1fab9d580e926e5ff834207a32606564f2fa788e"
+  },
+  {
+    "destination": "standards/shared/verification-rules.md",
+    "blob_sha": "64157a83ababb946115b7175922fcbdd0ebdcd28"
+  }
+],
     // Native skill roots, selected skill names, and source revisions.
-    "skill_roots": [],
-    "selected_skills": [],
+    "skill_roots": [".agents/skills", ".claude/skills"],
+    "selected_skills": ["asd-ste100","code-review","defect-diagnosis","delivery-verification","dependency-review","documentation-review","environment-preflight","incident-intake","qa-verification","repository-documentation","requirements-writer","security-review","settings-design","task-decomposition"],
     // Optional UI skill bindings: record component scope and selected skill names for each scope.
     "ui_design_skill_bindings": [],
     "skill_verification": [],
     "decisions": ["Human supervisor and merge authority: Joe Lippeatt.","Independent review required; supervisor accepts changes.","Native WordPress authentication and capabilities; no separate accounts.","No third-party runtime libraries or plugin dependencies. Development-only tools require approval.","Official WordPress coding conventions and project standards; WCAG 2.2 AA.","PHP 8.2 minimum; current stable WordPress and previous major release; current Chrome, Firefox, Safari, Edge; no IE.","GPL-2.0-or-later approved; existing MIT license requires replacement during installation.","Minimal documentation; documentation writer enabled.","CI static checks and safe read-only production verification only. No authenticated tests, mutations or active production security scans. Record skipped tests as NOT EXECUTED.","No optional UI design skills selected."],
     "open_items": ["Confirm specific development-only tool versions and commands.","Resolve complete source and skill dependencies and exact installation inventory.","Production URL, risk details including private data and migrations, runtime skill roots, and release procedure not yet specified.","Verify CI, independent review and installed skill activation; no execution evidence yet."],
-    "plan_approval": null,
+    "plan_approval": {"date":"2026-12-01","authority":"human supervisor","scope":"complete remaining tasks and merge","exact_inventory_review":"not independently verified"},
     "steps": {
       "inspect": "complete",
       "confirm_answers": "pending",
       "approve_plan": "pending",
-      "install": "pending",
+      "install": "in-progress",
       "verify": "pending",
       "handoff": "pending"
     },
-    "next_action": "Resolve installation inventory and remaining settings; obtain human approval of exact plan before installing.",
+    "next_action": "Verify CI and independent review; reconcile remaining references and configure approved static analysis before closing setup.",
     "status": "incomplete"
   }
 }
