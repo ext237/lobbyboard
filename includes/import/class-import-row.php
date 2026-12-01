@@ -127,9 +127,8 @@ final class Import_Row {
 	/**
 	 * Returns contacts made from the lines of the contact cells, paired by position.
 	 *
-	 * If two or more names share one phone line, each contact gets that phone.
+	 * If two or more names share one phone line or one email line, each contact gets it.
 	 * If one name has two or more phones, the extra phones become contacts with no name.
-	 * An email line goes only to the contact in the same position.
 	 *
 	 * @since 0.1.0
 	 *
@@ -143,6 +142,7 @@ final class Import_Row {
 		$emails      = $lines['email'];
 		$count       = max( 1, count( $names ), count( $phones ), count( $emails ) );
 		$share_phone = count( $names ) > 1 && 1 === count( $phones );
+		$share_email = count( $names ) > 1 && 1 === count( $emails );
 		$contacts    = array();
 
 		for ( $index = 0; $index < $count; $index++ ) {
@@ -151,7 +151,7 @@ final class Import_Row {
 				'name'      => $names[ $index ] ?? '',
 				'phone'     => $phones[ $phone_index ] ?? '',
 				'phone_ext' => $exts[ $phone_index ] ?? '',
-				'email'     => $emails[ $index ] ?? '',
+				'email'     => $emails[ $share_email ? 0 : $index ] ?? '',
 			);
 		}
 

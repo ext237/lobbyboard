@@ -393,7 +393,9 @@ final class Import_Plan {
 	 * @return string
 	 */
 	public static function contact_key( array $contact ): string {
-		$name  = Names::normalize( (string) ( $contact['name'] ?? '' ) );
+		// Ignore punctuation, so "Ann Lee LPC" and "Ann Lee, LPC" are the same contact.
+		$name  = (string) preg_replace( '/[^\p{L}\p{N} ]+/u', '', Names::normalize( (string) ( $contact['name'] ?? '' ) ) );
+		$name  = trim( (string) preg_replace( '/\s+/', ' ', $name ) );
 		$email = strtolower( trim( (string) ( $contact['email'] ?? '' ) ) );
 
 		if ( '' === $name && '' === $email ) {
