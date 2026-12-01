@@ -2,7 +2,8 @@
  * LobbyBoard Companies grid styles.
  */
 
-.lobbyboard-usage {
+.lobbyboard-usage,
+.lobbyboard-grid-toolbar {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
@@ -12,14 +13,6 @@
 
 .lobbyboard-copy-status {
 	color: #1d6b2f;
-}
-
-.lobbyboard-grid-toolbar {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	align-items: center;
-	margin: 12px 0;
 }
 
 .lobbyboard-grid-count {
@@ -34,6 +27,10 @@
 	background: #fff;
 }
 
+.lobbyboard-grid-scroll {
+	overflow-x: auto;
+}
+
 .lobbyboard-grid {
 	table-layout: fixed;
 }
@@ -43,28 +40,36 @@
 }
 
 .lobbyboard-grid .lobbyboard-col-name {
-	width: 28%;
+	width: 32%;
 }
 
 .lobbyboard-grid .lobbyboard-col-suite {
-	width: 9%;
-}
-
-.lobbyboard-grid .lobbyboard-col-sections {
-	width: 30%;
-}
-
-.lobbyboard-grid .lobbyboard-col-contacts {
 	width: 12%;
 }
 
-.lobbyboard-grid .lobbyboard-col-actions {
-	width: 21%;
+.lobbyboard-grid .lobbyboard-col-sections {
+	position: relative;
+	width: auto;
 }
 
+.lobbyboard-grid .lobbyboard-col-actions {
+	width: 88px;
+}
+
+/* Each company and its contacts share one background. */
 .lobbyboard-grid tbody > tr.lobbyboard-company-row:nth-of-type(4n+1) > td,
 .lobbyboard-grid tbody > tr.lobbyboard-contacts-row:nth-of-type(4n+2) > td {
 	background: #f6f7f7;
+}
+
+.lobbyboard-grid tbody > tr.lobbyboard-company-row > td {
+	padding-top: 12px;
+	border-top: 1px solid #dcdcde;
+}
+
+.lobbyboard-grid tbody > tr.lobbyboard-contacts-row > td {
+	padding-top: 0;
+	padding-bottom: 12px;
 }
 
 .lobbyboard-input {
@@ -72,16 +77,30 @@
 	width: 100%;
 }
 
+.lobbyboard-name-input {
+	font-weight: 600;
+}
+
 .lobbyboard-input[aria-invalid="true"] {
 	border-color: #d63638;
 	box-shadow: 0 0 0 1px #d63638;
+}
+
+/* Sections */
+
+.lobbyboard-chips-box {
+	min-height: 30px;
+	padding: 3px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
 }
 
 .lobbyboard-chips {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 4px;
-	margin: 0 0 4px;
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
@@ -95,6 +114,13 @@
 	border: 1px solid #c3c4c7;
 	border-radius: 12px;
 	background: #f0f0f1;
+}
+
+.lobbyboard-chips-empty {
+	margin: 0;
+	padding: 3px 4px;
+	color: #8a2424;
+	font-style: italic;
 }
 
 .lobbyboard-chip-remove {
@@ -116,11 +142,97 @@
 	color: #1d2327;
 }
 
-.lobbyboard-col-actions .button-link-delete {
-	margin-right: 8px;
+.lobbyboard-section-actions {
+	display: flex;
+	gap: 4px;
+	margin-top: 4px;
+}
+
+.lobbyboard-picker {
+	position: absolute;
+	z-index: 20;
+	left: 8px;
+	width: min(320px, 90vw);
+	padding: 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.lobbyboard-picker-filter {
+	box-sizing: border-box;
+	width: 100%;
+	margin-bottom: 6px;
+}
+
+.lobbyboard-picker-list {
+	max-height: 260px;
+	margin: 0 0 8px;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.lobbyboard-picker-list li {
+	margin: 0;
+}
+
+.lobbyboard-picker-list label {
+	display: block;
+	padding: 3px 2px;
+}
+
+/* Add section dialog */
+
+.lobbyboard-dialog {
+	width: min(420px, 90vw);
+	padding: 16px 20px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.lobbyboard-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.4);
+}
+
+.lobbyboard-dialog h2 {
+	margin-top: 0;
+}
+
+.lobbyboard-dialog label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.lobbyboard-dialog input[type="text"] {
+	width: 100%;
+}
+
+.lobbyboard-dialog-error {
+	color: #b32d2e;
+}
+
+.lobbyboard-dialog-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+/* Actions */
+
+.lobbyboard-delete {
+	color: #b32d2e;
+	text-decoration: none;
+}
+
+.lobbyboard-delete:hover,
+.lobbyboard-delete:focus {
+	color: #8a2424;
 }
 
 .lobbyboard-status {
+	display: block;
 	font-size: 12px;
 	color: #50575e;
 }
@@ -134,46 +246,58 @@
 	font-weight: 600;
 }
 
+/* Contacts */
+
 .lobbyboard-contacts-row > td {
-	padding-left: 32px;
+	padding-left: 28px;
 }
 
 .lobbyboard-contacts {
 	width: 100%;
-	margin-bottom: 8px;
 	border-collapse: collapse;
 }
 
-.lobbyboard-contacts th {
-	padding: 4px;
-	text-align: left;
-	font-weight: 600;
-}
-
 .lobbyboard-contacts td {
-	padding: 2px 4px;
+	padding: 2px 4px 2px 0;
 }
 
-.lobbyboard-contacts td:nth-child(3) {
-	width: 8%;
+.lobbyboard-contact-cell-name {
+	width: 24%;
+}
+
+.lobbyboard-contact-cell-phone {
+	width: 16%;
+}
+
+.lobbyboard-contact-cell-phone_ext {
+	width: 7%;
+}
+
+.lobbyboard-contact-cell-email {
+	width: 25%;
+}
+
+.lobbyboard-contact-cell-website {
+	width: 18%;
 }
 
 .lobbyboard-contact-actions {
 	white-space: nowrap;
 }
 
+.lobbyboard-contact-actions .button-small {
+	min-width: 28px;
+	padding: 0 6px;
+}
+
+.lobbyboard-add-contact {
+	margin-top: 4px;
+}
+
 @media screen and (max-width: 782px) {
 
 	.lobbyboard-grid {
 		table-layout: auto;
+		min-width: 720px;
 	}
-
-	.lobbyboard-grid .lobbyboard-col-name,
-	.lobbyboard-grid .lobbyboard-col-sections {
-		min-width: 12rem;
-	}
-}
-
-.lobbyboard-grid-scroll {
-	overflow-x: auto;
 }

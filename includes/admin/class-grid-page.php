@@ -112,17 +112,29 @@ final class Grid_Page {
 						<th scope="col" class="lobbyboard-col-name"><?php esc_html_e( 'Company name', 'lobbyboard' ); ?></th>
 						<th scope="col" class="lobbyboard-col-suite"><?php esc_html_e( 'Suite', 'lobbyboard' ); ?></th>
 						<th scope="col" class="lobbyboard-col-sections"><?php esc_html_e( 'Sections', 'lobbyboard' ); ?></th>
-						<th scope="col" class="lobbyboard-col-contacts"><?php esc_html_e( 'Contacts', 'lobbyboard' ); ?></th>
-						<th scope="col" class="lobbyboard-col-actions"><?php esc_html_e( 'Actions', 'lobbyboard' ); ?></th>
+						<th scope="col" class="lobbyboard-col-actions"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'lobbyboard' ); ?></span></th>
 					</tr>
 				</thead>
 				<tbody id="lobbyboard-grid-body">
-					<tr class="lobbyboard-grid-loading"><td colspan="5"><?php esc_html_e( 'Loading companies…', 'lobbyboard' ); ?></td></tr>
+					<tr class="lobbyboard-grid-loading"><td colspan="4"><?php esc_html_e( 'Loading companies…', 'lobbyboard' ); ?></td></tr>
 				</tbody>
 			</table>
 			</div>
 			<p class="description" id="lobbyboard-grid-help"><?php esc_html_e( 'Changes save when you leave a field or press Enter. Press Escape to undo the current field. A company shows in the directory only when it has at least one section.', 'lobbyboard' ); ?></p>
 			<noscript><p><?php esc_html_e( 'The Companies screen needs JavaScript.', 'lobbyboard' ); ?></p></noscript>
+
+			<dialog id="lobbyboard-section-dialog" class="lobbyboard-dialog" aria-labelledby="lobbyboard-section-dialog-title">
+				<form method="dialog" id="lobbyboard-section-form">
+					<h2 id="lobbyboard-section-dialog-title"><?php esc_html_e( 'Add new section', 'lobbyboard' ); ?></h2>
+					<label for="lobbyboard-new-section-name"><?php esc_html_e( 'Section name', 'lobbyboard' ); ?></label>
+					<input type="text" id="lobbyboard-new-section-name" class="regular-text" autocomplete="off" required>
+					<p class="lobbyboard-dialog-error" id="lobbyboard-section-dialog-error" role="alert" hidden></p>
+					<div class="lobbyboard-dialog-actions">
+						<button type="submit" class="button button-primary"><?php esc_html_e( 'Submit', 'lobbyboard' ); ?></button>
+						<button type="button" class="button" id="lobbyboard-section-dialog-cancel"><?php esc_html_e( 'Cancel', 'lobbyboard' ); ?></button>
+					</div>
+				</form>
+			</dialog>
 		</div>
 		<?php
 	}

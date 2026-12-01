@@ -1,23 +1,23 @@
 /**
  * LobbyBoard Companies grid.
  *
- * Each company is one row of inputs. A change saves when the input loses focus
- * or when the user presses Enter. Escape restores the last saved value.
+ * Each company is one row of inputs, with its contacts below it. A change saves
+ * when the input loses focus or when the user presses Enter. Escape restores
+ * the last saved value.
  */
 ( function ( wp ) {
 	'use strict';
 
 	var __ = wp.i18n.__;
-	var _n = wp.i18n._n;
 	var sprintf = wp.i18n.sprintf;
 	var apiFetch = wp.apiFetch;
 	var speak = wp.a11y.speak;
 
 	var API = '/lobbyboard/v1';
 	var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-	var DATALIST_ID = 'lobbyboard-section-options';
+	var COLUMN_COUNT = 4;
 
-	var state = { companies: [], sections: [] };
+	var state = { companies: [], sections: [], dialogCompany: null, openPicker: null };
 	var nextRowId = 1;
 	var el = {};
 
@@ -32,7 +32,7 @@
 	function h( tag, props, kids ) {
 		var node = document.createElement( tag );
 		Object.keys( props || {} ).forEach( function ( key ) {
-			if ( /^(aria-|data-)/.test( key ) || 'list' === key ) {
+			if ( /^(aria-|data-)/.test( key ) ) {
 				node.setAttribute( key, props[ key ] );
 			} else {
 				node[ key ] = props[ key ];
@@ -128,7 +128,6 @@
 			setStatus( company, 'saving', '' );
 			return apiFetch( request ).then( function ( data ) {
 				company.id = data.id;
-				company.status = data.status;
 				setStatus( company, 'saved', '' );
 			} );
 		} ).catch( function ( error ) {
@@ -164,52 +163,48 @@
 		input.addEventListener( 'blur', commitIfChanged );
 	}
 
-	function textInput( value, label, className ) {
-		return h( 'input', { type: 'text', value: value, className: 'lobbyboard-input ' + ( className || '' ), 'aria-label': label } );
+	function textInput( value, label, className, placeholder ) {
+		return h( 'input', {
+			type: 'text',
+			value: value || '',
+			className: 'lobbyboard-input ' + ( className || '' ),
+			placeholder: placeholder || '',
+			'aria-label': label,
+		} );
 	}
 
-	/* ---------- Sections cell ---------- */
+	function smallButton( text, label, className, onClick ) {
+		var button = h( 'button', { type: 'button', className: 'button button-small ' + ( className || '' ), textContent: text, 'aria-label': label || text } );
+		button.addEventListener( 'click', onClick );
+		return button;
+	}
 
-	function refreshSectionLists() {
+	/* ---------- Sections ---------- */
+
+	function refreshSectionFilter() {
 		state.sections.sort( function ( a, b ) {
 			return compareNames( a.name, b.name );
 		} );
 		var current = el.sectionFilter.value;
 		el.sectionFilter.length = 1;
-		el.datalist.textContent = '';
 		state.sections.forEach( function ( section ) {
 			el.sectionFilter.append( h( 'option', { value: String( section.id ), textContent: section.name } ) );
-			el.datalist.append( h( 'option', { value: section.name } ) );
 		} );
 		el.sectionFilter.value = current;
 	}
 
-	/**
-	 * Returns the section with the name, created on the server when it does not exist.
-	 *
-	 * @param {string} name Section name.
-	 * @return {Promise<Object>} Section.
-	 */
-	function getOrCreateSection( name ) {
-		var existing = state.sections.find( function ( section ) {
-			return normalize( section.name ) === normalize( name );
-		} );
-		if ( existing ) {
-			return Promise.resolve( existing );
-		}
-		return apiFetch( { path: API + '/sections', method: 'POST', data: { name: name } } ).then( function ( section ) {
-			if ( ! findSection( section.id ) ) {
-				state.sections.push( section );
-				refreshSectionLists();
-				/* translators: %s: Section name. */
-				speak( sprintf( __( 'Section %s created.', 'lobbyboard' ), section.name ) );
-			}
-			return section;
-		} );
+	function setSections( company, ids ) {
+		company.sections = ids;
+		renderChips( company );
+		save( company, { sections: ids.slice() } );
 	}
 
 	function renderChips( company ) {
 		company.chipsEl.textContent = '';
+		if ( ! company.sections.length ) {
+			company.chipsEl.append( h( 'li', { className: 'lobbyboard-chips-empty', textContent: __( 'No sections. The company does not show in the directory.', 'lobbyboard' ) } ) );
+			return;
+		}
 		company.sections.forEach( function ( id ) {
 			var section = findSection( id );
 			var name = section ? section.name : String( id );
@@ -221,72 +216,139 @@
 				'aria-label': sprintf( __( 'Remove section %s', 'lobbyboard' ), name ),
 			} );
 			remove.addEventListener( 'click', function () {
-				company.sections = company.sections.filter( function ( sectionId ) {
+				setSections( company, company.sections.filter( function ( sectionId ) {
 					return sectionId !== id;
-				} );
-				renderChips( company );
-				company.sectionInput.focus();
-				save( company, { sections: company.sections.slice() } );
+				} ) );
+				company.selectButton.focus();
 			} );
 			company.chipsEl.append( h( 'li', { className: 'lobbyboard-chip' }, [ h( 'span', { textContent: name } ), remove ] ) );
 		} );
 	}
 
-	function addSectionFromInput( company ) {
-		var name = company.sectionInput.value.trim();
-		if ( ! name ) {
+	function closePicker() {
+		var company = state.openPicker;
+		if ( ! company ) {
 			return;
 		}
-		company.sectionInput.value = '';
-		getOrCreateSection( name ).then( function ( section ) {
-			if ( -1 === company.sections.indexOf( section.id ) ) {
-				company.sections.push( section.id );
-				renderChips( company );
-				save( company, { sections: company.sections.slice() } );
+		company.picker.hidden = true;
+		company.selectButton.setAttribute( 'aria-expanded', 'false' );
+		state.openPicker = null;
+	}
+
+	/**
+	 * Opens the list of existing sections, with a checkbox for each section.
+	 *
+	 * @param {Object} company Company.
+	 */
+	function openPicker( company ) {
+		closePicker();
+		var filter = h( 'input', { type: 'search', className: 'lobbyboard-picker-filter', placeholder: __( 'Filter sections', 'lobbyboard' ), 'aria-label': __( 'Filter sections', 'lobbyboard' ) } );
+		var list = h( 'ul', { className: 'lobbyboard-picker-list' } );
+		var done = smallButton( __( 'Done', 'lobbyboard' ), '', 'button-primary', function () {
+			closePicker();
+			company.selectButton.focus();
+		} );
+
+		state.sections.forEach( function ( section ) {
+			var box = h( 'input', { type: 'checkbox', checked: -1 !== company.sections.indexOf( section.id ) } );
+			box.addEventListener( 'change', function () {
+				var ids = company.sections.filter( function ( id ) {
+					return id !== section.id;
+				} );
+				if ( box.checked ) {
+					ids.push( section.id );
+				}
+				setSections( company, ids );
+			} );
+			list.append( h( 'li', { 'data-name': normalize( section.name ) }, [ h( 'label', {}, [ box, ' ', section.name ] ) ] ) );
+		} );
+
+		filter.addEventListener( 'input', function () {
+			var query = normalize( filter.value );
+			Array.prototype.forEach.call( list.children, function ( item ) {
+				item.hidden = -1 === item.dataset.name.indexOf( query );
+			} );
+		} );
+
+		company.picker.textContent = '';
+		company.picker.append( filter, list, done );
+		company.picker.hidden = false;
+		company.selectButton.setAttribute( 'aria-expanded', 'true' );
+		state.openPicker = company;
+		filter.focus();
+	}
+
+	function openAddSectionDialog( company ) {
+		closePicker();
+		state.dialogCompany = company;
+		el.dialogInput.value = '';
+		el.dialogError.hidden = true;
+		el.dialog.showModal();
+		el.dialogInput.focus();
+	}
+
+	/**
+	 * Creates the section from the dialog, or uses the existing section with that name, and adds it to the company.
+	 *
+	 * @param {Event} event Submit event.
+	 */
+	function submitAddSection( event ) {
+		event.preventDefault();
+		var company = state.dialogCompany;
+		var name = el.dialogInput.value.trim();
+		if ( ! name || ! company ) {
+			return;
+		}
+		var existing = state.sections.find( function ( section ) {
+			return normalize( section.name ) === normalize( name );
+		} );
+		var request = existing ? Promise.resolve( existing ) : apiFetch( { path: API + '/sections', method: 'POST', data: { name: name } } );
+
+		el.dialogSubmit.disabled = true;
+		request.then( function ( section ) {
+			if ( ! findSection( section.id ) ) {
+				state.sections.push( section );
+				refreshSectionFilter();
 			}
+			if ( -1 === company.sections.indexOf( section.id ) ) {
+				setSections( company, company.sections.concat( section.id ) );
+			}
+			el.dialog.close();
+			company.addSectionButton.focus();
+			/* translators: %s: Section name. */
+			speak( sprintf( __( 'Section %s added.', 'lobbyboard' ), section.name ) );
 		} ).catch( function ( error ) {
-			company.sectionInput.value = name;
-			setStatus( company, 'error', errorMessage( error ) );
+			el.dialogError.textContent = errorMessage( error );
+			el.dialogError.hidden = false;
+		} ).then( function () {
+			el.dialogSubmit.disabled = false;
 		} );
 	}
 
 	function sectionsCell( company ) {
 		company.chipsEl = h( 'ul', { className: 'lobbyboard-chips' } );
-		company.sectionInput = h( 'input', {
-			type: 'text',
-			className: 'lobbyboard-input lobbyboard-section-input',
-			list: DATALIST_ID,
-			placeholder: __( 'Add section', 'lobbyboard' ),
-			'aria-label': __( 'Add a section. Type a new name to create a section.', 'lobbyboard' ),
-		} );
-		company.sectionInput.addEventListener( 'keydown', function ( event ) {
-			if ( 'Enter' === event.key ) {
-				event.preventDefault();
-				addSectionFromInput( company );
-			} else if ( 'Escape' === event.key ) {
-				company.sectionInput.value = '';
+		company.picker = h( 'div', { className: 'lobbyboard-picker', hidden: true, id: 'lobbyboard-picker-' + company.rowId } );
+		company.selectButton = smallButton( __( 'Select', 'lobbyboard' ), __( 'Select sections', 'lobbyboard' ), '', function () {
+			if ( state.openPicker === company ) {
+				closePicker();
+			} else {
+				openPicker( company );
 			}
 		} );
-		company.sectionInput.addEventListener( 'blur', function () {
-			addSectionFromInput( company );
+		company.selectButton.setAttribute( 'aria-expanded', 'false' );
+		company.selectButton.setAttribute( 'aria-controls', company.picker.id );
+		company.addSectionButton = smallButton( __( 'Add new', 'lobbyboard' ), __( 'Add a new section', 'lobbyboard' ), '', function () {
+			openAddSectionDialog( company );
 		} );
 		renderChips( company );
-		return h( 'td', { className: 'lobbyboard-col-sections' }, [ company.chipsEl, company.sectionInput ] );
+		return h( 'td', { className: 'lobbyboard-col-sections' }, [
+			h( 'div', { className: 'lobbyboard-chips-box' }, [ company.chipsEl ] ),
+			h( 'div', { className: 'lobbyboard-section-actions' }, [ company.selectButton, company.addSectionButton ] ),
+			company.picker,
+		] );
 	}
 
 	/* ---------- Contacts ---------- */
-
-	function contactCountText( company ) {
-		var count = company.contacts.length;
-		/* translators: %d: Number of contacts. */
-		return sprintf( _n( '%d contact', '%d contacts', count, 'lobbyboard' ), count );
-	}
-
-	function setContactsExpanded( company, expanded ) {
-		company.expanded = expanded;
-		company.contactsToggle.setAttribute( 'aria-expanded', expanded ? 'true' : 'false' );
-		company.contactsRow.hidden = ! expanded || company.row.hidden;
-	}
 
 	/**
 	 * Validates the email fields and saves the contacts when all are valid.
@@ -305,7 +367,6 @@
 			) );
 			return;
 		}
-		company.contactsToggle.textContent = contactCountText( company );
 		save( company, { contacts: companyData( company ).contacts } );
 	}
 
@@ -316,29 +377,20 @@
 		saveContacts( company );
 	}
 
-	function contactButton( text, label, onClick ) {
-		var button = h( 'button', { type: 'button', className: 'button button-small', textContent: text, 'aria-label': label } );
-		button.addEventListener( 'click', onClick );
-		return button;
-	}
-
 	function contactRow( company, contact, index ) {
-		var count = company.contacts.length;
 		var fields = {
 			name: __( 'Contact name', 'lobbyboard' ),
 			phone: __( 'Phone', 'lobbyboard' ),
-			phone_ext: __( 'Extension', 'lobbyboard' ),
+			phone_ext: __( 'Ext.', 'lobbyboard' ),
 			email: __( 'Email', 'lobbyboard' ),
 			website: __( 'Website', 'lobbyboard' ),
 		};
 		var cells = Object.keys( fields ).map( function ( field ) {
 			/* translators: 1: Field name. 2: Contact number. */
-			var input = textInput( contact[ field ] || '', sprintf( __( '%1$s, contact %2$d', 'lobbyboard' ), fields[ field ], index + 1 ), 'lobbyboard-contact-' + field );
-			if ( 'email' === field ) {
-				input.type = 'email';
-				if ( contact.email && ! EMAIL_PATTERN.test( contact.email ) ) {
-					input.setAttribute( 'aria-invalid', 'true' );
-				}
+			var label = sprintf( __( '%1$s, contact %2$d', 'lobbyboard' ), fields[ field ], index + 1 );
+			var input = textInput( contact[ field ], label, 'lobbyboard-contact-' + field, fields[ field ] );
+			if ( 'email' === field && contact.email && ! EMAIL_PATTERN.test( contact.email ) ) {
+				input.setAttribute( 'aria-invalid', 'true' );
 			}
 			bindField( input, function () {
 				return contact[ field ] || '';
@@ -351,26 +403,23 @@
 				}
 				saveContacts( company );
 			} );
-			return h( 'td', {}, [ input ] );
+			return h( 'td', { className: 'lobbyboard-contact-cell-' + field }, [ input ] );
 		} );
-		var up = contactButton( '↑', __( 'Move contact up', 'lobbyboard' ), function () {
+		var up = smallButton( '↑', __( 'Move contact up', 'lobbyboard' ), '', function () {
 			moveContact( company, index, index - 1 );
 		} );
-		var down = contactButton( '↓', __( 'Move contact down', 'lobbyboard' ), function () {
+		var down = smallButton( '↓', __( 'Move contact down', 'lobbyboard' ), '', function () {
 			moveContact( company, index, index + 1 );
 		} );
-		var remove = contactButton( __( 'Remove', 'lobbyboard' ), sprintf(
-			/* translators: %d: Contact number. */
-			__( 'Remove contact %d', 'lobbyboard' ),
-			index + 1
-		), function () {
+		/* translators: %d: Contact number. */
+		var remove = smallButton( '×', sprintf( __( 'Remove contact %d', 'lobbyboard' ), index + 1 ), 'lobbyboard-contact-remove', function () {
 			company.contacts.splice( index, 1 );
 			renderContacts( company );
 			saveContacts( company );
 			company.addContactButton.focus();
 		} );
 		up.disabled = 0 === index;
-		down.disabled = count - 1 === index;
+		down.disabled = company.contacts.length - 1 === index;
 		cells.push( h( 'td', { className: 'lobbyboard-contact-actions' }, [ up, down, remove ] ) );
 		return h( 'tr', {}, cells );
 	}
@@ -380,33 +429,22 @@
 		company.contacts.forEach( function ( contact, index ) {
 			company.contactsBody.append( contactRow( company, contact, index ) );
 		} );
-		company.contactsToggle.textContent = contactCountText( company );
 	}
 
 	function contactsRow( company ) {
-		var id = 'lobbyboard-contacts-' + company.rowId;
-		var head = [ __( 'Contact name', 'lobbyboard' ), __( 'Phone', 'lobbyboard' ), __( 'Ext.', 'lobbyboard' ), __( 'Email', 'lobbyboard' ), __( 'Website', 'lobbyboard' ), __( 'Actions', 'lobbyboard' ) ];
 		company.contactsBody = h( 'tbody' );
-		company.addContactButton = h( 'button', { type: 'button', className: 'button', textContent: __( 'Add contact', 'lobbyboard' ) } );
-		company.addContactButton.addEventListener( 'click', function () {
+		company.addContactButton = smallButton( __( '+ Add contact', 'lobbyboard' ), '', 'lobbyboard-add-contact', function () {
 			company.contacts.push( { name: '', phone: '', phone_ext: '', email: '', website: '' } );
 			renderContacts( company );
 			company.contactsBody.lastChild.querySelector( 'input' ).focus();
 		} );
-		var table = h( 'table', { className: 'lobbyboard-contacts' }, [
-			h( 'thead', {}, [ h( 'tr', {}, head.map( function ( label ) {
-				return h( 'th', { scope: 'col', textContent: label } );
-			} ) ) ] ),
-			company.contactsBody,
-		] );
-		company.contactsRow = h( 'tr', { className: 'lobbyboard-contacts-row', id: id, hidden: true }, [
-			h( 'td', { colSpan: 5 }, [ table, company.addContactButton ] ),
-		] );
-		company.contactsToggle = h( 'button', { type: 'button', className: 'button-link lobbyboard-contacts-toggle', 'aria-expanded': 'false', 'aria-controls': id } );
-		company.contactsToggle.addEventListener( 'click', function () {
-			setContactsExpanded( company, ! company.expanded );
-		} );
 		renderContacts( company );
+		company.contactsRow = h( 'tr', { className: 'lobbyboard-contacts-row' }, [
+			h( 'td', { colSpan: COLUMN_COUNT }, [
+				h( 'table', { className: 'lobbyboard-contacts', 'aria-label': __( 'Contacts', 'lobbyboard' ) }, [ company.contactsBody ] ),
+				company.addContactButton,
+			] ),
+		] );
 	}
 
 	/* ---------- Company rows ---------- */
@@ -440,9 +478,15 @@
 	}
 
 	function companyRow( company ) {
-		var nameInput = textInput( company.name, __( 'Company name', 'lobbyboard' ), 'lobbyboard-name-input' );
-		var suiteInput = textInput( company.suite, __( 'Suite', 'lobbyboard' ), 'lobbyboard-suite-input' );
-		var deleteButton = h( 'button', { type: 'button', className: 'button-link button-link-delete', textContent: __( 'Delete', 'lobbyboard' ) } );
+		var nameInput = textInput( company.name, __( 'Company name', 'lobbyboard' ), 'lobbyboard-name-input', __( 'Company name', 'lobbyboard' ) );
+		var suiteInput = textInput( company.suite, __( 'Suite', 'lobbyboard' ), 'lobbyboard-suite-input', __( 'Suite', 'lobbyboard' ) );
+		var deleteButton = h( 'button', {
+			type: 'button',
+			className: 'button-link lobbyboard-delete',
+			/* translators: %s: Company name. */
+			'aria-label': sprintf( __( 'Delete %s', 'lobbyboard' ), company.name || __( 'company', 'lobbyboard' ) ),
+			title: __( 'Delete', 'lobbyboard' ),
+		}, [ h( 'span', { className: 'dashicons dashicons-trash', 'aria-hidden': 'true' } ) ] );
 
 		bindField( nameInput, function () {
 			return company.name;
@@ -453,6 +497,8 @@
 				return;
 			}
 			company.name = value;
+			/* translators: %s: Company name. */
+			deleteButton.setAttribute( 'aria-label', sprintf( __( 'Delete %s', 'lobbyboard' ), value ) );
 			save( company, { name: value } );
 		} );
 		bindField( suiteInput, function () {
@@ -473,7 +519,6 @@
 			h( 'td', { className: 'lobbyboard-col-name' }, [ nameInput ] ),
 			h( 'td', { className: 'lobbyboard-col-suite' }, [ suiteInput ] ),
 			sectionsCell( company ),
-			h( 'td', { className: 'lobbyboard-col-contacts' }, [ company.contactsToggle ] ),
 			h( 'td', { className: 'lobbyboard-col-actions' }, [ deleteButton, company.statusEl ] ),
 		] );
 	}
@@ -490,12 +535,10 @@
 			rowId: nextRowId++,
 			name: data.name || '',
 			suite: data.suite || '',
-			status: data.status || 'publish',
 			sections: ( data.sections || [] ).map( function ( section ) {
 				return section.id;
 			} ),
 			contacts: data.contacts || [],
-			expanded: false,
 			queue: Promise.resolve(),
 		};
 		companyRow( company );
@@ -538,7 +581,7 @@
 		state.companies.forEach( function ( company ) {
 			// Keep a new, unsaved row visible so that the user can finish it.
 			company.row.hidden = !! company.id && ! companyMatches( company, query, sectionId );
-			setContactsExpanded( company, company.expanded );
+			company.contactsRow.hidden = company.row.hidden;
 		} );
 		updateCount();
 	}
@@ -556,20 +599,21 @@
 	function copyShortcode() {
 		var status = document.getElementById( 'lobbyboard-copy-status' );
 		var text = document.getElementById( 'lobbyboard-shortcode' ).textContent;
-		if ( ! navigator.clipboard ) {
+		var fail = function () {
 			status.textContent = __( 'Select the shortcode and copy it.', 'lobbyboard' );
+		};
+		if ( ! navigator.clipboard ) {
+			fail();
 			return;
 		}
 		navigator.clipboard.writeText( text ).then( function () {
 			status.textContent = __( 'Copied.', 'lobbyboard' );
-		}, function () {
-			status.textContent = __( 'Select the shortcode and copy it.', 'lobbyboard' );
-		} );
+		}, fail );
 	}
 
 	function render( companies, sections ) {
 		state.sections = sections;
-		refreshSectionLists();
+		refreshSectionFilter();
 		companies.sort( function ( a, b ) {
 			return compareNames( a.name, b.name );
 		} );
@@ -586,6 +630,38 @@
 		updateCount();
 	}
 
+	function bindDialog() {
+		el.dialog = document.getElementById( 'lobbyboard-section-dialog' );
+		el.dialogInput = document.getElementById( 'lobbyboard-new-section-name' );
+		el.dialogError = document.getElementById( 'lobbyboard-section-dialog-error' );
+		el.dialogSubmit = el.dialog.querySelector( '[type="submit"]' );
+		document.getElementById( 'lobbyboard-section-form' ).addEventListener( 'submit', submitAddSection );
+		document.getElementById( 'lobbyboard-section-dialog-cancel' ).addEventListener( 'click', function () {
+			el.dialog.close();
+		} );
+		el.dialog.addEventListener( 'close', function () {
+			if ( state.dialogCompany ) {
+				state.dialogCompany.addSectionButton.focus();
+			}
+		} );
+	}
+
+	function bindPickerDismiss() {
+		document.addEventListener( 'click', function ( event ) {
+			var company = state.openPicker;
+			if ( company && ! company.picker.contains( event.target ) && ! company.selectButton.contains( event.target ) ) {
+				closePicker();
+			}
+		} );
+		document.addEventListener( 'keydown', function ( event ) {
+			var company = state.openPicker;
+			if ( company && 'Escape' === event.key && company.picker.contains( event.target ) ) {
+				closePicker();
+				company.selectButton.focus();
+			}
+		} );
+	}
+
 	function init() {
 		var debounce = null;
 		el.body = document.getElementById( 'lobbyboard-grid-body' );
@@ -597,8 +673,8 @@
 		el.sectionFilter = document.getElementById( 'lobbyboard-grid-section' );
 		el.count = document.getElementById( 'lobbyboard-grid-count' );
 		el.notice = document.getElementById( 'lobbyboard-grid-notice' );
-		el.datalist = h( 'datalist', { id: DATALIST_ID } );
-		el.body.closest( '.wrap' ).append( el.datalist );
+		bindDialog();
+		bindPickerDismiss();
 
 		el.add.addEventListener( 'click', function () {
 			showNotice( '' );
