@@ -163,28 +163,31 @@ final class Import_Plan {
 	/**
 	 * Builds the plan for tables and their column mappings.
 	 *
+	 * The function checks the first row of each table. A header row is not imported.
+	 *
 	 * @since 0.1.0
 	 *
-	 * @param array[]  $tables     Tables from Import_Source.
-	 * @param string[] $mapping    Field for each column. The same mapping applies to every table.
-	 * @param bool     $has_header True when the first row of each table is a header row.
+	 * @param array[]  $tables  Tables from Import_Source.
+	 * @param string[] $mapping Field for each column. The same mapping applies to every table.
 	 * @return array {
 	 *     Plan.
 	 *
 	 *     @type array[]  $sections  Sections keyed by normalized name: name, description, term_id.
 	 *     @type array[]  $companies Companies keyed by normalized name.
-	 *     @type string[] $warnings  Warnings for the preview.
+	 *     @type string[] $warnings  Items that the user must check.
+	 *     @type string[] $notes     Information, such as skipped header rows and merged rows.
 	 * }
 	 */
-	public static function build( array $tables, array $mapping, bool $has_header ): array {
+	public static function build( array $tables, array $mapping ): array {
 		$plan = array(
 			'sections'  => array(),
 			'companies' => array(),
 			'warnings'  => array(),
+			'notes'     => array(),
 		);
 
 		foreach ( $tables as $table ) {
-			$plan = self::add_table( $plan, $table, $mapping, $has_header );
+			$plan = self::add_table( $plan, $table, $mapping );
 		}
 
 		return self::match_existing( $plan );
@@ -193,62 +196,62 @@ final class Import_Plan {
 	/**
 	 * Adds the rows of one table to the plan.
 	 *
+	 * An empty table adds an empty section. The directory hides empty sections, so no warning is needed.
+	 *
 	 * @since 0.1.0
 	 *
-	 * @param array $plan       Plan so far.
-	 * @param array $table      Table.
-	 * @param array $mapping    Field for each column.
-	 * @param bool  $has_header True to skip the first row.
+	 * @param array $plan    Plan so far.
+	 * @param array $table   Table.
+	 * @param array $mapping Field for each column.
 	 * @return array Plan.
 	 */
-	private static function add_table( array $plan, array $table, array $mapping, bool $has_header ): array {
+	private static function add_table( array $plan, array $table, array $mapping ): array {
 		$table_section = self::clean_cell( (string) $table['name'] );
+		$source        = self::source_label( $table );
 		$last_company  = '';
-		$row_count     = 0;
+		$skip_header   = isset( $table['rows'][0] ) && self::is_header_row( $table['rows'][0], in_array( 'section', $mapping, true ) );
 
 		if ( '' !== $table_section ) {
 			$plan = self::add_section( $plan, $table_section, self::clean_cell( (string) $table['description'] ) );
 		}
 
-		$first_row = $has_header ? 1 : 0;
+		if ( $skip_header ) {
+			/* translators: %s: Table or file name. */
+			$plan['notes'][] = sprintf( __( '%s: row 1 is a header row. It was not imported.', 'lobbyboard' ), $source );
+		}
 
-		foreach ( array_slice( $table['rows'], $first_row ) as $offset => $row ) {
-			$record      = self::map_row( $row, $mapping );
-			$line_number = $offset + $first_row + 1;
-			$section     = '' !== $table_section ? $table_section : $record['section'];
+		foreach ( array_slice( $table['rows'], $skip_header ? 1 : 0 ) as $offset => $row ) {
+			$record = Import_Row::parse( $row, $mapping );
+			$where  = array( $source, $offset + ( $skip_header ? 2 : 1 ) );
 
-			if ( self::is_empty_record( $record ) ) {
+			if ( Import_Row::is_empty( $record ) ) {
 				continue;
 			}
 
 			if ( '' === $record['company'] ) {
 				if ( '' === $last_company ) {
 					/* translators: 1: Table or file name. 2: Row number. */
-					$plan['warnings'][] = sprintf( __( '%1$s, row %2$d: no company name. The row was skipped.', 'lobbyboard' ), self::source_label( $table ), $line_number );
+					$plan['warnings'][] = sprintf( __( '%1$s, row %2$d: no company name. The row was skipped.', 'lobbyboard' ), $where[0], $where[1] );
 					continue;
 				}
 
 				// A row with contact data and no company name continues the company above it.
 				$record['company'] = $last_company;
 				/* translators: 1: Table or file name. 2: Row number. 3: Company name. */
-				$plan['warnings'][] = sprintf( __( '%1$s, row %2$d: no company name. The contact was added to %3$s, from the row above.', 'lobbyboard' ), self::source_label( $table ), $line_number, $last_company );
+				$plan['notes'][] = sprintf( __( '%1$s, row %2$d: no company name. The contacts were added to %3$s, from the row above.', 'lobbyboard' ), $where[0], $where[1], $last_company );
 			}
 
+			$section = '' !== $table_section ? $table_section : $record['section'];
+
 			if ( '' === $section ) {
-				/* translators: 1: Table or file name. 2: Row number. */
-				$plan['warnings'][] = sprintf( __( '%1$s, row %2$d: no section. The company will not show in the directory until you add a section.', 'lobbyboard' ), self::source_label( $table ), $line_number );
+				/* translators: 1: Table or file name. 2: Row number. 3: Company name. */
+				$plan['warnings'][] = sprintf( __( '%1$s, row %2$d (%3$s): no section. The company will not show in the directory until you add a section.', 'lobbyboard' ), $where[0], $where[1], $record['company'] );
 			} else {
 				$plan = self::add_section( $plan, $section, '' );
 			}
 
-			$plan         = self::add_record( $plan, $record, $section, self::source_label( $table ), $line_number );
+			$plan         = self::add_record( $plan, $record, $section, $where );
 			$last_company = $record['company'];
-			++$row_count;
-		}
-
-		if ( 0 === $row_count && '' !== $table_section ) {
-			/* translators: %s: Table name. */
-			$plan['warnings'][] = sprintf( __( '%s: the table has no company rows. The section will stay empty and hidden.', 'lobbyboard' ), $table_section );
 		}
 
 		return $plan;
@@ -279,24 +282,26 @@ final class Import_Plan {
 	}
 
 	/**
-	 * Adds one mapped record to the plan and merges it with a company of the same name.
+	 * Adds one record to the plan and merges it with a company of the same name.
+	 *
+	 * A company can have more than one suite. The plan keeps each different suite.
 	 *
 	 * @since 0.1.0
 	 *
-	 * @param array  $plan        Plan.
-	 * @param array  $record      Mapped record.
-	 * @param string $section     Section name, or an empty string.
-	 * @param string $source      Table or file label for warnings.
-	 * @param int    $line_number Row number for warnings.
+	 * @param array  $plan    Plan.
+	 * @param array  $record  Record from Import_Row::parse().
+	 * @param string $section Section name, or an empty string.
+	 * @param array  $where   Table or file label and row number, for messages.
 	 * @return array Plan.
 	 */
-	private static function add_record( array $plan, array $record, string $section, string $source, int $line_number ): array {
+	private static function add_record( array $plan, array $record, string $section, array $where ): array {
 		$key = Names::normalize( $record['company'] );
 
 		if ( ! isset( $plan['companies'][ $key ] ) ) {
 			$plan['companies'][ $key ] = array(
 				'name'       => $record['company'],
-				'suite'      => $record['suite'],
+				'suite'      => '',
+				'suites'     => array(),
 				'sections'   => array(),
 				'contacts'   => array(),
 				'rows'       => 0,
@@ -311,49 +316,56 @@ final class Import_Plan {
 			$company['sections'][] = Names::normalize( $section );
 		}
 
-		if ( '' === $company['suite'] ) {
-			$company['suite'] = $record['suite'];
-		} elseif ( '' !== $record['suite'] && Names::normalize( $record['suite'] ) !== Names::normalize( $company['suite'] ) ) {
-			/* translators: 1: Table or file name. 2: Row number. 3: Company name. 4: Suite kept. 5: Suite ignored. */
-			$plan['warnings'][] = sprintf( __( '%1$s, row %2$d: %3$s has suite %4$s in an earlier row. Suite %5$s was ignored.', 'lobbyboard' ), $source, $line_number, $company['name'], $company['suite'], $record['suite'] );
+		foreach ( $record['suites'] as $suite ) {
+			if ( ! in_array( Names::normalize( $suite ), array_map( array( Names::class, 'normalize' ), $company['suites'] ), true ) ) {
+				$company['suites'][] = $suite;
+			}
 		}
 
+		$company['suite']          = Post_Types::sanitize_suite( implode( ', ', $company['suites'] ) );
 		$plan['companies'][ $key ] = $company;
 
-		return self::add_contact( $plan, $key, $record, $source, $line_number );
+		foreach ( $record['contacts'] as $raw_contact ) {
+			$plan = self::add_contact( $plan, $key, $raw_contact, $where );
+		}
+
+		return $plan;
 	}
 
 	/**
-	 * Adds the contact of a record to its company when the company does not have it.
+	 * Adds one contact to its company when the company does not have it.
+	 *
+	 * The phone is stored as digits. A domain in the email cell becomes the contact website.
 	 *
 	 * @since 0.1.0
 	 *
 	 * @param array  $plan        Plan.
 	 * @param string $key         Normalized company name.
-	 * @param array  $record      Mapped record.
-	 * @param string $source      Table or file label for warnings.
-	 * @param int    $line_number Row number for warnings.
+	 * @param array  $raw_contact Contact with name, phone, phone_ext, and email keys.
+	 * @param array  $where       Table or file label and row number, for messages.
 	 * @return array Plan.
 	 */
-	private static function add_contact( array $plan, string $key, array $record, string $source, int $line_number ): array {
-		list( $phone, $phone_ext ) = Phone::normalize_for_storage( $record['phone'], $record['phone_ext'] );
+	private static function add_contact( array $plan, string $key, array $raw_contact, array $where ): array {
+		list( $phone, $phone_ext ) = Phone::normalize_for_storage( $raw_contact['phone'], $raw_contact['phone_ext'] );
+		$email                     = Import_Row::classify_email( $raw_contact['email'] );
+		$company_name              = $plan['companies'][ $key ]['name'];
+
+		if ( $email['invalid'] ) {
+			/* translators: 1: Table or file name. 2: Row number. 3: Company name. 4: Email address. */
+			$plan['warnings'][] = sprintf( __( '%1$s, row %2$d (%3$s): "%4$s" is not a valid email address or website. The contact is imported without it.', 'lobbyboard' ), $where[0], $where[1], $company_name, $raw_contact['email'] );
+		}
 
 		$contact = Contacts::sanitize(
 			array(
 				array(
-					'name'      => $record['contact'],
+					'name'      => $raw_contact['name'],
 					'phone'     => $phone,
 					'phone_ext' => $phone_ext,
-					'email'     => $record['email'],
+					'email'     => $email['email'],
+					'website'   => $email['website'],
 				),
 			)
 		)[0];
-
-		if ( '' !== $record['email'] && ! is_email( $record['email'] ) ) {
-			/* translators: 1: Table or file name. 2: Row number. 3: Email address. */
-			$plan['warnings'][] = sprintf( __( '%1$s, row %2$d: "%3$s" is not a valid email address. The contact is imported without it.', 'lobbyboard' ), $source, $line_number, $record['email'] );
-			$contact['email']   = '';
-		}
 
 		if ( '' === implode( '', $contact ) ) {
 			return $plan;
@@ -385,7 +397,7 @@ final class Import_Plan {
 		$email = strtolower( trim( (string) ( $contact['email'] ?? '' ) ) );
 
 		if ( '' === $name && '' === $email ) {
-			return 'phone:' . preg_replace( '/\D+/', '', (string) ( $contact['phone'] ?? '' ) ) . ',' . ( $contact['phone_ext'] ?? '' );
+			return 'phone:' . preg_replace( '/\D+/', '', (string) ( $contact['phone'] ?? '' ) ) . ',' . ( $contact['phone_ext'] ?? '' ) . '|' . ( $contact['website'] ?? '' );
 		}
 
 		return $name . '|' . $email;
@@ -415,44 +427,6 @@ final class Import_Plan {
 	}
 
 	/**
-	 * Returns the mapped, cleaned values of one row.
-	 *
-	 * @since 0.1.0
-	 *
-	 * @param array $row     Row cells.
-	 * @param array $mapping Field for each column.
-	 * @return array<string, string> Values for section, company, suite, contact, phone, phone_ext, and email.
-	 */
-	private static function map_row( array $row, array $mapping ): array {
-		$record = array_fill_keys( array( 'section', 'company', 'suite', 'contact', 'phone', 'phone_ext', 'email' ), '' );
-
-		foreach ( $mapping as $index => $field ) {
-			if ( '' === $field || ! isset( $record[ $field ] ) || '' !== $record[ $field ] ) {
-				continue;
-			}
-
-			$cell             = isset( $row[ $index ] ) ? (string) $row[ $index ] : '';
-			$record[ $field ] = 'email' === $field ? self::extract_email( $cell ) : self::clean_cell( $cell );
-		}
-
-		return $record;
-	}
-
-	/**
-	 * Returns true when a record has no values.
-	 *
-	 * @since 0.1.0
-	 *
-	 * @param array $record Mapped record.
-	 * @return bool
-	 */
-	private static function is_empty_record( array $record ): bool {
-		unset( $record['section'] );
-
-		return '' === implode( '', $record );
-	}
-
-	/**
 	 * Returns plain text from a cell: HTML removed, entities decoded, whitespace collapsed.
 	 *
 	 * @since 0.1.0
@@ -464,22 +438,6 @@ final class Import_Plan {
 		$text = wp_strip_all_tags( str_ireplace( array( '<br>', '<br/>', '<br />' ), ' ', $cell ) );
 
 		return trim( (string) preg_replace( '/\s+/u', ' ', Names::decode( $text ) ) );
-	}
-
-	/**
-	 * Returns the email address from a cell, including a cell with a mailto: link.
-	 *
-	 * @since 0.1.0
-	 *
-	 * @param string $cell Cell value.
-	 * @return string
-	 */
-	private static function extract_email( string $cell ): string {
-		if ( preg_match( '/mailto:([^"\'?>\s]+)/i', $cell, $matches ) ) {
-			return trim( rawurldecode( $matches[1] ) );
-		}
-
-		return self::clean_cell( $cell );
 	}
 
 	/**

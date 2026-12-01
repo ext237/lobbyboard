@@ -90,6 +90,9 @@ $lobbyboard_prefix = $view['id_prefix'];
 											<?php if ( '' !== $lobbyboard_contact['email'] && is_email( $lobbyboard_contact['email'] ) ) : ?>
 												<a class="lobbyboard-email" href="<?php echo esc_url( 'mailto:' . $lobbyboard_contact['email'], array( 'mailto' ) ); ?>"><?php echo esc_html( $lobbyboard_contact['email'] ); ?></a>
 											<?php endif; ?>
+											<?php if ( '' !== $lobbyboard_contact['website'] ) : ?>
+												<a class="lobbyboard-website" href="<?php echo esc_url( $lobbyboard_contact['website'], array( 'http', 'https' ) ); ?>"><?php echo esc_html( \LobbyBoard\Contacts::get_website_label( $lobbyboard_contact['website'] ) ); ?></a>
+											<?php endif; ?>
 										</span>
 									</li>
 								<?php endforeach; ?>

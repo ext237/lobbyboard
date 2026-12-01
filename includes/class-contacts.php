@@ -45,7 +45,7 @@ final class Contacts {
 	 * @return string[]
 	 */
 	public static function get_fields(): array {
-		return array( 'name', 'phone', 'phone_ext', 'email' );
+		return array( 'name', 'phone', 'phone_ext', 'email', 'website' );
 	}
 
 	/**
@@ -107,6 +107,42 @@ final class Contacts {
 	}
 
 	/**
+	 * Returns a website URL with an http or https scheme, or an empty string.
+	 *
+	 * A value without a scheme, such as "example.com", gets "https://".
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param string $value Website value.
+	 * @return string
+	 */
+	public static function sanitize_website( string $value ): string {
+		$value = trim( $value );
+
+		if ( '' === $value ) {
+			return '';
+		}
+
+		if ( ! preg_match( '#^https?://#i', $value ) ) {
+			$value = 'https://' . $value;
+		}
+
+		return esc_url_raw( $value, array( 'http', 'https' ) );
+	}
+
+	/**
+	 * Returns the website text to display: the URL without the scheme or the last slash.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param string $url Website URL.
+	 * @return string
+	 */
+	public static function get_website_label( string $url ): string {
+		return rtrim( (string) preg_replace( '#^https?://#i', '', $url ), '/' );
+	}
+
+	/**
 	 * Returns one sanitized contact with every field present.
 	 *
 	 * @since 0.1.0
@@ -122,9 +158,13 @@ final class Contacts {
 				? (string) $raw_contact[ $field ]
 				: '';
 
-			$clean_value = 'email' === $field
-				? sanitize_email( $raw_value )
-				: sanitize_text_field( $raw_value );
+			if ( 'email' === $field ) {
+				$clean_value = sanitize_email( $raw_value );
+			} elseif ( 'website' === $field ) {
+				$clean_value = self::sanitize_website( $raw_value );
+			} else {
+				$clean_value = sanitize_text_field( $raw_value );
+			}
 
 			$contact[ $field ] = mb_substr( $clean_value, 0, self::MAX_FIELD_LENGTH );
 		}

@@ -113,12 +113,7 @@ final class Import_Views {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<?php wp_nonce_field( 'lobbyboard_import_map' ); ?>
 			<input type="hidden" name="action" value="lobbyboard_import_map">
-			<p>
-				<label>
-					<input type="checkbox" name="has_header" value="1" <?php checked( $state['has_header'] ); ?>>
-					<?php esc_html_e( 'The first row of each table is a header row. Do not import it.', 'lobbyboard' ); ?>
-				</label>
-			</p>
+			<p class="description"><?php esc_html_e( 'If the first row of a table is a header row, such as "Company, Contact, Phone", the import skips it. The preview lists each skipped header row.', 'lobbyboard' ); ?></p>
 			<table class="widefat striped lobbyboard-import-table">
 				<thead>
 					<tr>
@@ -154,14 +149,14 @@ final class Import_Views {
 	 * @return void
 	 */
 	private static function render_mapping_row( array $state, int $column, array $fields ) {
-		$first_row = $state['tables'][0]['rows'][0] ?? array();
-		$next_row  = $state['tables'][0]['rows'][1] ?? array();
+		$rows      = $state['tables'][0]['rows'];
+		$data_row  = $state['has_header'] ? ( $rows[1] ?? array() ) : ( $rows[0] ?? array() );
 		$select_id = 'lobbyboard-map-' . $column;
-		$example   = Import_Plan::clean_cell( $first_row[ $column ] ?? '' );
+		$example   = implode( ' / ', array_filter( Import_Row::split_lines( (string) ( $data_row[ $column ] ?? '' ), false ) ) );
 
-		if ( $state['has_header'] && '' !== Import_Plan::clean_cell( $next_row[ $column ] ?? '' ) ) {
+		if ( $state['has_header'] ) {
 			/* translators: 1: Header text. 2: Value from the first data row. */
-			$example = sprintf( __( '%1$s (for example: %2$s)', 'lobbyboard' ), $example, Import_Plan::clean_cell( $next_row[ $column ] ) );
+			$example = sprintf( __( '%1$s (for example: %2$s)', 'lobbyboard' ), Import_Plan::clean_cell( (string) ( $rows[0][ $column ] ?? '' ) ), $example );
 		}
 		?>
 		<tr>
@@ -215,7 +210,14 @@ final class Import_Views {
 			<li><?php /* translators: %d: Number of warnings. */ echo esc_html( sprintf( __( 'Warnings: %d', 'lobbyboard' ), count( $plan['warnings'] ) ) ); ?></li>
 		</ul>
 
-		<?php self::render_warnings( $plan['warnings'] ); ?>
+		<?php if ( ! empty( $plan['warnings'] ) ) : ?>
+			<h3><?php esc_html_e( 'Check these items', 'lobbyboard' ); ?></h3>
+			<?php self::render_warnings( $plan['warnings'] ); ?>
+		<?php endif; ?>
+		<?php if ( ! empty( $plan['notes'] ) ) : ?>
+			<h3><?php esc_html_e( 'For your information', 'lobbyboard' ); ?></h3>
+			<?php self::render_warnings( $plan['notes'], 'notice-info' ); ?>
+		<?php endif; ?>
 		<?php self::render_plan_sections( $plan['sections'] ); ?>
 		<?php self::render_plan_companies( $plan ); ?>
 
@@ -263,15 +265,16 @@ final class Import_Views {
 	 *
 	 * @since 0.1.0
 	 *
-	 * @param string[] $messages Messages.
+	 * @param string[] $messages     Messages.
+	 * @param string   $notice_class Notice class. Default notice-warning.
 	 * @return void
 	 */
-	private static function render_warnings( array $messages ) {
+	private static function render_warnings( array $messages, string $notice_class = 'notice-warning' ) {
 		if ( empty( $messages ) ) {
 			return;
 		}
 		?>
-		<div class="notice notice-warning inline">
+		<div class="notice <?php echo esc_attr( $notice_class ); ?> inline">
 			<ul class="lobbyboard-import-warnings">
 				<?php foreach ( array_slice( $messages, 0, self::MAX_WARNINGS ) as $message ) : ?>
 					<li><?php echo esc_html( $message ); ?></li>

@@ -25,6 +25,7 @@ require_once __DIR__ . '/class-shortcode.php';
 require_once __DIR__ . '/class-rest-access.php';
 require_once __DIR__ . '/class-rest-controller.php';
 require_once __DIR__ . '/import/class-import-source.php';
+require_once __DIR__ . '/import/class-import-row.php';
 require_once __DIR__ . '/import/class-import-plan.php';
 require_once __DIR__ . '/import/class-import-runner.php';
 require_once __DIR__ . '/admin/class-admin-menu.php';

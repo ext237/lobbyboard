@@ -329,10 +329,11 @@
 			phone: __( 'Phone', 'lobbyboard' ),
 			phone_ext: __( 'Extension', 'lobbyboard' ),
 			email: __( 'Email', 'lobbyboard' ),
+			website: __( 'Website', 'lobbyboard' ),
 		};
 		var cells = Object.keys( fields ).map( function ( field ) {
 			/* translators: 1: Field name. 2: Contact number. */
-			var input = textInput( contact[ field ], sprintf( __( '%1$s, contact %2$d', 'lobbyboard' ), fields[ field ], index + 1 ), 'lobbyboard-contact-' + field );
+			var input = textInput( contact[ field ] || '', sprintf( __( '%1$s, contact %2$d', 'lobbyboard' ), fields[ field ], index + 1 ), 'lobbyboard-contact-' + field );
 			if ( 'email' === field ) {
 				input.type = 'email';
 				if ( contact.email && ! EMAIL_PATTERN.test( contact.email ) ) {
@@ -340,7 +341,7 @@
 				}
 			}
 			bindField( input, function () {
-				return contact[ field ];
+				return contact[ field ] || '';
 			}, function ( value ) {
 				contact[ field ] = value;
 				if ( 'email' === field && value && ! EMAIL_PATTERN.test( value ) ) {
@@ -384,11 +385,11 @@
 
 	function contactsRow( company ) {
 		var id = 'lobbyboard-contacts-' + company.rowId;
-		var head = [ __( 'Contact name', 'lobbyboard' ), __( 'Phone', 'lobbyboard' ), __( 'Ext.', 'lobbyboard' ), __( 'Email', 'lobbyboard' ), __( 'Actions', 'lobbyboard' ) ];
+		var head = [ __( 'Contact name', 'lobbyboard' ), __( 'Phone', 'lobbyboard' ), __( 'Ext.', 'lobbyboard' ), __( 'Email', 'lobbyboard' ), __( 'Website', 'lobbyboard' ), __( 'Actions', 'lobbyboard' ) ];
 		company.contactsBody = h( 'tbody' );
 		company.addContactButton = h( 'button', { type: 'button', className: 'button', textContent: __( 'Add contact', 'lobbyboard' ) } );
 		company.addContactButton.addEventListener( 'click', function () {
-			company.contacts.push( { name: '', phone: '', phone_ext: '', email: '' } );
+			company.contacts.push( { name: '', phone: '', phone_ext: '', email: '', website: '' } );
 			renderContacts( company );
 			company.contactsBody.lastChild.querySelector( 'input' ).focus();
 		} );

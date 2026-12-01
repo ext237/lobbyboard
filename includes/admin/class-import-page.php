@@ -125,8 +125,7 @@ final class Import_Page {
 			$mapping[ $column ] = in_array( $value, $fields, true ) ? $value : '';
 		}
 
-		$state['mapping']    = $mapping;
-		$state['has_header'] = ! empty( $_POST['has_header'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify_request() checks the nonce.
+		$state['mapping'] = $mapping;
 		self::save_state( $state );
 
 		self::redirect( in_array( 'company', $mapping, true ) ? 'preview' : 'map', in_array( 'company', $mapping, true ) ? '' : 'no_company' );
@@ -147,7 +146,7 @@ final class Import_Page {
 			self::redirect( 'source', 'expired' );
 		}
 
-		$report = Import_Runner::run( Import_Plan::build( $state['tables'], $state['mapping'], $state['has_header'] ) );
+		$report = Import_Runner::run( Import_Plan::build( $state['tables'], $state['mapping'] ) );
 
 		self::save_state( array( 'report' => $report ) );
 		self::redirect( 'done' );
@@ -208,7 +207,7 @@ final class Import_Page {
 		if ( 'map' === $step && null !== $state && ! empty( $state['tables'] ) ) {
 			Import_Views::render_mapping( $state );
 		} elseif ( 'preview' === $step && null !== $state && ! empty( $state['tables'] ) ) {
-			Import_Views::render_preview( Import_Plan::build( $state['tables'], $state['mapping'], $state['has_header'] ) );
+			Import_Views::render_preview( Import_Plan::build( $state['tables'], $state['mapping'] ) );
 		} elseif ( 'done' === $step && null !== $state && isset( $state['report'] ) ) {
 			Import_Views::render_report( $state['report'] );
 		} else {

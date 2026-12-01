@@ -111,6 +111,11 @@
 	font-size: var(--lobbyboard-contact-size);
 }
 
+.lobbyboard-contact-email {
+	display: flex;
+	flex-direction: column;
+}
+
 .lobbyboard-contact-row > span {
 	color: var(--lobbyboard-muted);
 	opacity: var(--lobbyboard-muted-opacity);
