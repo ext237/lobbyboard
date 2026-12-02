@@ -1,0 +1,445 @@
+/**
+ * LobbyBoard Companies screen styles.
+ *
+ * Colors come from the WordPress admin palette. Text colors meet WCAG AA contrast on white.
+ */
+
+.lobbyboard-usage,
+.lobbyboard-grid-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 12px 0;
+}
+
+.lobbyboard-copy-status {
+	color: #1d6b2f;
+}
+
+.lobbyboard-grid-count {
+	margin-left: auto;
+	color: #50575e;
+}
+
+.lobbyboard-grid-notice {
+	margin: 12px 0;
+	padding: 8px 12px;
+	border-left: 4px solid #72aee6;
+	background: #fff;
+}
+
+/* Company cards */
+
+.lobbyboard-cards {
+	max-width: 1100px;
+	margin: 16px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lobbyboard-cards-loading {
+	padding: 16px;
+	color: #50575e;
+}
+
+.lobbyboard-card {
+	margin: 0 0 8px;
+	padding: 12px 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.lobbyboard-card.is-editing {
+	padding: 16px 20px;
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.lobbyboard-card-head {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.lobbyboard-card-title {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	align-items: baseline;
+}
+
+.lobbyboard-card .lobbyboard-card-name {
+	margin: 0;
+	padding: 0;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.lobbyboard-card-suite,
+.lobbyboard-card-website {
+	font-size: 13px;
+}
+
+.lobbyboard-card-suite {
+	color: #50575e;
+}
+
+.lobbyboard-card.is-hidden {
+	background: #f6f7f7;
+}
+
+.lobbyboard-card.is-hidden .lobbyboard-card-name {
+	color: #50575e;
+}
+
+.lobbyboard-card-hidden {
+	padding: 0 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 3px;
+	color: #3c434a;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.lobbyboard-field > .lobbyboard-checkbox-label {
+	font-weight: 400;
+}
+
+.lobbyboard-card-saved {
+	color: #1d6b2f;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.lobbyboard-pills,
+.lobbyboard-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lobbyboard-pill {
+	margin: 0;
+	padding: 1px 10px;
+	border-radius: 12px;
+	background: #f0f6fc;
+	color: #0a4b78;
+	font-size: 12px;
+}
+
+.lobbyboard-card-warning {
+	margin: 6px 0 0;
+	color: #8a2424;
+	font-size: 13px;
+}
+
+.lobbyboard-card-warning::before {
+	content: "\26A0\FE0E  ";
+}
+
+.lobbyboard-card-muted {
+	margin: 6px 0 0;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.lobbyboard-card-contacts {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lobbyboard-card-contacts li {
+	display: grid;
+	grid-template-columns: minmax(10rem, 1.2fr) minmax(9rem, 1fr) minmax(12rem, 1.6fr);
+	gap: 2px 16px;
+	margin: 0;
+	padding: 2px 0;
+	font-size: 13px;
+}
+
+.lobbyboard-card-contact-email {
+	color: #50575e;
+	overflow-wrap: anywhere;
+}
+
+/* Editor */
+
+.lobbyboard-card .lobbyboard-editor-title {
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #50575e;
+}
+
+.lobbyboard-field-row {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+	gap: 16px;
+}
+
+.lobbyboard-field {
+	margin: 0 0 16px;
+	padding: 0;
+	border: 0;
+}
+
+.lobbyboard-field > label,
+.lobbyboard-field > legend {
+	display: block;
+	margin-bottom: 4px;
+	padding: 0;
+	font-weight: 600;
+}
+
+.lobbyboard-field .description {
+	display: block;
+	margin-top: 4px;
+}
+
+.lobbyboard-input {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.lobbyboard-input[aria-invalid="true"] {
+	border-color: #d63638;
+	box-shadow: 0 0 0 1px #d63638;
+}
+
+.lobbyboard-editor-errors {
+	margin: 0 0 16px;
+}
+
+.lobbyboard-editor-errors ul {
+	margin: 0 0 8px 20px;
+	list-style: disc;
+}
+
+/* Sections in the editor */
+
+.lobbyboard-sections-field {
+	position: relative;
+}
+
+.lobbyboard-chips-box {
+	min-height: 32px;
+	padding: 4px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.lobbyboard-chips-box .lobbyboard-chips {
+	margin: 0;
+}
+
+.lobbyboard-chip {
+	display: inline-flex;
+	gap: 2px;
+	align-items: center;
+	margin: 0;
+	padding: 1px 2px 1px 10px;
+	border: 1px solid #c3c4c7;
+	border-radius: 12px;
+	background: #f0f0f1;
+}
+
+.lobbyboard-chips-empty {
+	margin: 0;
+	padding: 3px 4px;
+	color: #50575e;
+}
+
+.lobbyboard-chip-remove {
+	min-width: 24px;
+	min-height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: #50575e;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.lobbyboard-chip-remove:hover,
+.lobbyboard-chip-remove:focus {
+	background: #dcdcde;
+	color: #1d2327;
+}
+
+.lobbyboard-section-actions {
+	display: flex;
+	gap: 6px;
+	margin-top: 6px;
+}
+
+.lobbyboard-picker {
+	position: absolute;
+	z-index: 20;
+	width: min(320px, 90vw);
+	margin-top: 4px;
+	padding: 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.lobbyboard-picker-filter {
+	box-sizing: border-box;
+	width: 100%;
+	margin-bottom: 6px;
+}
+
+.lobbyboard-picker-list {
+	max-height: 260px;
+	margin: 0 0 8px;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.lobbyboard-picker-list li {
+	margin: 0;
+}
+
+.lobbyboard-picker-list label {
+	display: block;
+	padding: 3px 2px;
+}
+
+/* Contacts in the editor */
+
+.lobbyboard-contacts {
+	width: 100%;
+	margin-bottom: 8px;
+	border-collapse: collapse;
+}
+
+.lobbyboard-contacts th {
+	padding: 0 6px 4px 0;
+	font-weight: 400;
+	color: #50575e;
+	text-align: left;
+}
+
+.lobbyboard-contacts td {
+	padding: 2px 6px 2px 0;
+}
+
+.lobbyboard-contact-cell-name {
+	width: 30%;
+}
+
+.lobbyboard-contact-cell-phone {
+	width: 20%;
+}
+
+.lobbyboard-contact-cell-phone_ext {
+	width: 9%;
+}
+
+.lobbyboard-contact-cell-email {
+	width: 33%;
+}
+
+.lobbyboard-contact-actions {
+	white-space: nowrap;
+}
+
+/* Editor buttons */
+
+.lobbyboard-editor-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	padding-top: 12px;
+	border-top: 1px solid #dcdcde;
+}
+
+.lobbyboard-editor-delete {
+	margin-left: auto !important;
+}
+
+/* Add section dialog */
+
+.lobbyboard-dialog {
+	width: min(420px, 90vw);
+	padding: 16px 20px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.lobbyboard-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.4);
+}
+
+.lobbyboard-dialog h2 {
+	margin-top: 0;
+}
+
+.lobbyboard-dialog label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.lobbyboard-dialog input[type="text"] {
+	width: 100%;
+}
+
+.lobbyboard-dialog-error {
+	color: #b32d2e;
+}
+
+.lobbyboard-dialog-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+@media screen and (max-width: 782px) {
+
+	.lobbyboard-field-row,
+	.lobbyboard-card-contacts li {
+		grid-template-columns: 1fr;
+	}
+
+	.lobbyboard-contacts,
+	.lobbyboard-contacts tbody,
+	.lobbyboard-contacts tr,
+	.lobbyboard-contacts td {
+		display: block;
+		width: auto;
+	}
+
+	.lobbyboard-contacts thead {
+		display: none;
+	}
+
+	/* The column headings are hidden at this width, so each field shows its own label. */
+	.lobbyboard-contacts td[data-label]::before {
+		content: attr(data-label);
+		display: block;
+		margin-top: 4px;
+		color: #50575e;
+	}
+
+	.lobbyboard-contacts tr {
+		margin-bottom: 12px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #dcdcde;
+	}
+}

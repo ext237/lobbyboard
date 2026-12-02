@@ -1,0 +1,37 @@
+/**
+ * LobbyBoard Import screen styles.
+ */
+
+.lobbyboard-import fieldset legend {
+	margin-bottom: 8px;
+	font-weight: 600;
+}
+
+.lobbyboard-import-choice {
+	display: block;
+	margin-bottom: 6px;
+}
+
+.lobbyboard-import-table {
+	max-width: 960px;
+	margin-bottom: 16px;
+}
+
+.lobbyboard-import-summary {
+	list-style: disc;
+	margin-left: 20px;
+}
+
+.lobbyboard-import-warnings {
+	list-style: disc;
+	margin-left: 20px;
+}
+
+.lobbyboard-import-choice[hidden] {
+	display: none;
+}
+
+.lobbyboard-select-all {
+	padding-bottom: 6px;
+	border-bottom: 1px solid #dcdcde;
+}

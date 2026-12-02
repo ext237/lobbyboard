@@ -1,0 +1,317 @@
+/**
+ * LobbyBoard directory styles.
+ *
+ * The styles inherit the theme fonts, text color, and link color. Override the
+ * custom properties on .lobbyboard to change colors, spacing, sizes, and columns.
+ * Some selectors use two classes, because many themes style every list item in
+ * page content. That keeps theme bullets and margins out of the directory.
+ *
+ * The list reset uses !important. Some themes set list padding with !important,
+ * such as "ul { padding-left: 30px !important; }". Only !important can override that.
+ * The reset applies only to LobbyBoard classes.
+ */
+
+.lobbyboard {
+	--lobbyboard-border: rgba(127, 127, 127, 0.28);
+	--lobbyboard-stripe: rgba(127, 127, 127, 0.07);
+	--lobbyboard-tag-bg: #222;
+	--lobbyboard-muted-opacity: 0.78;
+	--lobbyboard-link-color: inherit;
+	--lobbyboard-radius: 6px;
+	--lobbyboard-company-padding: 0.7rem 1.1rem;
+	--lobbyboard-contact-indent: 1.25rem;
+	--lobbyboard-company-size: 1em;
+	--lobbyboard-contact-size: 0.9em;
+	--lobbyboard-section-gap: 2.25rem;
+	--lobbyboard-company-columns: minmax(16rem, 1fr) auto;
+	--lobbyboard-contact-columns: minmax(11rem, 1.1fr) minmax(9.5rem, 0.8fr) minmax(12rem, 1.4fr);
+	--lobbyboard-tag-color: white;
+}
+
+/* Reset theme list styles inside the directory. */
+.lobbyboard .lobbyboard-company-list,
+.lobbyboard .lobbyboard-contact-list {
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.lobbyboard .lobbyboard-company,
+.lobbyboard .lobbyboard-contact-row {
+	margin: 0 !important;
+	list-style: none !important;
+}
+
+.lobbyboard .lobbyboard-company::before,
+.lobbyboard .lobbyboard-contact-row::before,
+.lobbyboard .lobbyboard-company::marker,
+.lobbyboard .lobbyboard-contact-row::marker {
+	content: none;
+}
+
+/* Search */
+
+.lobbyboard-filter {
+	margin-bottom: var(--lobbyboard-section-gap);
+}
+
+.lobbyboard-filter-label {
+	display: block;
+	margin-bottom: 0.4rem;
+	font-weight: 600;
+}
+
+.lobbyboard .lobbyboard-filter-input {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 34rem;
+	padding: 0.7rem 0.9rem 0.7rem 2.6rem;
+	border: 1px solid var(--lobbyboard-border);
+	border-radius: var(--lobbyboard-radius);
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23646970' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 0.85rem center;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+	color: #1d2327;
+	font: inherit;
+}
+
+.lobbyboard .lobbyboard-filter-input:focus {
+	border-color: currentColor;
+	outline: 2px solid currentColor;
+	outline-offset: 1px;
+}
+
+.lobbyboard-filter-status {
+	min-height: 1.4em;
+	margin: 0.4rem 0 0;
+	font-size: var(--lobbyboard-contact-size);
+	opacity: var(--lobbyboard-muted-opacity);
+}
+
+/* Sections */
+
+.lobbyboard-section {
+	margin-bottom: var(--lobbyboard-section-gap);
+}
+
+.lobbyboard .lobbyboard-section-title {
+	margin: 0 0 0.75rem !important;
+	padding: 0 !important;
+}
+
+.lobbyboard .lobbyboard-section-desc {
+	margin: -0.4rem 0 0.75rem;
+	opacity: var(--lobbyboard-muted-opacity);
+}
+
+.lobbyboard .lobbyboard-company-list {
+	overflow: hidden;
+	border: 1px solid var(--lobbyboard-border);
+	border-radius: var(--lobbyboard-radius);
+}
+
+/* Companies. The stripe covers the whole company block: the company row and its contacts. */
+
+.lobbyboard .lobbyboard-company {
+	padding: var(--lobbyboard-company-padding);
+	border-top: 1px solid var(--lobbyboard-border);
+}
+
+.lobbyboard .lobbyboard-company:first-child {
+	border-top: 0;
+}
+
+.lobbyboard .lobbyboard-company:nth-child(even),
+.lobbyboard.lobbyboard-is-filtering .lobbyboard-company.lobbyboard-company--alt {
+	background: var(--lobbyboard-stripe);
+}
+
+.lobbyboard.lobbyboard-is-filtering .lobbyboard-company:not(.lobbyboard-company--alt) {
+	background: none;
+}
+
+/* The same column templates apply in every section, so columns line up across the directory. */
+.lobbyboard-company-row,
+.lobbyboard-contact-row {
+	display: grid;
+	gap: 0.2rem 1.5rem;
+	align-items: baseline;
+}
+
+.lobbyboard-company-row {
+	grid-template-columns: var(--lobbyboard-company-columns);
+}
+
+.lobbyboard-company-name {
+	font-size: var(--lobbyboard-company-size);
+	font-weight: 700;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+.lobbyboard-company-link {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.lobbyboard-suite {
+	justify-self: end;
+	padding: 0.1rem 0.6rem;
+	border-radius: 8px;
+	background: var(--lobbyboard-tag-bg);
+	color: var(--lobbyboard-tag-color);
+	font-size: 1em;
+	white-space: nowrap;
+}
+
+/* Contacts */
+
+.lobbyboard .lobbyboard-contact-list {
+	margin-top: 0.3rem !important;
+	padding-left: var(--lobbyboard-contact-indent) !important;
+}
+
+.lobbyboard .lobbyboard-contact-row {
+	grid-template-columns: var(--lobbyboard-contact-columns);
+	padding: 0.15rem 0;
+	font-size: var(--lobbyboard-contact-size);
+	line-height: 1.45;
+}
+
+.lobbyboard-contact-name {
+	opacity: var(--lobbyboard-muted-opacity);
+}
+
+.lobbyboard-contact-row > span {
+	overflow-wrap: anywhere;
+}
+
+/* Links use the text color by default, because some theme link colors do not meet WCAG AA contrast. */
+.lobbyboard .lobbyboard-phone,
+.lobbyboard .lobbyboard-email {
+	/* Themes often color links with an ID selector. Change the color with --lobbyboard-link-color. */
+	color: var(--lobbyboard-link-color) !important;
+	text-decoration: underline;
+	text-decoration-color: rgba(127, 127, 127, 0.6);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.lobbyboard .lobbyboard-phone:hover,
+.lobbyboard .lobbyboard-phone:focus,
+.lobbyboard .lobbyboard-email:hover,
+.lobbyboard .lobbyboard-email:focus {
+	text-decoration-color: currentColor;
+}
+
+/* Mobile toggle */
+
+.lobbyboard-toggle {
+	display: inline-flex;
+	gap: 0.4rem;
+	align-items: center;
+	justify-self: end;
+	padding: 0.3rem 0.6rem;
+	border: 1px solid var(--lobbyboard-border);
+	border-radius: var(--lobbyboard-radius);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 0.85rem;
+	cursor: pointer;
+}
+
+.lobbyboard-toggle:focus-visible,
+.lobbyboard a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.lobbyboard-toggle-caret {
+	width: 0.45em;
+	height: 0.45em;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg) translateY(-25%);
+}
+
+.lobbyboard-toggle[aria-expanded="true"] .lobbyboard-toggle-caret {
+	transform: rotate(-135deg) translateX(-25%);
+}
+
+.lobbyboard-no-results,
+.lobbyboard-empty {
+	padding: 1rem 1.1rem;
+	border: 1px dashed var(--lobbyboard-border);
+	border-radius: var(--lobbyboard-radius);
+}
+
+.lobbyboard-screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.lobbyboard [hidden] {
+	display: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.lobbyboard-toggle-caret {
+		transition: transform 0.15s ease;
+	}
+}
+
+@media (max-width: 640px) {
+
+	.lobbyboard-company-row {
+		grid-template-columns: 1fr auto;
+	}
+
+	.lobbyboard-suite {
+		grid-column: 1;
+		grid-row: 2;
+		justify-self: start;
+	}
+
+	.lobbyboard-toggle {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: center;
+	}
+
+	/* Contact fields stack under the contact name. */
+	.lobbyboard .lobbyboard-contact-row {
+		grid-template-columns: 1fr;
+		gap: 0;
+		padding: 0.45rem 0;
+	}
+
+	.lobbyboard .lobbyboard-contact-list {
+		padding-left: 0.75rem !important;
+	}
+
+	.lobbyboard-contact-name {
+		font-weight: 600;
+		opacity: 1;
+	}
+
+	/* The script adds this class only at the mobile width. Without the script, contacts stay visible. */
+	.lobbyboard .lobbyboard-company.lobbyboard-is-collapsed .lobbyboard-contact-list {
+		display: none;
+	}
+}
+
+@media (min-width: 641px) {
+
+	/* The toggle is for mobile only. Wider screens always show the contacts. */
+	.lobbyboard-toggle {
+		display: none;
+	}
+}
