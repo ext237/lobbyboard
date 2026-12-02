@@ -119,7 +119,7 @@ final class Import_Runner {
 		$post_id = wp_insert_post(
 			array(
 				'post_type'   => Post_Types::COMPANY,
-				'post_status' => 'publish',
+				'post_status' => empty( $company['hidden'] ) ? 'publish' : 'draft',
 				'post_title'  => wp_slash( $company['name'] ),
 			),
 			true

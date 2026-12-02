@@ -169,7 +169,7 @@ final class REST_Controller {
 		$post_id = wp_insert_post(
 			array(
 				'post_type'   => Post_Types::COMPANY,
-				'post_status' => 'publish',
+				'post_status' => false === $request['visible'] ? 'draft' : 'publish',
 				'post_title'  => wp_slash( $request['name'] ),
 			),
 			true
@@ -206,17 +206,22 @@ final class REST_Controller {
 			return $post;
 		}
 
+		$changes = array( 'ID' => $post->ID );
+
 		if ( isset( $request['name'] ) ) {
-			$updated = wp_update_post(
-				array(
-					'ID'         => $post->ID,
-					'post_title' => wp_slash( $request['name'] ),
-				),
-				true
-			);
+			$changes['post_title'] = wp_slash( $request['name'] );
+		}
+
+		// A hidden company is a draft. The directory shows only published companies.
+		if ( isset( $request['visible'] ) ) {
+			$changes['post_status'] = $request['visible'] ? 'publish' : 'draft';
+		}
+
+		if ( count( $changes ) > 1 ) {
+			$updated = wp_update_post( $changes, true );
 
 			if ( is_wp_error( $updated ) ) {
-				return self::error( 'lobbyboard_update_failed', __( 'The company name could not be saved. Try again.', 'lobbyboard' ), 500 );
+				return self::error( 'lobbyboard_update_failed', __( 'The company could not be saved. Try again.', 'lobbyboard' ), 500 );
 			}
 		}
 
@@ -403,6 +408,9 @@ final class REST_Controller {
 				'type'              => 'string',
 				'sanitize_callback' => array( Post_Types::class, 'sanitize_suite' ),
 			),
+			'visible'  => array(
+				'type' => 'boolean',
+			),
 			'website'  => array(
 				'type'              => 'string',
 				'sanitize_callback' => array( Post_Types::class, 'sanitize_website' ),
@@ -512,6 +520,7 @@ final class REST_Controller {
 
 		$data['website_label'] = Post_Types::get_website_label( $data['website'] );
 		$data['status']        = $post->post_status;
+		$data['visible']       = 'publish' === $post->post_status;
 		$data['sections'] = is_array( $terms ) ? array_map( array( self::class, 'prepare_section' ), $terms ) : array();
 
 		return $data;

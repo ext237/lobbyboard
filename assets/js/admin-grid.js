@@ -98,6 +98,7 @@
 			suite: data.suite || '',
 			website: data.website || '',
 			websiteLabel: data.website_label || '',
+			visible: false !== data.visible,
 			sections: ( data.sections || [] ).map( function ( section ) {
 				return section.id;
 			} ),
@@ -141,7 +142,7 @@
 			openEditor( company );
 		}, editLabel );
 
-		company.el.className = 'lobbyboard-card';
+		company.el.className = 'lobbyboard-card' + ( company.visible ? '' : ' is-hidden' );
 		company.el.textContent = '';
 		company.el.append(
 			h( 'div', { className: 'lobbyboard-card-head' }, [
@@ -150,6 +151,7 @@
 					/* translators: %s: Suite number. */
 					company.suite ? h( 'span', { className: 'lobbyboard-card-suite', textContent: sprintf( __( 'Suite %s', 'lobbyboard' ), company.suite ) } ) : null,
 					company.website ? h( 'a', { className: 'lobbyboard-card-website', href: company.website, target: '_blank', rel: 'noopener', textContent: company.websiteLabel || company.website } ) : null,
+					company.visible ? null : h( 'span', { className: 'lobbyboard-card-hidden', textContent: __( 'Hidden', 'lobbyboard' ) } ),
 				] ),
 				company.editButton,
 			] ),
@@ -366,6 +368,7 @@
 		} );
 		return {
 			name: form.name.value.trim(),
+			visible: form.visible.checked,
 			suite: form.suite.value.trim(),
 			website: form.website.value.trim(),
 			sections: form.sections.slice(),
@@ -554,6 +557,7 @@
 		form.name = h( 'input', { type: 'text', className: 'lobbyboard-input', value: company.name, required: true } );
 		form.suite = h( 'input', { type: 'text', className: 'lobbyboard-input', value: company.suite } );
 		form.website = h( 'input', { type: 'text', className: 'lobbyboard-input', value: company.websiteLabel || company.website, inputMode: 'url' } );
+		form.visible = h( 'input', { type: 'checkbox', checked: company.visible, id: form.prefix + '-visible' } );
 		form.errors = h( 'div', { className: 'notice notice-error inline lobbyboard-editor-errors', tabIndex: -1, hidden: true } );
 
 		form.el = h( 'form', { className: 'lobbyboard-editor', noValidate: true, 'aria-labelledby': form.prefix + '-title' }, [
@@ -564,6 +568,10 @@
 				field( form.prefix + '-suite', __( 'Suite', 'lobbyboard' ), form.suite ),
 			] ),
 			field( form.prefix + '-website', __( 'Website', 'lobbyboard' ), form.website, __( 'Optional. For example: example.com. The company name links to it in the directory.', 'lobbyboard' ) ),
+			h( 'div', { className: 'lobbyboard-field' }, [
+				h( 'label', { 'for': form.prefix + '-visible', className: 'lobbyboard-checkbox-label' }, [ form.visible, ' ', __( 'Show in the directory', 'lobbyboard' ) ] ),
+				h( 'span', { className: 'description', textContent: __( 'Clear this box to hide the company without deleting it. A section with only hidden companies does not show.', 'lobbyboard' ) } ),
+			] ),
 			sectionsFieldset( form ),
 			contactsFieldset( form, company.contacts ),
 			editorActions( form ),

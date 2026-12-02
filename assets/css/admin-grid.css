@@ -87,6 +87,28 @@
 	color: #50575e;
 }
 
+.lobbyboard-card.is-hidden {
+	background: #f6f7f7;
+}
+
+.lobbyboard-card.is-hidden .lobbyboard-card-name {
+	color: #50575e;
+}
+
+.lobbyboard-card-hidden {
+	padding: 0 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 3px;
+	color: #3c434a;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.lobbyboard-field > .lobbyboard-checkbox-label {
+	font-weight: 400;
+}
+
 .lobbyboard-card-saved {
 	color: #1d6b2f;
 	font-size: 13px;

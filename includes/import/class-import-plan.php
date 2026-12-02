@@ -190,6 +190,13 @@ final class Import_Plan {
 			$plan = self::add_table( $plan, $table, $mapping );
 		}
 
+		foreach ( $plan['companies'] as $company ) {
+			if ( $company['hidden'] ) {
+				/* translators: %s: Company name. */
+				$plan['notes'][] = sprintf( __( '%s is hidden in TablePress. A new company is imported as hidden. It does not show in the directory.', 'lobbyboard' ), $company['name'] );
+			}
+		}
+
 		return self::match_existing( $plan );
 	}
 
@@ -221,8 +228,10 @@ final class Import_Plan {
 		}
 
 		foreach ( array_slice( $table['rows'], $skip_header ? 1 : 0 ) as $offset => $row ) {
-			$record = Import_Row::parse( $row, $mapping );
-			$where  = array( $source, $offset + ( $skip_header ? 2 : 1 ) );
+			$row_index        = $offset + ( $skip_header ? 1 : 0 );
+			$record           = Import_Row::parse( $row, $mapping );
+			$record['hidden'] = in_array( $row_index, $table['hidden_rows'] ?? array(), true );
+			$where            = array( $source, $row_index + 1 );
 
 			if ( Import_Row::is_empty( $record ) ) {
 				continue;
@@ -306,12 +315,18 @@ final class Import_Plan {
 				'sections'   => array(),
 				'contacts'   => array(),
 				'rows'       => 0,
+				'hidden'     => true,
 				'company_id' => 0,
 			);
 		}
 
 		$company = $plan['companies'][ $key ];
 		++$company['rows'];
+
+		// A company is hidden only when every one of its rows is hidden in TablePress.
+		if ( empty( $record['hidden'] ) ) {
+			$company['hidden'] = false;
+		}
 
 		if ( '' !== $section && ! in_array( Names::normalize( $section ), $company['sections'], true ) ) {
 			$company['sections'][] = Names::normalize( $section );

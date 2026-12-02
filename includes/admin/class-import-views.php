@@ -341,6 +341,10 @@ final class Import_Views {
 						$section_names[] = $plan['sections'][ $section_key ]['name'] ?? $section_key;
 					}
 					$result = $company['company_id'] ? __( 'Exists: adds new sections and contacts only', 'lobbyboard' ) : __( 'New', 'lobbyboard' );
+					if ( ! empty( $company['hidden'] ) && ! $company['company_id'] ) {
+						/* translators: %s: Result. */
+						$result = sprintf( __( '%s, hidden', 'lobbyboard' ), $result );
+					}
 					if ( $company['rows'] > 1 ) {
 						/* translators: 1: Result. 2: Number of rows merged. */
 						$result = sprintf( __( '%1$s (merged from %2$d rows)', 'lobbyboard' ), $result, $company['rows'] );

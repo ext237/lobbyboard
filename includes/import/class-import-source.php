@@ -120,7 +120,38 @@ final class Import_Source {
 			'name'        => $post->post_title,
 			'description' => $post->post_excerpt,
 			'rows'        => self::limit_rows( self::decode_tablepress_rows( $post->post_content ) ),
+			'hidden_rows' => self::get_tablepress_hidden_rows( $post->ID ),
 		);
+	}
+
+	/**
+	 * Returns the indexes of the rows that are hidden in TablePress, starting at 0.
+	 *
+	 * TablePress stores visibility in the _tablepress_table_visibility post meta as JSON,
+	 * such as {"rows":[1,0,1],"columns":[1,1]}. A 0 means hidden.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param int $post_id Post ID of the table.
+	 * @return int[]
+	 */
+	private static function get_tablepress_hidden_rows( int $post_id ): array {
+		$meta = get_post_meta( $post_id, '_tablepress_table_visibility', true );
+		$data = is_string( $meta ) ? json_decode( $meta, true ) : $meta;
+
+		if ( ! is_array( $data ) || ! isset( $data['rows'] ) || ! is_array( $data['rows'] ) ) {
+			return array();
+		}
+
+		$hidden = array();
+
+		foreach ( array_values( $data['rows'] ) as $index => $is_visible ) {
+			if ( 0 === (int) $is_visible ) {
+				$hidden[] = $index;
+			}
+		}
+
+		return $hidden;
 	}
 
 	/**

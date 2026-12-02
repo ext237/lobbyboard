@@ -30,6 +30,7 @@ Record for each run: the tested commit, WordPress version, PHP version, theme, b
 | 3.2 | Select "Add company". | A "New company" form opens at the top with labeled fields. The cursor is in Company name. |
 | 3.3 | Fill in the name, suite, and website `example.com`. Add a section with "Add new section" (Submit). Add one with "Select sections". Add two contacts. Select "Save changes". | The form closes. The card shows the data and "Saved". The website shows as example.com. Contacts sort by last name. |
 | 3.4 | Select Edit on a company. Change the phone to `361.555.1234 x7`. Save. Edit again. | The phone shows as (361) 555-1234 with extension 7. |
+| 3.4a | Select Edit. Clear "Show in the directory". Save. View the front end. | The card shows a "Hidden" tag. The company does not show on the front end. If it was the only company in a section, the section heading does not show either. Check the box again to show it. |
 | 3.5 | Select Edit. Clear the company name. Type `bad-email` in an email field. Save. | The form stays open. An error list names both problems. The fields have a red border. Nothing saves. |
 | 3.6 | Select Edit. Change a field. Select Cancel, then Escape on a second try. | Each time, a prompt asks to discard the changes. OK closes the form with no change. |
 | 3.7 | Select Edit on one company, then Edit on another. | Only one form is open at a time. Unsaved changes prompt first. |
@@ -96,6 +97,7 @@ Create a page with `[lobbyboard]`. Add at least three sections, one company in t
 | 7.7a | Preview. Run. | Each table becomes a section, including its first row. Phones import as digits only, such as 9795436485, and show as (979) 543-6485. An "x12" at the end of a phone moves to the extension. Emails in `mailto:` links import as plain addresses. A domain without "@" in the email column, such as mytbdmarketing.com, becomes a website link. Each row with no company name has a notice. |
 | 7.7b | Check companies with stacked lines, such as New Directions Counseling Center and Coldwell Banker D'Ann Harper Realtors. | Each line becomes its own contact. Names, phones, and emails pair in order. When several names share one phone line, each contact shows that phone. A second phone for one person shows as an extra contact row with no name. |
 | 7.7c | Check a company in two rows with different suites, such as TEAM Retirement Solutions. | One company with both suites, such as "306 C&D, 306-F", and both contacts. No warning. |
+| 7.7d | In TablePress, hide a row (or use the Heritage Mark data, which has 7 hidden rows). Import into a site without those companies. | The preview lists each hidden company under "For your information" and marks it "New, hidden". After the import, the companies show a "Hidden" tag and are not on the front end. |
 | 7.8 | Compare the new directory with the old TablePress page. | All companies and contacts are present. TablePress tables are unchanged. |
 | 7.9 | Upload a file that is not a CSV, and a CSV larger than 2 MB. | Clear error messages. Nothing imports. |
 

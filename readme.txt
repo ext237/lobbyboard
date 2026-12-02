@@ -4,7 +4,7 @@ Tags: directory, tenant directory, office building, business directory, listings
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 0.1.5
+Stable tag: 0.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,9 +70,9 @@ Go to LobbyBoard > Import. The screen lists your TablePress tables, even when Ta
 
 A company shows only when it has at least one section. Check the Sections column on the Companies screen.
 
-= Can I hide a section without deleting it? =
+= Can I hide a company or a section without deleting it? =
 
-A section with no companies is hidden automatically. To hide a section that has companies, use the `sections` shortcode attribute to list only the sections that you want to show.
+Edit the company and clear "Show in the directory". A section with no visible companies is hidden automatically. To hide a section that has companies, use the `sections` shortcode attribute to list only the sections that you want to show.
 
 = What happens to my data if I deactivate or delete the plugin? =
 
@@ -87,6 +87,10 @@ LobbyBoard keeps all data when you deactivate or delete it. To delete all data w
 5. The Settings screen.
 
 == Changelog ==
+
+= 0.1.6 =
+* "Show in the directory" option for each company. Hidden companies do not show, and a section with only hidden companies does not show.
+* The TablePress import reads hidden rows. A new company whose rows are all hidden is imported as hidden.
 
 = 0.1.5 =
 * The directory now resists theme list styles that use !important, such as list padding.
