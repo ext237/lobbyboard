@@ -4,7 +4,7 @@ Tags: directory, tenant directory, office building, business directory, listings
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 0.1.3
+Stable tag: 0.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,7 +45,7 @@ Filters:
 
 The directory markup uses stable class names: `lobbyboard`, `lobbyboard-filter`, `lobbyboard-filter-label`, `lobbyboard-filter-input`, `lobbyboard-filter-status`, `lobbyboard-section`, `lobbyboard-section-title`, `lobbyboard-section-desc`, `lobbyboard-company-list`, `lobbyboard-company`, `lobbyboard-company-row`, `lobbyboard-company-name`, `lobbyboard-company-link`, `lobbyboard-suite`, `lobbyboard-toggle`, `lobbyboard-contact-list`, `lobbyboard-contact-row`, `lobbyboard-contact-name`, `lobbyboard-contact-phone`, `lobbyboard-phone`, `lobbyboard-contact-email`, `lobbyboard-email`, and `lobbyboard-no-results`.
 
-Change colors, spacing, and column widths with CSS custom properties on `.lobbyboard`, such as `--lobbyboard-stripe`, `--lobbyboard-muted-opacity`, `--lobbyboard-company-columns`, and `--lobbyboard-contact-columns`.
+Change colors, spacing, and column widths with CSS custom properties on `.lobbyboard`, such as `--lobbyboard-border`, `--lobbyboard-stripe`, `--lobbyboard-tag-bg`, `--lobbyboard-radius`, `--lobbyboard-muted-opacity`, `--lobbyboard-company-columns`, and `--lobbyboard-contact-columns`.
 
 The Companies screen uses the REST routes `lobbyboard/v1/companies` and `lobbyboard/v1/sections`. Only users with the `lobbyboard_manage` capability can use them. The core `wp/v2` routes for companies and sections are also limited to those users.
 
@@ -87,6 +87,9 @@ LobbyBoard keeps all data when you deactivate or delete it. To delete all data w
 5. The Settings screen.
 
 == Changelog ==
+
+= 0.1.4 =
+* Directory design: sections in bordered panels, suite tags, tighter spacing, full-color links, and a search icon. Theme list bullets no longer show.
 
 = 0.1.3 =
 * Companies screen: a clear list of companies with an Edit button. Edit opens one company as a labeled form with Save changes and Cancel.
