@@ -111,7 +111,24 @@ final class Shortcode {
 
 		ob_start();
 		include LOBBYBOARD_DIR . 'templates/directory.php';
-		return (string) ob_get_clean();
+
+		return self::remove_line_breaks( (string) ob_get_clean() );
+	}
+
+	/**
+	 * Returns the HTML with each line break, and the white space around it, replaced by one space.
+	 *
+	 * Some themes and page builders run wpautop() on content after shortcodes run.
+	 * wpautop() makes a blank line into an empty paragraph, and a line break into <br>.
+	 * The directory text values contain no line breaks, so only formatting white space changes.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param string $html Template output.
+	 * @return string
+	 */
+	private static function remove_line_breaks( string $html ): string {
+		return trim( (string) preg_replace( '/\s*\R\s*/', ' ', $html ) );
 	}
 
 	/**
