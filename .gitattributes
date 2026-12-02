@@ -5,9 +5,4 @@ templates/** linguist-vendored=false linguist-detectable
 assets/** linguist-vendored=false linguist-detectable
 lobbyboard.php linguist-detectable
 uninstall.php linguist-detectable
-
-# Do not count project tooling and standards. They are not part of the plugin.
-standards/** linguist-vendored
-.agents/** linguist-vendored
-.claude/** linguist-vendored
 docs/** linguist-documentation

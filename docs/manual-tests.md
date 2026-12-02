@@ -1,6 +1,6 @@
-# LobbyBoard 0.1.0 release candidate: manual tests
+# LobbyBoard manual tests
 
-Status: draft from the developer. QA must review these cases before they count as acceptance evidence.
+Run these tests on a staging site before each release. See the release steps in [MAINTAINING.md](../MAINTAINING.md).
 Use a test or staging site, not the live Heritage Mark site.
 Turn on `WP_DEBUG` and `WP_DEBUG_LOG` in `wp-config.php`. After the tests, check `wp-content/debug.log` for LobbyBoard notices or errors.
 
@@ -10,7 +10,7 @@ Record for each run: the tested commit, WordPress version, PHP version, theme, b
 
 | ID | Steps | Expected result |
 | --- | --- | --- |
-| 1.1 | Upload `lobbyboard-0.1.0.zip` on Plugins > Add New > Upload. Activate it. | No errors. A "LobbyBoard" menu with a building icon shows. |
+| 1.1 | Upload `lobbyboard-{version}.zip` on Plugins > Add New > Upload. Activate it. | No errors. A "LobbyBoard" menu with a building icon shows. |
 | 1.2 | Open LobbyBoard. | Submenus: Companies, Sections, Import, Settings. |
 | 1.3 | Log in as an Editor. | The LobbyBoard menu shows, without Settings. |
 

@@ -9,11 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check standards catalogs
-        run: |
-          python3 standards/shared/tools/check_skills.py --catalog standards/shared/skill-catalog.json --skill-root .agents/skills --all
-          python3 standards/shared/tools/check_skills.py --catalog standards/shared/skill-catalog.json --skill-root .claude/skills --all
-          python3 standards/shared/tools/check_verification_catalog.py --catalog standards/shared/verification-catalog.json
       - name: Check PHP and JavaScript syntax
         shell: bash
         run: |
@@ -24,10 +19,9 @@ jobs:
           js_count=0
           while IFS= read -r -d '' file; do
             case "$file" in
-              standards/*|.agents/*|.claude/*|docs/*) continue ;;
+              docs/*) continue ;;
               *.php) php -l "$file"; php_count=$((php_count+1)) ;;
               *.js|*.mjs|*.cjs) node --check "$file"; js_count=$((js_count+1)) ;;
             esac
           done < <(git ls-files -z)
-          if [ "$php_count" -eq 0 ]; then echo 'PHP application syntax: NOT EXECUTED (no files)'; fi
-          if [ "$js_count" -eq 0 ]; then echo 'JavaScript application syntax: NOT EXECUTED (no files)'; fi
+          echo "PHP files checked: $php_count. JavaScript files checked: $js_count."

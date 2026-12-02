@@ -2,13 +2,12 @@
 
 **Use when:** The project is a WordPress plugin, or it adds plugin code to a WordPress site.
 
-**Depends on:** `php.md`, `javascript.md`, `css.md`, and `html.md`.
-Also read `api.md` for REST routes, `sql.md` for custom tables or direct queries, and `react.md` for block editor components.
+**In this project:** This guide is the coding reference for LobbyBoard. Read [MAINTAINING.md](../MAINTAINING.md) first.
+The guide came from a larger standards set. It still names the general PHP, JavaScript, CSS, and HTML guides of that set,
+such as `php.md`. This repository does not include them. Where this guide refers to them, follow the WordPress coding standards.
 
 **Precedence:** WordPress owns the formatting and naming of plugin code.
-`php.md` permits a framework formatter to replace PSR-12, and a framework to own file paths.
-This guide uses that permission. Where this guide and a dependency guide conflict, this guide controls plugin-owned files.
-Dependency guide rules continue to apply where this guide does not give a rule.
+The project-specific choices in [Approved project deviations](#approved-project-deviations) override this guide.
 
 ## Replaced dependency rules
 
@@ -223,7 +222,7 @@ Also treat stored options and meta as untrusted at output, because other code ca
 5. Show admin notices only on related screens.
 6. Make each admin notice dismissible or clear it automatically. State the action that resolves it.
 7. Do not add advertisements to the dashboard.
-8. Read `../../../shared/accessibility.md` for admin screen controls and forms.
+8. Apply WCAG 2.2 AA to admin screen controls and forms. See the accessibility checklist in [MAINTAINING.md](../MAINTAINING.md).
 
 ## Front end, shortcodes, blocks, and assets
 
@@ -322,7 +321,7 @@ printf(
 10. Ship the source of minified or built files, or link to the source in `readme.txt`.
 11. Exclude development files from the release package with a `.distignore` file.
 
-Read `../../../shared/dependencies.md` before you add a package.
+Get the maintainer's approval before you add a package. See [MAINTAINING.md](../MAINTAINING.md).
 
 ## Identifier naming and code formatting
 
@@ -403,7 +402,7 @@ Use these additional naming rules:
 10. Use `//` for single-line comments. Do not start an inline comment with `/**`.
 11. Explain why the code does something. Do not repeat what the code says.
 12. Document JavaScript functions with JSDoc.
-13. Write comment text with the ASD-STE100-inspired comment rules in `../../../shared/general-writing.md`.
+13. Write comments in short, plain sentences. Use one idea in each sentence and the present tense. Explain why, not what.
 
 ```php
 /**
@@ -542,9 +541,9 @@ Run these checks from the plugin root. Treat each nonzero exit code as a failure
 vendor/bin/phpcs
 npm run lint:js
 npm run lint:css
-php standards/shared/tools/check_php_structure.php <changed-php-paths>
-python3 standards/shared/tools/check_code_structure.py <changed-source-paths>
 ```
+
+In LobbyBoard, PHPCS is installed globally and `@wordpress/scripts` is not used. See [MAINTAINING.md](../MAINTAINING.md) for the checks that this project runs.
 
 Use `vendor/bin/phpcbf` to correct fixable formatting. Review the diff before you commit it.
 Do not add `phpcs:ignore` comments without a reason in the same comment and reviewer approval.
@@ -673,12 +672,10 @@ Apply this section only when the plugin is distributed through WordPress.org.
 - Do source comments follow the ASD-STE100-inspired comment rules?
 - Do WPCS, the JavaScript and CSS linters, and Plugin Check pass?
 
-## Source structure check
+## Function size
 
-Run `python3 standards/shared/tools/check_code_structure.py <changed-source-paths>` after code changes.
-Use the matching language analyzer and record the result.
-A missing parser or manual check is NOT VERIFIED, not PASS.
-Refactor oversized functions or components before accepting the change.
+Keep each function to one responsibility. Review a function longer than 60 lines.
+Split a function longer than 120 lines, unless the maintainer approves an exception.
 
 ## Documentation and review
 
@@ -690,9 +687,16 @@ Refactor oversized functions or components before accepting the change.
 
 ## Approved project deviations
 
-This source guide has no approved deviations.
-Record each project deviation in the installed copy of this guide.
-Give the rule, the approved choice, the reason, the scope, and the approver for each deviation.
+Approved by the maintainer, Joe Lippeatt, during the 0.1.x development.
+
+| Rule | LobbyBoard choice | Reason |
+| --- | --- | --- |
+| Root namespace in `Capitalized_Words` form | `LobbyBoard\` | The approved specification names this namespace. |
+| Minimum PHP version | PHP 8.0 | The specification targets PHP 8.0. WordPress 6.5 supports it. |
+| Shortcode output | The shortcode replaces line breaks in its HTML with spaces | Divi and other builders run `wpautop()` after shortcodes and add empty paragraphs. |
+| Low selector specificity in front-end CSS | List resets and link color use `!important`, scoped to LobbyBoard classes | Some themes set list padding with `!important` or color links with ID selectors. |
+| Phone values stored as entered | Phones are stored as digits, with the extension separate | The maintainer chose consistent storage. Display follows the Phone display setting. |
+| Tests with PHPUnit and Playwright | Not set up | The maintainer chose source checks and manual testing on a staging site. |
 
 ## Sources
 
