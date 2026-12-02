@@ -14,7 +14,7 @@
 .lobbyboard {
 	--lobbyboard-border: rgba(127, 127, 127, 0.28);
 	--lobbyboard-stripe: rgba(127, 127, 127, 0.07);
-	--lobbyboard-tag-bg: rgba(127, 127, 127, 0.12);
+	--lobbyboard-tag-bg: #222;
 	--lobbyboard-muted-opacity: 0.78;
 	--lobbyboard-link-color: inherit;
 	--lobbyboard-radius: 6px;
@@ -25,6 +25,7 @@
 	--lobbyboard-section-gap: 2.25rem;
 	--lobbyboard-company-columns: minmax(16rem, 1fr) auto;
 	--lobbyboard-contact-columns: minmax(11rem, 1.1fr) minmax(9.5rem, 0.8fr) minmax(12rem, 1.4fr);
+	--lobbyboard-tag-color: white;
 }
 
 /* Reset theme list styles inside the directory. */
@@ -157,9 +158,10 @@
 .lobbyboard-suite {
 	justify-self: end;
 	padding: 0.1rem 0.6rem;
-	border-radius: 999px;
+	border-radius: 8px;
 	background: var(--lobbyboard-tag-bg);
-	font-size: 0.8em;
+	color: var(--lobbyboard-tag-color);
+	font-size: 1em;
 	white-space: nowrap;
 }
 

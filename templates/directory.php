@@ -23,8 +23,7 @@ $lobbyboard_prefix = $view['id_prefix'];
 <div class="lobbyboard" id="<?php echo esc_attr( $lobbyboard_prefix ); ?>">
 	<?php if ( $view['show_filter'] && ! empty( $view['sections'] ) ) : ?>
 		<div class="lobbyboard-filter" hidden>
-			<label for="<?php echo esc_attr( $lobbyboard_prefix . '-filter-input' ); ?>" class="lobbyboard-filter-label"><?php esc_html_e( 'Search the directory', 'lobbyboard' ); ?></label>
-			<input id="<?php echo esc_attr( $lobbyboard_prefix . '-filter-input' ); ?>" class="lobbyboard-filter-input" type="search" autocomplete="off" placeholder="<?php esc_attr_e( 'Search by company, person, or category', 'lobbyboard' ); ?>">
+			<label for="<?php echo esc_attr( $lobbyboard_prefix . '-filter-input' ); ?>" class="lobbyboard-filter-label"><?php esc_html_e( 'Search the directory', 'lobbyboard' ); ?></label> <input id="<?php echo esc_attr( $lobbyboard_prefix . '-filter-input' ); ?>" class="lobbyboard-filter-input" type="search" autocomplete="off" placeholder="<?php esc_attr_e( 'Search by company, person, or category', 'lobbyboard' ); ?>">
 			<p class="lobbyboard-filter-status" aria-live="polite"></p>
 		</div>
 	<?php endif; ?>
