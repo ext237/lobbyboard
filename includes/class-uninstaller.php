@@ -57,8 +57,9 @@ final class Uninstaller {
 				restore_current_blog();
 			}
 
-			$offset += self::BATCH_SIZE;
-		} while ( count( $site_ids ) === self::BATCH_SIZE );
+			$offset    += self::BATCH_SIZE;
+			$batch_size = count( $site_ids );
+		} while ( self::BATCH_SIZE === $batch_size );
 	}
 
 	/**

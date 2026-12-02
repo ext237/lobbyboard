@@ -78,7 +78,7 @@ final class Import_Source {
 			array(
 				'post_type'      => self::TABLEPRESS_POST_TYPE,
 				'post_status'    => array( 'publish', 'draft', 'private', 'pending', 'future' ),
-				'posts_per_page' => 500,
+				'posts_per_page' => 500, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Admin-only list. The user must see every table to choose the directory tables.
 				'orderby'        => 'title',
 				'order'          => 'ASC',
 				'no_found_rows'  => true,
@@ -170,9 +170,10 @@ final class Import_Source {
 			return new \WP_Error( 'lobbyboard_csv_unreadable', __( 'The CSV file could not be read.', 'lobbyboard' ) );
 		}
 
-		$rows = array();
+		$rows      = array();
+		$row_count = 0;
 
-		while ( count( $rows ) < self::MAX_ROWS ) {
+		while ( $row_count < self::MAX_ROWS ) {
 			// An empty escape character follows RFC 4180, as spreadsheet programs do.
 			$row = fgetcsv( $handle, 0, ',', '"', '' );
 
@@ -181,6 +182,7 @@ final class Import_Source {
 			}
 
 			$rows[] = array_map( 'strval', array_slice( $row, 0, self::MAX_COLUMNS ) );
+			++$row_count;
 		}
 
 		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closes the stream above.

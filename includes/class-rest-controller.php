@@ -391,7 +391,11 @@ final class REST_Controller {
 	 * @return true|\WP_Error
 	 */
 	public static function validate_sections( $value, $request, $param ) {
-		$valid = rest_validate_value_from_schema( $value, array( 'type' => 'array', 'items' => array( 'type' => 'integer' ) ), $param );
+		$schema = array(
+			'type'  => 'array',
+			'items' => array( 'type' => 'integer' ),
+		);
+		$valid  = rest_validate_value_from_schema( $value, $schema, $param );
 
 		if ( is_wp_error( $valid ) ) {
 			return $valid;

@@ -154,8 +154,11 @@ final class Contacts {
 		$tokens      = is_array( $tokens ) ? array_values( array_filter( $tokens ) ) : array();
 		$is_all_caps = strtoupper( $main ) === $main;
 
-		while ( count( $tokens ) > 1 && self::is_name_suffix( (string) end( $tokens ), $is_all_caps ) ) {
+		$token_count = count( $tokens );
+
+		while ( $token_count > 1 && self::is_name_suffix( (string) end( $tokens ), $is_all_caps ) ) {
 			array_pop( $tokens );
+			--$token_count;
 		}
 
 		$last = empty( $tokens ) ? $name : (string) end( $tokens );

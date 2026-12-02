@@ -110,9 +110,11 @@ final class Phone {
 			return array( $phone, $ext );
 		}
 
-		$prefix = str_starts_with( $phone, '+' ) ? '+' : '';
+		$prefix     = str_starts_with( $phone, '+' ) ? '+' : '';
+		$ext_digits = self::digits( $ext );
 
-		return array( $prefix . $digits, '' !== self::digits( $ext ) ? self::digits( $ext ) : $ext );
+		// Keep an extension that has no digits as it was entered.
+		return array( $prefix . $digits, '' === $ext_digits ? $ext : $ext_digits );
 	}
 
 	/**
