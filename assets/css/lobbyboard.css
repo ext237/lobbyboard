@@ -5,6 +5,10 @@
  * custom properties on .lobbyboard to change colors, spacing, sizes, and columns.
  * Some selectors use two classes, because many themes style every list item in
  * page content. That keeps theme bullets and margins out of the directory.
+ *
+ * The list reset uses !important. Some themes set list padding with !important,
+ * such as "ul { padding-left: 30px !important; }". Only !important can override that.
+ * The reset applies only to LobbyBoard classes.
  */
 
 .lobbyboard {
@@ -12,6 +16,7 @@
 	--lobbyboard-stripe: rgba(127, 127, 127, 0.07);
 	--lobbyboard-tag-bg: rgba(127, 127, 127, 0.12);
 	--lobbyboard-muted-opacity: 0.78;
+	--lobbyboard-link-color: inherit;
 	--lobbyboard-radius: 6px;
 	--lobbyboard-company-padding: 0.7rem 1.1rem;
 	--lobbyboard-contact-indent: 1.25rem;
@@ -25,15 +30,15 @@
 /* Reset theme list styles inside the directory. */
 .lobbyboard .lobbyboard-company-list,
 .lobbyboard .lobbyboard-contact-list {
-	margin: 0;
-	padding: 0;
-	list-style: none;
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
 }
 
 .lobbyboard .lobbyboard-company,
 .lobbyboard .lobbyboard-contact-row {
-	margin: 0;
-	list-style: none;
+	margin: 0 !important;
+	list-style: none !important;
 }
 
 .lobbyboard .lobbyboard-company::before,
@@ -88,7 +93,8 @@
 }
 
 .lobbyboard .lobbyboard-section-title {
-	margin: 0 0 0.75rem;
+	margin: 0 0 0.75rem !important;
+	padding: 0 !important;
 }
 
 .lobbyboard .lobbyboard-section-desc {
@@ -160,8 +166,8 @@
 /* Contacts */
 
 .lobbyboard .lobbyboard-contact-list {
-	margin-top: 0.3rem;
-	padding-left: var(--lobbyboard-contact-indent);
+	margin-top: 0.3rem !important;
+	padding-left: var(--lobbyboard-contact-indent) !important;
 }
 
 .lobbyboard .lobbyboard-contact-row {
@@ -179,16 +185,22 @@
 	overflow-wrap: anywhere;
 }
 
-.lobbyboard-phone,
-.lobbyboard-email {
-	text-decoration: none;
+/* Links use the text color by default, because some theme link colors do not meet WCAG AA contrast. */
+.lobbyboard .lobbyboard-phone,
+.lobbyboard .lobbyboard-email {
+	/* Themes often color links with an ID selector. Change the color with --lobbyboard-link-color. */
+	color: var(--lobbyboard-link-color) !important;
+	text-decoration: underline;
+	text-decoration-color: rgba(127, 127, 127, 0.6);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
 }
 
-.lobbyboard-phone:hover,
-.lobbyboard-phone:focus,
-.lobbyboard-email:hover,
-.lobbyboard-email:focus {
-	text-decoration: underline;
+.lobbyboard .lobbyboard-phone:hover,
+.lobbyboard .lobbyboard-phone:focus,
+.lobbyboard .lobbyboard-email:hover,
+.lobbyboard .lobbyboard-email:focus {
+	text-decoration-color: currentColor;
 }
 
 /* Mobile toggle */
@@ -280,7 +292,7 @@
 	}
 
 	.lobbyboard .lobbyboard-contact-list {
-		padding-left: 0.75rem;
+		padding-left: 0.75rem !important;
 	}
 
 	.lobbyboard-contact-name {
