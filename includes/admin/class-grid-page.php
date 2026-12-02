@@ -57,15 +57,6 @@ final class Grid_Page {
 			array( 'strategy' => 'defer' )
 		);
 		wp_set_script_translations( self::HANDLE, 'lobbyboard' );
-		wp_add_inline_script(
-			self::HANDLE,
-			'window.lobbyboardGrid = ' . wp_json_encode(
-				array(
-					'sectionsUrl' => admin_url( Admin_Menu::get_sections_url() ),
-				)
-			) . ';',
-			'before'
-		);
 	}
 
 	/**

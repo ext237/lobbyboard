@@ -363,6 +363,24 @@ final class REST_Controller {
 	}
 
 	/**
+	 * Returns an error when a website is not empty and is not a domain or http(s) URL.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param mixed $value Website.
+	 * @return true|\WP_Error
+	 */
+	public static function validate_website( $value ) {
+		$value = is_string( $value ) ? trim( $value ) : '';
+
+		if ( '' === $value || preg_match( '#^(https?://)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(/\S*)?$#i', $value ) ) {
+			return true;
+		}
+
+		return self::error( 'lobbyboard_invalid_website', __( 'Enter a website such as example.com, or leave the field empty.', 'lobbyboard' ), 400 );
+	}
+
+	/**
 	 * Returns an error when a section ID list contains an ID that is not a section.
 	 *
 	 * @since 0.1.0
@@ -413,6 +431,7 @@ final class REST_Controller {
 			),
 			'website'  => array(
 				'type'              => 'string',
+				'validate_callback' => array( self::class, 'validate_website' ),
 				'sanitize_callback' => array( Post_Types::class, 'sanitize_website' ),
 			),
 			'sections' => array(
@@ -521,7 +540,7 @@ final class REST_Controller {
 		$data['website_label'] = Post_Types::get_website_label( $data['website'] );
 		$data['status']        = $post->post_status;
 		$data['visible']       = 'publish' === $post->post_status;
-		$data['sections'] = is_array( $terms ) ? array_map( array( self::class, 'prepare_section' ), $terms ) : array();
+		$data['sections']      = is_array( $terms ) ? array_map( array( self::class, 'prepare_section' ), $terms ) : array();
 
 		return $data;
 	}

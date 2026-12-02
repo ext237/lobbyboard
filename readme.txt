@@ -4,7 +4,7 @@ Tags: directory, tenant directory, office building, business directory, listings
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 0.1.6
+Stable tag: 0.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,7 +64,7 @@ Go to LobbyBoard > Settings. Under "Who can manage the directory", select Contri
 
 = How do I migrate from TablePress? =
 
-Go to LobbyBoard > Import. The screen lists your TablePress tables, even when TablePress is inactive. Select the tables to import. Each table becomes one section. Check the column for each field, then check the preview. Select "Run import". Your TablePress tables do not change. Replace the TablePress shortcodes on your directory page with `[lobbyboard]`.
+Go to LobbyBoard > Import as an administrator. The screen lists your TablePress tables, even when TablePress is inactive. Other directory managers can import CSV files, but cannot see TablePress tables, because those tables can hold other site data. Select the tables to import. Each table becomes one section. Check the column for each field, then check the preview. Select "Run import". Your TablePress tables do not change. Replace the TablePress shortcodes on your directory page with `[lobbyboard]`.
 
 = Why does a company not show in the directory? =
 
@@ -87,6 +87,11 @@ LobbyBoard keeps all data when you deactivate or delete it. To delete all data w
 5. The Settings screen.
 
 == Changelog ==
+
+= 0.1.7 =
+* Security: only administrators, or users who can list TablePress tables, can see and import TablePress tables.
+* The Companies screen checks the website format and keeps http addresses unchanged.
+* A word such as "box" at the end of a phone number is no longer read as an extension.
 
 = 0.1.6 =
 * "Show in the directory" option for each company. Hidden companies do not show, and a section with only hidden companies does not show.

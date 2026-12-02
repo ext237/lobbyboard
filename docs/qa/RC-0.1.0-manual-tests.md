@@ -31,6 +31,7 @@ Record for each run: the tested commit, WordPress version, PHP version, theme, b
 | 3.3 | Fill in the name, suite, and website `example.com`. Add a section with "Add new section" (Submit). Add one with "Select sections". Add two contacts. Select "Save changes". | The form closes. The card shows the data and "Saved". The website shows as example.com. Contacts sort by last name. |
 | 3.4 | Select Edit on a company. Change the phone to `361.555.1234 x7`. Save. Edit again. | The phone shows as (361) 555-1234 with extension 7. |
 | 3.4a | Select Edit. Clear "Show in the directory". Save. View the front end. | The card shows a "Hidden" tag. The company does not show on the front end. If it was the only company in a section, the section heading does not show either. Check the box again to show it. |
+| 3.4b | Select Edit. Type `not a site` in Website. Save. Then type `http://example.com`. Save. Edit again. | The first save shows "Enter a website such as example.com". The second save keeps `http://example.com`. |
 | 3.5 | Select Edit. Clear the company name. Type `bad-email` in an email field. Save. | The form stays open. An error list names both problems. The fields have a red border. Nothing saves. |
 | 3.6 | Select Edit. Change a field. Select Cancel, then Escape on a second try. | Each time, a prompt asks to discard the changes. OK closes the form with no change. |
 | 3.7 | Select Edit on one company, then Edit on another. | Only one form is open at a time. Unsaved changes prompt first. |
@@ -81,7 +82,7 @@ Create a page with `[lobbyboard]`. Add at least three sections, one company in t
 | 6.1 | Turn on Contributor in Settings (2.2). Log in as a Contributor. | The LobbyBoard menu shows without Settings. |
 | 6.2 | As the Contributor: create a section, add a company to two sections, and add several contacts. | Everything saves. The front end shows the changes without help from an administrator. |
 | 6.3 | As the Contributor, open Posts > Add New and write a post. | The Contributor still cannot publish posts. Only "Submit for Review" shows. |
-| 6.4 | As the Contributor, open LobbyBoard > Import and run a small CSV import. | The import works. |
+| 6.4 | As the Contributor, open LobbyBoard > Import and run a small CSV import. | The import works. The "From TablePress" list does not show for the Contributor. |
 
 ## 7. Import
 

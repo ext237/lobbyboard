@@ -211,7 +211,7 @@ final class Import_Page {
 		} elseif ( 'done' === $step && null !== $state && isset( $state['report'] ) ) {
 			Import_Views::render_report( $state['report'] );
 		} else {
-			Import_Views::render_source( Import_Source::get_tablepress_tables() );
+			Import_Views::render_source( self::can_read_tablepress() ? Import_Source::get_tablepress_tables() : array() );
 		}
 
 		echo '</div>';
@@ -243,6 +243,10 @@ final class Import_Page {
 	 * @return array[]|\WP_Error
 	 */
 	private static function read_selected_tables() {
+		if ( ! self::can_read_tablepress() ) {
+			return new \WP_Error( 'no_tables' );
+		}
+
 		$post_ids = isset( $_POST['tables'] ) && is_array( $_POST['tables'] ) ? array_map( 'absint', wp_unslash( $_POST['tables'] ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- handle_source() checks the nonce.
 		$tables   = array();
 
@@ -289,6 +293,21 @@ final class Import_Page {
 		$table = Import_Source::read_csv( $path );
 
 		return is_wp_error( $table ) ? new \WP_Error( 'unreadable' ) : array( $table );
+	}
+
+	/**
+	 * Returns true when the current user can read TablePress tables.
+	 *
+	 * A site can use TablePress for data that directory managers must not see.
+	 * The TablePress import needs the TablePress list capability, or manage_options
+	 * when TablePress is inactive.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @return bool
+	 */
+	public static function can_read_tablepress(): bool {
+		return current_user_can( 'manage_options' ) || current_user_can( 'tablepress_list_tables' );
 	}
 
 	/**

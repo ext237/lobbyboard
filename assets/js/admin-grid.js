@@ -556,7 +556,9 @@
 		var form = { company: company, sections: company.sections.slice(), prefix: 'lobbyboard-edit-' + company.key };
 		form.name = h( 'input', { type: 'text', className: 'lobbyboard-input', value: company.name, required: true } );
 		form.suite = h( 'input', { type: 'text', className: 'lobbyboard-input', value: company.suite } );
-		form.website = h( 'input', { type: 'text', className: 'lobbyboard-input', value: company.websiteLabel || company.website, inputMode: 'url' } );
+		// Show "example.com" for an https address. Show an http address in full, so a save keeps http.
+		var websiteValue = /^https:\/\//i.test( company.website ) ? company.websiteLabel : company.website;
+		form.website = h( 'input', { type: 'text', className: 'lobbyboard-input', value: websiteValue, inputMode: 'url' } );
 		form.visible = h( 'input', { type: 'checkbox', checked: company.visible, id: form.prefix + '-visible' } );
 		form.errors = h( 'div', { className: 'notice notice-error inline lobbyboard-editor-errors', tabIndex: -1, hidden: true } );
 

@@ -99,7 +99,7 @@ final class Phone {
 		$phone = trim( $phone );
 		$ext   = trim( $ext );
 
-		if ( preg_match( '/^(.*?)\s*(?:x|ext\.?|extension)\s*[:#.]?\s*(\d+)\s*$/i', $phone, $matches ) && '' !== self::digits( $matches[1] ) ) {
+		if ( preg_match( '/^(.*?)\s*(?<![a-z])(?:x|ext\.?|extension)\s*[:#.]?\s*(\d+)\s*$/i', $phone, $matches ) && '' !== self::digits( $matches[1] ) ) {
 			$phone = $matches[1];
 			$ext   = '' === $ext ? $matches[2] : $ext;
 		}
