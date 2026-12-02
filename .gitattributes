@@ -1,0 +1,8 @@
+# GitHub language statistics (Linguist).
+# Count the plugin code. Linguist treats some folder names as third-party code by default.
+includes/** linguist-vendored=false linguist-detectable
+templates/** linguist-vendored=false linguist-detectable
+assets/** linguist-vendored=false linguist-detectable
+lobbyboard.php linguist-detectable
+uninstall.php linguist-detectable
+docs/** linguist-documentation

@@ -316,6 +316,8 @@ includes/             PHP classes (admin screens, import, REST, data)
 templates/            Directory template
 assets/css, assets/js Styles and scripts
 readme.txt            WordPress.org readme
+docs/                 Specification, coding guide, manual tests
+bin/build-zip.sh      Release ZIP build script
 ```
 
 Code checks:
@@ -324,9 +326,12 @@ Code checks:
 # WordPress Coding Standards and PHP 8.0 compatibility
 composer global require --dev wp-coding-standards/wpcs:"^3.0" phpcompatibility/phpcompatibility-wp:"*"
 ~/.composer/vendor/bin/phpcs
+
+# Build the release ZIP from the last commit
+bin/build-zip.sh
 ```
 
-The project passes WPCS 3 and the WordPress Plugin Check with no errors. Contributions are welcome. Open an issue or a pull request.
+The project passes WPCS 3 and the WordPress Plugin Check with no errors. See [MAINTAINING.md](MAINTAINING.md) for the coding rules, checklists, and release steps. Contributions are welcome. Open an issue or a pull request.
 
 ## License
 
