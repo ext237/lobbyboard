@@ -2,9 +2,9 @@
 Contributors: ext237
 Tags: directory, tenant directory, office building, business directory, listings
 Requires at least: 6.5
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.1.8
+Stable tag: 0.1.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,10 @@ LobbyBoard keeps all data when you deactivate or delete it. To delete all data w
 5. The Settings screen.
 
 == Changelog ==
+
+= 0.1.9 =
+* Tested up to WordPress 7.1.
+* Plugin Check: remove a redundant query argument in the uninstall routine.
 
 = 0.1.8 =
 * Code passes the WordPress Coding Standards (WPCS 3.4.1) and PHP 8.0 compatibility checks with no errors or warnings.

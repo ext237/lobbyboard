@@ -123,12 +123,11 @@ final class Uninstaller {
 		do {
 			$company_ids = get_posts(
 				array(
-					'post_type'        => Post_Types::COMPANY,
-					'post_status'      => array_keys( get_post_stati() ),
-					'fields'           => 'ids',
-					'posts_per_page'   => self::BATCH_SIZE,
-					'no_found_rows'    => true,
-					'suppress_filters' => true,
+					'post_type'      => Post_Types::COMPANY,
+					'post_status'    => array_keys( get_post_stati() ),
+					'fields'         => 'ids',
+					'posts_per_page' => self::BATCH_SIZE,
+					'no_found_rows'  => true,
 				)
 			);
 
