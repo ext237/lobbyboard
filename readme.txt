@@ -4,7 +4,7 @@ Tags: directory, tenant directory, office building, business directory, listings
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.1.10
+Stable tag: 0.1.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,7 @@ Filters:
 * `lobbyboard_format_phone( $display, $phone, $ext, $mode )` changes the displayed phone text.
 * `lobbyboard_sort_key( $key, $name, $context )` changes the sort key of a section or company name. `$context` is `section` or `company`.
 * `lobbyboard_default_roles( $roles )` changes the roles that get access on a new install. Default: administrator and editor.
+* `lobbyboard_enable_tablepress_import( $enabled )` shows the TablePress import on the Import screen. Default: false. Example: `add_filter( 'lobbyboard_enable_tablepress_import', '__return_true' );`
 
 The directory markup uses stable class names: `lobbyboard`, `lobbyboard-filter`, `lobbyboard-filter-label`, `lobbyboard-filter-input`, `lobbyboard-filter-status`, `lobbyboard-section`, `lobbyboard-section-title`, `lobbyboard-section-desc`, `lobbyboard-company-list`, `lobbyboard-company`, `lobbyboard-company-row`, `lobbyboard-company-name`, `lobbyboard-company-link`, `lobbyboard-suite`, `lobbyboard-toggle`, `lobbyboard-contact-list`, `lobbyboard-contact-row`, `lobbyboard-contact-name`, `lobbyboard-contact-phone`, `lobbyboard-phone`, `lobbyboard-contact-email`, `lobbyboard-email`, and `lobbyboard-no-results`.
 
@@ -64,7 +65,7 @@ Go to LobbyBoard > Settings. Under "Who can manage the directory", select Contri
 
 = How do I migrate from TablePress? =
 
-Go to LobbyBoard > Import as an administrator. The screen lists your TablePress tables, even when TablePress is inactive. Other directory managers can import CSV files, but cannot see TablePress tables, because those tables can hold other site data. Select the tables to import. Each table becomes one section. Check the column for each field, then check the preview. Select "Run import". Your TablePress tables do not change. Replace the TablePress shortcodes on your directory page with `[lobbyboard]`.
+Turn on the TablePress import first. Add `add_filter( 'lobbyboard_enable_tablepress_import', '__return_true' );` to your theme's functions.php file or a small plugin. Then go to LobbyBoard > Import as an administrator. The screen lists your TablePress tables, even when TablePress is inactive. Other directory managers can import CSV files, but cannot see TablePress tables, because those tables can hold other site data. Select the tables to import. Each table becomes one section. Check the column for each field, then check the preview. Select "Run import". Your TablePress tables do not change. Replace the TablePress shortcodes on your directory page with `[lobbyboard]`.
 
 = Why does a company not show in the directory? =
 
@@ -87,6 +88,9 @@ LobbyBoard keeps all data when you deactivate or delete it. To delete all data w
 5. The Settings screen.
 
 == Changelog ==
+
+= 0.1.11 =
+* The TablePress import is hidden by default. Turn it on with the lobbyboard_enable_tablepress_import filter. The CSV import is unchanged.
 
 = 0.1.10 =
 * The shortcode output has no line breaks, so themes and page builders that format content after shortcodes no longer add empty paragraphs.

@@ -296,17 +296,29 @@ final class Import_Page {
 	}
 
 	/**
-	 * Returns true when the current user can read TablePress tables.
+	 * Returns true when the TablePress import is on and the current user can read TablePress tables.
 	 *
-	 * A site can use TablePress for data that directory managers must not see.
-	 * The TablePress import needs the TablePress list capability, or manage_options
-	 * when TablePress is inactive.
+	 * The TablePress import is off by default. A site turns it on with the
+	 * lobbyboard_enable_tablepress_import filter. A site can use TablePress for
+	 * data that directory managers must not see, so the import also needs the
+	 * TablePress list capability, or manage_options when TablePress is inactive.
 	 *
 	 * @since 0.1.0
 	 *
 	 * @return bool
 	 */
 	public static function can_read_tablepress(): bool {
+		/**
+		 * Filters whether the Import screen offers the TablePress import.
+		 *
+		 * @since 0.1.0
+		 *
+		 * @param bool $enabled True to show the TablePress import. Default false.
+		 */
+		if ( true !== apply_filters( 'lobbyboard_enable_tablepress_import', false ) ) {
+			return false;
+		}
+
 		return current_user_can( 'manage_options' ) || current_user_can( 'tablepress_list_tables' );
 	}
 
